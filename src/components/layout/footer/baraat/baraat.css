@@ -1,0 +1,553 @@
+/* ============================================================================
+   Humanized & Articulated Indian Baraat Motion System
+   Every joint uses exact SVG viewBox pivots (transform-box: view-box) with
+   multi-joint elbow/knee/wrist/fabric layering and asymmetric organic curves.
+   ============================================================================ */
+
+.baraat-paused * {
+  animation-play-state: paused !important;
+}
+
+/* --- Horse 4-Beat Walk Cycle (Facing Left) --- */
+@keyframes horseBodyWalk {
+  0%, 50%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  25%, 75% {
+    transform: translateY(-3.2px) rotate(-0.75deg);
+  }
+}
+
+@keyframes horseNeckBob {
+  0%, 100% {
+    transform: rotate(0deg) translateY(0px);
+  }
+  30% {
+    transform: rotate(-2.4deg) translateY(1.2px);
+  }
+  65% {
+    transform: rotate(1.6deg) translateY(-0.6px);
+  }
+}
+
+@keyframes horseHeadNod {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  28% {
+    transform: rotate(-3.6deg);
+  }
+  60% {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes horseEarFlick {
+  0%, 72%, 100% {
+    transform: rotate(0deg);
+  }
+  78% {
+    transform: rotate(-10deg);
+  }
+  84% {
+    transform: rotate(4deg);
+  }
+  90% {
+    transform: rotate(-6deg);
+  }
+}
+
+@keyframes horseTailSwish {
+  0%, 100% {
+    transform: rotate(0deg) skewX(0deg);
+  }
+  32% {
+    transform: rotate(12deg) skewX(-4deg);
+  }
+  68% {
+    transform: rotate(-7deg) skewX(3deg);
+  }
+}
+
+@keyframes horseLegUpper {
+  0% {
+    transform: rotate(17deg);
+  }
+  25% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(-19deg);
+  }
+  75% {
+    transform: rotate(3deg);
+  }
+  100% {
+    transform: rotate(17deg);
+  }
+}
+
+@keyframes horseFrontLower {
+  0%, 100% {
+    transform: rotate(2deg);
+  }
+  20% {
+    transform: rotate(29deg);
+  }
+  46% {
+    transform: rotate(6deg);
+  }
+  72% {
+    transform: rotate(-5deg);
+  }
+}
+
+@keyframes horseHindLower {
+  0%, 100% {
+    transform: rotate(-2deg);
+  }
+  24% {
+    transform: rotate(-22deg);
+  }
+  52% {
+    transform: rotate(9deg);
+  }
+  78% {
+    transform: rotate(2deg);
+  }
+}
+
+/* --- Groom Secondary Saddle Motion --- */
+@keyframes groomSaddleSway {
+  0%, 50%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-2.4px) rotate(1.3deg);
+  }
+  75% {
+    transform: translateY(-2px) rotate(-1deg);
+  }
+}
+
+@keyframes groomHeadSmile {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  38% {
+    transform: rotate(-4.5deg);
+  }
+  72% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes groomHandGreet {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  45% {
+    transform: rotate(-11deg);
+  }
+  75% {
+    transform: rotate(-4deg);
+  }
+}
+
+@keyframes groomForearmWave {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-14deg);
+  }
+}
+
+@keyframes sehraSway {
+  0%, 100% {
+    transform: rotate(-1deg) skewX(0deg);
+  }
+  50% {
+    transform: rotate(5.5deg) skewX(-3deg);
+  }
+}
+
+@keyframes stoleFlow {
+  0%, 100% {
+    transform: rotate(0deg) scaleY(1);
+  }
+  50% {
+    transform: rotate(6deg) scaleY(1.03);
+  }
+}
+
+/* --- Natural Human Walking Stride (Hip + Knee Articulation) --- */
+@keyframes walkTorsoBob {
+  0%, 50%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  25%, 75% {
+    transform: translateY(-2.4px) rotate(-1.4deg);
+  }
+}
+
+@keyframes humanHeadLook {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  40% {
+    transform: rotate(-4deg);
+  }
+  75% {
+    transform: rotate(3.5deg);
+  }
+}
+
+@keyframes walkThighFront {
+  0%, 100% {
+    transform: rotate(-15deg);
+  }
+  50% {
+    transform: rotate(17deg);
+  }
+}
+
+@keyframes walkThighBack {
+  0%, 100% {
+    transform: rotate(17deg);
+  }
+  50% {
+    transform: rotate(-15deg);
+  }
+}
+
+@keyframes walkShinBendA {
+  0%, 100% {
+    transform: rotate(4deg);
+  }
+  30% {
+    transform: rotate(22deg);
+  }
+  65% {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes walkShinBendB {
+  0%, 100% {
+    transform: rotate(20deg);
+  }
+  45% {
+    transform: rotate(3deg);
+  }
+  80% {
+    transform: rotate(16deg);
+  }
+}
+
+/* --- Two-Joint Arm & Wrist Gestures --- */
+@keyframes upperArmBhangraA {
+  0%, 100% {
+    transform: rotate(-14deg);
+  }
+  50% {
+    transform: rotate(16deg);
+  }
+}
+
+@keyframes forearmBhangraA {
+  0%, 100% {
+    transform: rotate(-10deg);
+  }
+  50% {
+    transform: rotate(20deg);
+  }
+}
+
+@keyframes upperArmBhangraB {
+  0%, 100% {
+    transform: rotate(14deg);
+  }
+  50% {
+    transform: rotate(-16deg);
+  }
+}
+
+@keyframes forearmBhangraB {
+  0%, 100% {
+    transform: rotate(16deg);
+  }
+  50% {
+    transform: rotate(-12deg);
+  }
+}
+
+/* --- Dhol Players --- */
+@keyframes dholBounce {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-4px) rotate(-2.4deg);
+  }
+  50% {
+    transform: translateY(0.5px) rotate(1.8deg);
+  }
+  75% {
+    transform: translateY(-3px) rotate(-1.6deg);
+  }
+}
+
+@keyframes dholDrumRecoil {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  30% {
+    transform: rotate(-4.5deg) scale(1.025);
+  }
+  65% {
+    transform: rotate(2.8deg) scale(0.99);
+  }
+}
+
+@keyframes dholRightShoulder {
+  0%, 100% {
+    transform: rotate(-10deg);
+  }
+  32% {
+    transform: rotate(24deg);
+  }
+  62% {
+    transform: rotate(-14deg);
+  }
+}
+
+@keyframes dholRightForearm {
+  0%, 100% {
+    transform: rotate(10deg);
+  }
+  32% {
+    transform: rotate(-28deg);
+  }
+  62% {
+    transform: rotate(14deg);
+  }
+}
+
+@keyframes dholLeftShoulder {
+  0%, 100% {
+    transform: rotate(10deg);
+  }
+  25% {
+    transform: rotate(-22deg);
+  }
+  50% {
+    transform: rotate(14deg);
+  }
+  75% {
+    transform: rotate(-20deg);
+  }
+}
+
+/* --- Band Musicians --- */
+@keyframes hornPlayTorso {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  38% {
+    transform: translateY(-2.4px) rotate(4.5deg);
+  }
+  75% {
+    transform: translateY(-1px) rotate(-1.5deg);
+  }
+}
+
+@keyframes hornArmLift {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  38% {
+    transform: rotate(-9deg);
+  }
+  70% {
+    transform: rotate(3.5deg);
+  }
+}
+
+@keyframes cymbalClapLeft {
+  0%, 100% {
+    transform: rotate(14deg);
+  }
+  44% {
+    transform: rotate(-24deg);
+  }
+}
+
+@keyframes cymbalClapRight {
+  0%, 100% {
+    transform: rotate(-16deg);
+  }
+  44% {
+    transform: rotate(22deg);
+  }
+}
+
+/* --- Male Dancers --- */
+@keyframes maleDanceTorso {
+  0%, 100% {
+    transform: translateY(0px) rotate(-3.5deg);
+  }
+  25% {
+    transform: translateY(-5.5px) rotate(2.5deg);
+  }
+  50% {
+    transform: translateY(0px) rotate(4.2deg);
+  }
+  75% {
+    transform: translateY(-4.5px) rotate(-2deg);
+  }
+}
+
+@keyframes rumalTwirl {
+  0%, 100% {
+    transform: rotate(-14deg) scale(1);
+  }
+  50% {
+    transform: rotate(26deg) scale(1.06);
+  }
+}
+
+@keyframes bhangraKneeStep {
+  0%, 100% {
+    transform: rotate(-22deg) translateY(-2px);
+  }
+  50% {
+    transform: rotate(15deg) translateY(1px);
+  }
+}
+
+/* --- Female Dancers (Graceful Sway, Lehenga & Multi-Layer Dupatta) --- */
+@keyframes femaleGraceSway {
+  0%, 100% {
+    transform: translateY(0px) rotate(-2.5deg);
+  }
+  25% {
+    transform: translateY(-3.5px) rotate(1.4deg);
+  }
+  50% {
+    transform: translateY(-0.5px) rotate(3.2deg);
+  }
+  75% {
+    transform: translateY(-3px) rotate(-1.2deg);
+  }
+}
+
+@keyframes lehengaFlare {
+  0%, 100% {
+    transform: skewX(-2.8deg) scaleX(0.98) rotate(-1.8deg);
+  }
+  50% {
+    transform: skewX(3.4deg) scaleX(1.045) rotate(2.2deg);
+  }
+}
+
+@keyframes dupattaBillow {
+  0%, 100% {
+    transform: rotate(0deg) skewY(-2deg) scaleX(0.97);
+  }
+  45% {
+    transform: rotate(8deg) skewY(3.5deg) scaleX(1.06);
+  }
+  75% {
+    transform: rotate(-4deg) skewY(-1deg) scaleX(1);
+  }
+}
+
+@keyframes femaleGraceArm {
+  0%, 100% {
+    transform: rotate(-15deg);
+  }
+  50% {
+    transform: rotate(15deg);
+  }
+}
+
+@keyframes femaleWristTurn {
+  0%, 100% {
+    transform: rotate(-12deg);
+  }
+  50% {
+    transform: rotate(18deg);
+  }
+}
+
+/* --- Umbrella & Latkan Sway --- */
+@keyframes chhatriBob {
+  0%, 100% {
+    transform: rotate(-1.8deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(2.2deg) translateY(-2.8px);
+  }
+}
+
+@keyframes tasselSwing {
+  0%, 100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+}
+
+/* --- Guests Clapping & Cheering --- */
+@keyframes guestClapLeft {
+  0%, 100% {
+    transform: rotate(4deg) translateX(0px);
+  }
+  45% {
+    transform: rotate(-16deg) translateX(-3px);
+  }
+}
+
+@keyframes guestClapRight {
+  0%, 100% {
+    transform: rotate(-4deg) translateX(0px);
+  }
+  45% {
+    transform: rotate(15deg) translateX(2px);
+  }
+}
+
+@keyframes guestCheerWave {
+  0%, 100% {
+    transform: rotate(-11deg);
+  }
+  50% {
+    transform: rotate(17deg);
+  }
+}
+
+/* --- Ambient Courtyard Petals --- */
+@keyframes baraatPetalFloat {
+  0% {
+    transform: translate3d(0px, -16px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.78;
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(-48px, 240px, 0) rotate(220deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .baraat-stage * {
+    animation: none !important;
+  }
+}

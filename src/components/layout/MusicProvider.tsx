@@ -1,0 +1,96 @@
+"use client";
+
+import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { Volume2, VolumeX } from "lucide-react";
+import { royalAudio } from "@/lib/audio";
+import { WEDDING_CONFIG } from "@/data/wedding";
+import { cn } from "@/lib/utils";
+
+interface MusicContextValue {
+  isPlaying: boolean;
+  toggleMusic: () => Promise<void>;
+}
+
+const MusicContext = createContext<MusicContextValue>({
+  isPlaying: false,
+  toggleMusic: async () => {},
+});
+
+export function MusicProvider({ children }: { children: React.ReactNode }) {
+  const [isPlaying, setIsPlaying] = useState(false);
+
+  const toggleMusic = useCallback(async () => {
+    if (royalAudio.getPlaying()) {
+      royalAudio.stop();
+      setIsPlaying(false);
+    } else {
+      const started = await royalAudio.start(WEDDING_CONFIG.audio.externalTrackPath);
+      setIsPlaying(started);
+    }
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      royalAudio.stop();
+    };
+  }, []);
+
+  return (
+    <MusicContext.Provider value={{ isPlaying, toggleMusic }}>
+      {children}
+    </MusicContext.Provider>
+  );
+}
+
+export function useWeddingMusic() {
+  return useContext(MusicContext);
+}
+
+export function MusicToggleButton({
+  variant = "compact",
+  className,
+}: {
+  variant?: "compact" | "hero";
+  className?: string;
+}) {
+  const { isPlaying, toggleMusic } = useWeddingMusic();
+
+  return (
+    <button
+      type="button"
+      onClick={toggleMusic}
+      aria-pressed={isPlaying}
+      aria-label={isPlaying ? "Turn background music off" : "Turn background music on"}
+      className={cn(
+        "group inline-flex cursor-pointer items-center gap-2 rounded-full border transition-all duration-300",
+        variant === "hero"
+          ? "border-[#e8cb83]/70 bg-[#360918]/75 px-4 py-2 text-xs font-medium tracking-wider text-[#fdf9f3] uppercase shadow-[0_8px_24px_rgba(0,0,0,0.28)] backdrop-blur-md hover:border-[#f4db96] hover:bg-[#520c23]/85 sm:px-5 sm:py-2.5"
+          : "border-[#c6963a]/55 bg-[#fffcf7]/90 px-3 py-1.5 text-xs font-medium text-[#5c0d25] shadow-sm hover:border-[#9b1641] hover:bg-[#f9efe0]",
+        className
+      )}
+    >
+      <span
+        className={cn(
+          "flex h-5 w-5 items-center justify-center rounded-full transition-colors",
+          isPlaying
+            ? "bg-gradient-to-br from-[#d81e5b] to-[#9b1641] text-[#fdf9f3]"
+            : variant === "hero"
+              ? "bg-[#e8cb83]/20 text-[#e8cb83]"
+              : "bg-[#f3e4d2] text-[#8c1238]"
+        )}
+      >
+        {isPlaying ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
+      </span>
+      <span className="whitespace-nowrap">
+        Music: <strong className="font-semibold">{isPlaying ? "ON" : "OFF"}</strong>
+      </span>
+      {isPlaying ? (
+        <span className="flex items-end gap-[2px]" aria-hidden="true">
+          <span className="h-2 w-[2px] animate-pulse rounded-full bg-[#e8cb83]" />
+          <span className="h-3 w-[2px] animate-pulse rounded-full bg-[#e8cb83] [animation-delay:150ms]" />
+          <span className="h-2 w-[2px] animate-pulse rounded-full bg-[#e8cb83] [animation-delay:300ms]" />
+        </span>
+      ) : null}
+    </button>
+  );
+}
