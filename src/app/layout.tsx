@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Agentation } from "agentation";
 import {
   Cinzel,
   Cormorant_Garamond,
@@ -57,6 +58,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-[#fdf9f3] text-[#360918]">
         {children}
+        {process.env.NODE_ENV === "development" ? <Agentation /> : null}
       </body>
     </html>
   );

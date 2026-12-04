@@ -19,6 +19,7 @@ interface CelebrationStageProps {
   buildTimeline: (ctx: SceneBuildContext) => void;
   children: React.ReactNode;
   stageHeightClass?: string;
+  hideDefaultDecor?: boolean;
 }
 
 /**
@@ -33,6 +34,7 @@ export function CelebrationStage({
   buildTimeline,
   children,
   stageHeightClass = "min-h-[430px] sm:min-h-[450px] lg:min-h-[470px]",
+  hideDefaultDecor = false,
 }: CelebrationStageProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
@@ -207,28 +209,32 @@ export function CelebrationStage({
           stageHeightClass
         )}
       >
-        {/* Subtle Heritage Arch Relief Backdrop */}
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 1200 180"
-          preserveAspectRatio="xMidYMax slice"
-          className="pointer-events-none absolute inset-x-0 bottom-4 h-36 w-full opacity-[0.13] sm:h-48"
-          fill="none"
-        >
-          <path
-            d="M0 180 L0 130 Q75 90 150 130 L150 180 M150 180 L150 130 Q225 90 300 130 L300 180 M300 180 L300 130 Q375 90 450 130 L450 180 M450 180 L450 112 Q600 42 750 112 L750 180 M750 180 L750 130 Q825 90 900 130 L900 180 M900 180 L900 130 Q975 90 1050 130 L1050 180 M1050 180 L1050 130 Q1125 90 1200 130 L1200 180"
-            stroke="#9e6d1c"
-            strokeWidth="1.8"
-            fill="#d9b77c"
-            fillOpacity="0.2"
-          />
-        </svg>
+        {!hideDefaultDecor && (
+          <>
+            {/* Subtle Heritage Arch Relief Backdrop */}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 1200 180"
+              preserveAspectRatio="xMidYMax slice"
+              className="pointer-events-none absolute inset-x-0 bottom-4 h-36 w-full opacity-[0.13] sm:h-48"
+              fill="none"
+            >
+              <path
+                d="M0 180 L0 130 Q75 90 150 130 L150 180 M150 180 L150 130 Q225 90 300 130 L300 180 M300 180 L300 130 Q375 90 450 130 L450 180 M450 180 L450 112 Q600 42 750 112 L750 180 M750 180 L750 130 Q825 90 900 130 L900 180 M900 180 L900 130 Q975 90 1050 130 L1050 180 M1050 180 L1050 130 Q1125 90 1200 130 L1200 180"
+                stroke="#9e6d1c"
+                strokeWidth="1.8"
+                fill="#d9b77c"
+                fillOpacity="0.2"
+              />
+            </svg>
 
-        {/* Ground Courtyard Perspective Floor */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#dfc7a2]/65 via-[#ebd8ba]/30 to-transparent"
-        />
+            {/* Ground Courtyard Perspective Floor */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#dfc7a2]/65 via-[#ebd8ba]/30 to-transparent"
+            />
+          </>
+        )}
 
         {sceneReady ? (
           children

@@ -39,21 +39,16 @@ const CHARACTER_STAGE_CONFIG: Record<
     archClassName:
       "h-[360px] w-[250px] sm:h-[415px] sm:w-[290px] lg:h-[475px] lg:w-[330px] xl:h-[515px] xl:w-[358px]",
     cutoutContainerClass:
-      "aspect-[401/1145] h-[340px] sm:h-[398px] lg:h-[455px] xl:h-[495px]",
+      "aspect-[465/1194] h-[350px] sm:h-[410px] lg:h-[468px] xl:h-[508px]",
     shadowWidthClass: "w-36 sm:w-44",
-    imageSizes: "(max-width: 640px) 150px, (max-width: 1024px) 170px, 210px",
+    imageSizes: "(max-width: 640px) 160px, (max-width: 1024px) 185px, 220px",
     primaryClipPath:
-      "polygon(0% 0%, 100% 0%, 100% 42%, 78.5% 42%, 78.5% 65.5%, 100% 65.5%, 100% 100%, 0% 100%, 0% 82%, 14% 82%, 21.5% 77%, 21.5% 43%, 0% 43%)",
+      "polygon(0% 0%, 100% 0%, 100% 41%, 74.5% 41%, 74.5% 63.8%, 100% 63.8%, 100% 100%, 0% 100%)",
     drapes: [
       {
-        attr: "data-stole-left",
-        originClass: "origin-[21%_41%]",
-        clipPath: "polygon(0% 42%, 25% 42%, 25% 78%, 16% 83%, 0% 83%)",
-      },
-      {
         attr: "data-stole-right",
-        originClass: "origin-[76%_41%]",
-        clipPath: "polygon(74% 41%, 100% 41%, 100% 66%, 74% 66%)",
+        originClass: "origin-[73%_41%]",
+        clipPath: "polygon(70% 41%, 100% 41%, 100% 64.5%, 70% 64.5%)",
       },
     ],
   },
@@ -61,22 +56,22 @@ const CHARACTER_STAGE_CONFIG: Record<
     archClassName:
       "h-[360px] w-[250px] sm:h-[415px] sm:w-[290px] lg:h-[475px] lg:w-[330px] xl:h-[515px] xl:w-[358px]",
     cutoutContainerClass:
-      "aspect-[573/1116] h-[330px] sm:h-[385px] lg:h-[440px] xl:h-[480px]",
+      "aspect-[637/1180] h-[340px] sm:h-[396px] lg:h-[452px] xl:h-[492px]",
     shadowWidthClass: "w-44 sm:w-52",
-    imageSizes: "(max-width: 640px) 190px, (max-width: 1024px) 230px, 275px",
+    imageSizes: "(max-width: 640px) 205px, (max-width: 1024px) 245px, 290px",
     primaryClipPath:
-      "polygon(0% 0%, 100% 0%, 100% 6%, 65% 6%, 72% 19%, 75.5% 38%, 76.8% 64.5%, 96% 71%, 100% 76%, 100% 100%, 0% 100%, 0% 72.5%, 7.5% 72%, 14.5% 68%, 18% 52%, 22.5% 32%, 0% 32%)",
+      "polygon(0% 0%, 100% 0%, 100% 7%, 60% 7%, 65% 19%, 68% 36%, 69% 64%, 89% 69%, 92% 74%, 100% 74%, 100% 100%, 0% 100%, 0% 71%, 11% 71%, 18% 63%, 21% 48%, 25% 32%, 0% 32%)",
     drapes: [
       {
         attr: "data-dupatta-right",
-        originClass: "origin-[68%_12%]",
+        originClass: "origin-[62%_10%]",
         clipPath:
-          "polygon(62% 6%, 100% 6%, 100% 77%, 92% 77%, 72% 66%, 70% 38%, 67% 19%)",
+          "polygon(57% 7%, 100% 7%, 100% 74.5%, 91% 74.5%, 86% 71%, 66% 64%, 65% 36%, 62% 19%)",
       },
       {
         attr: "data-dupatta-left",
-        originClass: "origin-[24%_32%]",
-        clipPath: "polygon(0% 31%, 25% 31%, 19% 54%, 15% 73%, 0% 73%)",
+        originClass: "origin-[25%_32%]",
+        clipPath: "polygon(0% 32%, 28% 32%, 24% 48%, 21% 63%, 14% 71%, 0% 71%)",
       },
     ],
   },
@@ -435,21 +430,10 @@ export function CoupleSection() {
           force3D: true,
         });
 
-        gsap.to("[data-stole-left]", {
-          rotation: 1.1,
-          skewY: 0.4,
-          duration: 3.6,
-          repeat: -1,
-          yoyo: true,
-          ease: "sine.inOut",
-          force3D: true,
-        });
-
         gsap.to("[data-stole-right]", {
-          rotation: -1.05,
-          skewY: -0.35,
+          rotation: -0.95,
           duration: 3.9,
-          delay: 0.5,
+          delay: 0.4,
           repeat: -1,
           yoyo: true,
           ease: "sine.inOut",
@@ -457,8 +441,7 @@ export function CoupleSection() {
         });
 
         gsap.to("[data-dupatta-right]", {
-          rotation: -1.2,
-          skewY: 0.4,
+          rotation: -0.95,
           duration: 4.1,
           repeat: -1,
           yoyo: true,
@@ -467,8 +450,7 @@ export function CoupleSection() {
         });
 
         gsap.to("[data-dupatta-left]", {
-          rotation: 1.1,
-          skewY: -0.35,
+          rotation: 0.9,
           duration: 4.4,
           delay: 0.7,
           repeat: -1,
@@ -598,7 +580,7 @@ function CoupleCharacterColumn({
             <div
               {...charFloatProps}
               className={cn(
-                "relative will-change-transform",
+                "relative drop-shadow-[0_10px_18px_rgba(54,9,24,0.13)] will-change-transform",
                 stageCfg.cutoutContainerClass
               )}
             >
@@ -622,7 +604,7 @@ function CoupleCharacterColumn({
                       fill
                       loading="eager"
                       sizes={stageCfg.imageSizes}
-                      className="object-contain drop-shadow-[0_14px_24px_rgba(54,9,24,0.16)]"
+                      className="object-contain"
                     />
                   </div>
                 );
@@ -639,7 +621,7 @@ function CoupleCharacterColumn({
                   fill
                   loading="eager"
                   sizes={stageCfg.imageSizes}
-                  className="object-contain drop-shadow-[0_18px_28px_rgba(54,9,24,0.18)]"
+                  className="object-contain"
                 />
               </div>
             </div>
