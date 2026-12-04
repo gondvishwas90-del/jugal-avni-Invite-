@@ -54,7 +54,7 @@ export function JharokhaGatefoldDoors({
         {/* LEFT DOUBLE-SIDED JHAROKHA SHUTTER */}
         <div
           data-door-left
-          className="relative h-full w-1/2 origin-left [transform-style:preserve-3d]"
+          className="relative h-full w-1/2 origin-left [transform-style:preserve-3d] will-change-transform"
         >
           {/* Front Crimson Velvet Face */}
           <div
@@ -88,7 +88,7 @@ export function JharokhaGatefoldDoors({
         {/* RIGHT DOUBLE-SIDED JHAROKHA SHUTTER */}
         <div
           data-door-right
-          className="relative h-full w-1/2 origin-right [transform-style:preserve-3d]"
+          className="relative h-full w-1/2 origin-right [transform-style:preserve-3d] will-change-transform"
         >
           {/* Front Crimson Velvet Face */}
           <div

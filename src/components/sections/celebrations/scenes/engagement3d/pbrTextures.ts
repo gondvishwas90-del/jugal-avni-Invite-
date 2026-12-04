@@ -140,7 +140,7 @@ function createEmbroideryTextures(options: {
   bumpCtx.fillStyle = "#787878";
   bumpCtx.fillRect(0, 0, size, size);
 
-  roughCtx.fillStyle = "#8c8c8c"; // ~0.55 silk roughness
+  roughCtx.fillStyle = "#b8b8b8"; // ~0.72 natural woven silk roughness
   roughCtx.fillRect(0, 0, size, size);
 
   // Raw silk horizontal & vertical fine weave slubs
@@ -399,10 +399,10 @@ export function createEngagementPBRMaterials(
   trackTex(avniHandTex.bumpMap);
 
   const sherwaniTex = createEmbroideryTextures({
-    baseColor: "#f7efe1",
-    slubColor: "#e6d6bd",
-    motifColor: "#c89b44",
-    accentColor: "#7e1635",
+    baseColor: "#efe2cc",
+    slubColor: "#d9c4a3",
+    motifColor: "#c29238",
+    accentColor: "#781432",
     density: 6,
     hasHemBorder: true,
   });
@@ -503,12 +503,12 @@ export function createEngagementPBRMaterials(
       bumpMap: sherwaniTex.bumpMap,
       bumpScale: 0.006,
       roughnessMap: sherwaniTex.roughnessMap,
-      roughness: 0.62,
-      metalness: 0.05,
-      sheen: 0.78,
-      sheenRoughness: 0.42,
-      sheenColor: new THREE.Color("#fff5df"),
-      envMapIntensity: 0.75,
+      roughness: 0.78,
+      metalness: 0.03,
+      sheen: 0.72,
+      sheenRoughness: 0.48,
+      sheenColor: new THREE.Color("#fff3dc"),
+      envMapIntensity: 0.45,
     })
   );
 
@@ -518,12 +518,12 @@ export function createEngagementPBRMaterials(
       bumpMap: burgundyTex.bumpMap,
       bumpScale: 0.005,
       roughnessMap: burgundyTex.roughnessMap,
-      roughness: 0.68,
-      metalness: 0.04,
+      roughness: 0.76,
+      metalness: 0.03,
       sheen: 0.85,
       sheenRoughness: 0.45,
       sheenColor: new THREE.Color("#d94872"),
-      envMapIntensity: 0.7,
+      envMapIntensity: 0.45,
     })
   );
 
@@ -533,12 +533,12 @@ export function createEngagementPBRMaterials(
       bumpMap: lehengaTex.bumpMap,
       bumpScale: 0.007,
       roughnessMap: lehengaTex.roughnessMap,
-      roughness: 0.54,
-      metalness: 0.06,
-      sheen: 0.88,
-      sheenRoughness: 0.36,
+      roughness: 0.75,
+      metalness: 0.04,
+      sheen: 0.9,
+      sheenRoughness: 0.42,
       sheenColor: new THREE.Color("#ff9cb8"),
-      envMapIntensity: 0.8,
+      envMapIntensity: 0.48,
     })
   );
 
@@ -663,27 +663,27 @@ export function createEngagementPBRMaterials(
       map: floorTex.map,
       bumpMap: floorTex.bumpMap,
       bumpScale: 0.008,
-      roughness: 0.72,
-      metalness: 0.04,
-      envMapIntensity: 0.65,
+      roughness: 0.78,
+      metalness: 0.03,
+      envMapIntensity: 0.48,
     })
   );
 
   const sandstone = trackMat(
     new THREE.MeshStandardMaterial({
-      color: new THREE.Color("#e0bf92"),
-      roughness: 0.84,
+      color: new THREE.Color("#cfa06d"),
+      roughness: 0.88,
       metalness: 0.02,
-      envMapIntensity: 0.5,
+      envMapIntensity: 0.38,
     })
   );
 
   const marbleIvory = trackMat(
     new THREE.MeshStandardMaterial({
-      color: new THREE.Color("#f6ecdc"),
-      roughness: 0.48,
-      metalness: 0.04,
-      envMapIntensity: 0.75,
+      color: new THREE.Color("#efe1ca"),
+      roughness: 0.56,
+      metalness: 0.03,
+      envMapIntensity: 0.55,
     })
   );
 

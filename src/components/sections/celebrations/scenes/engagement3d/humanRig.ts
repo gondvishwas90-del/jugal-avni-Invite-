@@ -273,7 +273,7 @@ function createSculptedHeadGeometry(
 
     // Anatomical cranium + tapered jaw
     let sx = headRadiusX;
-    let sy = headRadiusY;
+    const sy = headRadiusY;
     let sz = headRadiusZ;
 
     if (y < 0) {
@@ -289,7 +289,7 @@ function createSculptedHeadGeometry(
       }
     }
 
-    let px = x * sx;
+    const px = x * sx;
     let py = y * sy;
     let pz = z * sz;
 
@@ -427,9 +427,9 @@ export function createRiggedCharacter(options: CharacterBuildOptions): RiggedCha
   const hipHeight = 0.91 * scale;
   const spineLen = 0.21 * scale;
   const chestLen = 0.23 * scale;
-  const neckLen = 0.095 * scale;
-  const headRadiusY = 0.112 * scale;
-  const headCenterOffset = 0.105 * scale;
+  const neckLen = 0.068 * scale;
+  const headRadiusY = 0.106 * scale;
+  const headCenterOffset = 0.09 * scale;
 
   const root = addBone("root", null, 0, 0, 0);
   const hips = addBone("hips", root, 0, hipHeight, 0);
@@ -437,7 +437,7 @@ export function createRiggedCharacter(options: CharacterBuildOptions): RiggedCha
   const chest = addBone("chest", spine, 0, spineLen * 0.65, 0);
   const neck = addBone("neck", chest, 0, chestLen, 0);
   const head = addBone("head", neck, 0, neckLen, 0);
-  const jaw = addBone("jaw", head, 0, headCenterOffset - 0.055 * scale, 0.03 * scale);
+  const jaw = addBone("jaw", head, 0, headCenterOffset - 0.048 * scale, 0.03 * scale);
 
   // Legs
   const hipHalfW = (isFemale ? 0.092 : 0.098) * scale;
@@ -738,15 +738,16 @@ export function createRiggedCharacter(options: CharacterBuildOptions): RiggedCha
     );
 
     // Voluminous pleated lehenga skirt weighted smoothly to hips & subtle leg stride
-    const skirtRings = 7;
-    const pleatFn = (theta: number) => 1 + 0.045 * Math.cos(theta * 14);
+    const skirtRings = 8;
+    const pleatFn = (theta: number) => 1 + 0.04 * Math.cos(theta * 14);
     const rings = [];
     for (let r = 0; r < skirtRings; r++) {
       const t = r / (skirtRings - 1);
       const y = THREE.MathUtils.lerp(hipsPos.y + 0.03 * scale, 0.03 * scale, t);
-      const radiusX = THREE.MathUtils.lerp(wTorsoH * 0.92, 0.34 * scale, Math.pow(t, 0.78));
-      const radiusZ = THREE.MathUtils.lerp(dTorsoH * 0.96, 0.31 * scale, Math.pow(t, 0.78));
-      const legMix = t * 0.28;
+      const flare = Math.pow(t, 0.68);
+      const radiusX = THREE.MathUtils.lerp(wTorsoH * 0.95, 0.37 * scale, flare);
+      const radiusZ = THREE.MathUtils.lerp(dTorsoH * 1.18, 0.33 * scale, flare);
+      const legMix = t * 0.22;
       rings.push({
         center: new THREE.Vector3(0, y, 0),
         rx: radiusX,
@@ -839,66 +840,96 @@ export function createRiggedCharacter(options: CharacterBuildOptions): RiggedCha
     dupGeo.dispose();
   }
 
-  // Legs (Churidar trousers & Mojaris for male; Mojaris + inner ankle/legs for female)
+  // Legs (Churidar trousers & Mojaris for male; tucked lower ankles & Mojaris inside lehenga for female)
   const buildLegMesh = (leg: LegBoneChain) => {
     const tPos = worldPos(leg.thigh);
     const sPos = worldPos(leg.shin);
     const fPos = worldPos(leg.foot);
-    const legMatIdx = isFemale ? 0 : 2; // skin under skirt for female, ivory churidar for male
+    const legMatIdx = isFemale ? 0 : 2;
 
-    acc.addLoft(
-      [
-        {
-          center: tPos,
-          rx: 0.075 * scale,
-          rz: 0.078 * scale,
-          axisX: worldAxisX,
-          axisZ: worldAxisZ,
-          weights: [[idxOf(leg.thigh), 0.8], [idxOf(hips), 0.2]],
-          v: 0.05,
-        },
-        {
-          center: tPos.clone().lerp(sPos, 0.55),
-          rx: 0.062 * scale,
-          rz: 0.064 * scale,
-          axisX: worldAxisX,
-          axisZ: worldAxisZ,
-          weights: [[idxOf(leg.thigh), 1.0]],
-          v: 0.3,
-        },
-        {
-          center: sPos,
-          rx: 0.051 * scale,
-          rz: 0.053 * scale,
-          axisX: worldAxisX,
-          axisZ: worldAxisZ,
-          weights: [[idxOf(leg.thigh), 0.5], [idxOf(leg.shin), 0.5]],
-          v: 0.5,
-        },
-        {
-          center: sPos.clone().lerp(fPos, 0.45),
-          rx: 0.048 * scale,
-          rz: 0.05 * scale,
-          axisX: worldAxisX,
-          axisZ: worldAxisZ,
-          weights: [[idxOf(leg.shin), 1.0]],
-          v: 0.75,
-        },
-        {
-          center: fPos,
-          rx: 0.036 * scale,
-          rz: 0.038 * scale,
-          axisX: worldAxisX,
-          axisZ: worldAxisZ,
-          weights: [[idxOf(leg.shin), 0.65], [idxOf(leg.foot), 0.35]],
-          v: 0.95,
-        },
-      ],
-      14,
-      legMatIdx,
-      false,
-      false
-    );
+    if (!isFemale) {
+      acc.addLoft(
+        [
+          {
+            center: tPos,
+            rx: 0.075 * scale,
+            rz: 0.078 * scale,
+            axisX: worldAxisX,
+            axisZ: worldAxisZ,
+            weights: [[idxOf(leg.thigh), 0.8], [idxOf(hips), 0.2]],
+            v: 0.05,
+          },
+          {
+            center: tPos.clone().lerp(sPos, 0.55),
+            rx: 0.062 * scale,
+            rz: 0.064 * scale,
+            axisX: worldAxisX,
+            axisZ: worldAxisZ,
+            weights: [[idxOf(leg.thigh), 1.0]],
+            v: 0.3,
+          },
+          {
+            center: sPos,
+            rx: 0.051 * scale,
+            rz: 0.053 * scale,
+            axisX: worldAxisX,
+            axisZ: worldAxisZ,
+            weights: [[idxOf(leg.thigh), 0.5], [idxOf(leg.shin), 0.5]],
+            v: 0.5,
+          },
+          {
+            center: sPos.clone().lerp(fPos, 0.45),
+            rx: 0.048 * scale,
+            rz: 0.05 * scale,
+            axisX: worldAxisX,
+            axisZ: worldAxisZ,
+            weights: [[idxOf(leg.shin), 1.0]],
+            v: 0.75,
+          },
+          {
+            center: fPos,
+            rx: 0.036 * scale,
+            rz: 0.038 * scale,
+            axisX: worldAxisX,
+            axisZ: worldAxisZ,
+            weights: [[idxOf(leg.shin), 0.65], [idxOf(leg.foot), 0.35]],
+            v: 0.95,
+          },
+        ],
+        14,
+        legMatIdx,
+        false,
+        false
+      );
+    } else {
+      // Lower ankle only, hidden safely inside skirt volume down to shoe
+      acc.addLoft(
+        [
+          {
+            center: sPos.clone().lerp(fPos, 0.68),
+            rx: 0.038 * scale,
+            rz: 0.04 * scale,
+            axisX: worldAxisX,
+            axisZ: worldAxisZ,
+            weights: [[idxOf(leg.shin), 1.0]],
+            v: 0.75,
+          },
+          {
+            center: fPos,
+            rx: 0.034 * scale,
+            rz: 0.036 * scale,
+            axisX: worldAxisX,
+            axisZ: worldAxisZ,
+            weights: [[idxOf(leg.shin), 0.65], [idxOf(leg.foot), 0.35]],
+            v: 0.95,
+          },
+        ],
+        12,
+        legMatIdx,
+        false,
+        false
+      );
+    }
 
     // Sculpted Mojari / Jutti shoe
     const shoeLen = 0.23 * scale;
@@ -976,13 +1007,22 @@ export function createRiggedCharacter(options: CharacterBuildOptions): RiggedCha
     earGeo.dispose();
   }
 
-  // Sculpted Lips (subtle warm natural mouth)
-  const lipGeo = new THREE.CapsuleGeometry(0.0052 * scale, 0.024 * scale, 6, 10);
+  // Sculpted Lips (clearly visible warm natural mouth)
+  const lipGeo = new THREE.CapsuleGeometry(0.0056 * scale, 0.024 * scale, 6, 10);
   lipGeo.rotateZ(Math.PI / 2);
-  lipGeo.scale(1.0, 0.75, 0.65);
-  lipGeo.translate(0, headCenterY - 0.052 * scale, (isFemale ? 0.084 : 0.088) * scale);
+  lipGeo.scale(1.0, 0.76, 0.72);
+  lipGeo.translate(0, headCenterY - 0.048 * scale, (isFemale ? 0.089 : 0.094) * scale);
   acc.addRigidGeometry(lipGeo, [[idxOf(head), 0.7], [idxOf(jaw), 0.3]], 7);
   lipGeo.dispose();
+
+  if (isAvni) {
+    // Delicate crimson bindi between brows
+    const bindi = new THREE.SphereGeometry(0.0036 * scale, 10, 8);
+    bindi.scale(1, 1, 0.45);
+    bindi.translate(0, headCenterY + 0.025 * scale, 0.093 * scale);
+    acc.addRigidGeometry(bindi, [[idxOf(head), 1.0]], 3);
+    bindi.dispose();
+  }
 
   // Hair + Royal Adornments
   if (isFemale) {
@@ -1077,12 +1117,16 @@ export function createRiggedCharacter(options: CharacterBuildOptions): RiggedCha
     // Sleeve geometry (Jugal: full sherwani sleeve right up to wrist cuff; Avni: 3/4 embroidered choli sleeve)
     const sleeveEndT = isFemale ? 0.42 : 0.94;
     const sleeveEndPos = elPos.clone().lerp(wrPos, sleeveEndT);
+    const sleeveLipInPos = elPos.clone().lerp(wrPos, sleeveEndT - 0.015);
+    const cuffWeights: [number, number][] = isFemale
+      ? [[idxOf(arm.forearm), 1.0]]
+      : [[idxOf(arm.forearm), 0.85], [idxOf(arm.hand), 0.15]];
 
     const sleeveRings = [
       {
         center: clavPos.clone(),
-        rx: (isFemale ? 0.054 : 0.066) * scale,
-        rz: (isFemale ? 0.058 : 0.072) * scale,
+        rx: (isFemale ? 0.052 : 0.064) * scale,
+        rz: (isFemale ? 0.056 : 0.07) * scale,
         axisX: worldAxisZ,
         axisZ: armUp,
         weights: [[idxOf(chest), 0.4], [idxOf(arm.clavicle), 0.6]] as [number, number][],
@@ -1090,8 +1134,8 @@ export function createRiggedCharacter(options: CharacterBuildOptions): RiggedCha
       },
       {
         center: shPos.clone(),
-        rx: (isFemale ? 0.049 : 0.06) * scale,
-        rz: (isFemale ? 0.052 : 0.062) * scale,
+        rx: (isFemale ? 0.047 : 0.058) * scale,
+        rz: (isFemale ? 0.05 : 0.06) * scale,
         axisX: worldAxisZ,
         axisZ: armUp,
         weights: [[idxOf(arm.clavicle), 0.25], [idxOf(arm.upperArm), 0.75]] as [number, number][],
@@ -1099,8 +1143,8 @@ export function createRiggedCharacter(options: CharacterBuildOptions): RiggedCha
       },
       {
         center: shPos.clone().lerp(elPos, 0.55),
-        rx: (isFemale ? 0.043 : 0.052) * scale,
-        rz: (isFemale ? 0.044 : 0.054) * scale,
+        rx: (isFemale ? 0.041 : 0.049) * scale,
+        rz: (isFemale ? 0.042 : 0.051) * scale,
         axisX: worldAxisZ,
         axisZ: armUp,
         weights: [[idxOf(arm.upperArm), 1.0]] as [number, number][],
@@ -1108,8 +1152,8 @@ export function createRiggedCharacter(options: CharacterBuildOptions): RiggedCha
       },
       {
         center: elPos.clone(),
-        rx: (isFemale ? 0.039 : 0.047) * scale,
-        rz: (isFemale ? 0.04 : 0.048) * scale,
+        rx: (isFemale ? 0.036 : 0.043) * scale,
+        rz: (isFemale ? 0.037 : 0.044) * scale,
         axisX: worldAxisZ,
         axisZ: armUp,
         weights: [[idxOf(arm.upperArm), 0.48], [idxOf(arm.forearm), 0.52]] as [number, number][],
@@ -1117,32 +1161,33 @@ export function createRiggedCharacter(options: CharacterBuildOptions): RiggedCha
       },
       {
         center: sleeveEndPos,
-        rx: (isFemale ? 0.036 : 0.039) * scale,
-        rz: (isFemale ? 0.037 : 0.041) * scale,
+        rx: (isFemale ? 0.034 : 0.033) * scale,
+        rz: (isFemale ? 0.035 : 0.035) * scale,
         axisX: worldAxisZ,
         axisZ: armUp,
-        weights: isFemale
-          ? ([[idxOf(arm.forearm), 1.0]] as [number, number][])
-          : ([[idxOf(arm.forearm), 0.82], [idxOf(arm.hand), 0.18]] as [number, number][]),
+        weights: cuffWeights,
         v: 0.94,
       },
+      // Rolled-in cuff lip tucked inside the bare forearm so no hollow opening is ever visible
+      {
+        center: sleeveLipInPos,
+        rx: (isFemale ? 0.028 : 0.023) * scale,
+        rz: (isFemale ? 0.029 : 0.025) * scale,
+        axisX: worldAxisZ,
+        axisZ: armUp,
+        weights: cuffWeights,
+        v: 0.98,
+      },
     ];
-    acc.addLoft(sleeveRings, 16, 2, false, true);
+    acc.addLoft(sleeveRings, 16, 2, false, false);
 
-    // Embroidered cuff accent ring
-    const cuffGeo = new THREE.TorusGeometry((isFemale ? 0.036 : 0.039) * scale, 0.0045 * scale, 8, 18);
+    // Tight cuff border band hugging the rolled cuff edge
+    const cuffGeo = new THREE.TorusGeometry((isFemale ? 0.033 : 0.032) * scale, 0.0024 * scale, 8, 18);
     const cuffMat = new THREE.Matrix4().makeRotationFromQuaternion(
       new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), armDir)
     );
     cuffMat.setPosition(sleeveEndPos);
-    acc.addRigidGeometry(
-      cuffGeo,
-      isFemale
-        ? [[idxOf(arm.forearm), 1.0]]
-        : [[idxOf(arm.forearm), 0.82], [idxOf(arm.hand), 0.18]],
-      isJugal ? 3 : 4,
-      cuffMat
-    );
+    acc.addRigidGeometry(cuffGeo, cuffWeights, isJugal ? 3 : 4, cuffMat);
     cuffGeo.dispose();
 
     // Bare forearm & wrist skin (starts well inside sleeve so ZERO seam/gap is ever possible!)
@@ -1196,19 +1241,19 @@ export function createRiggedCharacter(options: CharacterBuildOptions): RiggedCha
       false
     );
 
-    // Avni's antique-gold wedding bangles on forearm near wrist (visible in close-ups!)
+    // Avni's antique-gold wedding bangles on forearm near wrist (hugging forearm tightly)
     if (isAvni) {
       for (let b = 0; b < 4; b++) {
-        const bt = 0.78 + b * 0.035;
+        const bt = 0.81 + b * 0.03;
         const bPos = elPos.clone().lerp(wrPos, bt);
-        const bangleGeo = new THREE.TorusGeometry(0.027 * scale, 0.0028 * scale, 8, 20);
+        const bangleGeo = new THREE.TorusGeometry(0.0252 * scale, 0.0024 * scale, 8, 20);
         const bMat = new THREE.Matrix4().makeRotationFromQuaternion(
           new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), armDir)
         );
         bMat.setPosition(bPos);
         acc.addRigidGeometry(
           bangleGeo,
-          [[idxOf(arm.forearm), 0.88], [idxOf(arm.hand), 0.12]],
+          [[idxOf(arm.forearm), 1.0]],
           b % 2 === 0 ? 4 : 3,
           bMat
         );
@@ -1398,45 +1443,45 @@ export function createRiggedCharacter(options: CharacterBuildOptions): RiggedCha
   // 5. Attach Expressive Eyes & Eyelids directly to Head Bone (hero & family)
   // ---------------------------------------------------------------------------
   const eyeAnchor = new THREE.Object3D();
-  eyeAnchor.position.set(0, headCenterOffset + 0.008 * scale, (isFemale ? 0.077 : 0.081) * scale);
+  eyeAnchor.position.set(0, headCenterOffset + 0.009 * scale, (isFemale ? 0.087 : 0.092) * scale);
   head.add(eyeAnchor);
 
-  const eyeSep = (isFemale ? 0.028 : 0.03) * scale;
+  const eyeSep = (isFemale ? 0.027 : 0.029) * scale;
   const buildEye = (sgn: number) => {
     const socket = new THREE.Object3D();
     socket.position.set(sgn * eyeSep, 0, 0);
     eyeAnchor.add(socket);
 
     const sclera = new THREE.Mesh(
-      new THREE.SphereGeometry(0.0108 * scale, 14, 12),
+      new THREE.SphereGeometry(0.0118 * scale, 14, 12),
       materials.eyeSclera
     );
-    sclera.scale.set(1.05, 0.88, 0.85);
+    sclera.scale.set(1.08, 0.82, 0.75);
     socket.add(sclera);
 
     const iris = new THREE.Mesh(
-      new THREE.SphereGeometry(0.0062 * scale, 12, 10),
+      new THREE.SphereGeometry(0.0072 * scale, 12, 10),
       materials.eyeIris
     );
-    iris.position.set(0, 0, 0.0064 * scale);
-    iris.scale.set(1, 1, 0.55);
+    iris.position.set(0, 0, 0.0062 * scale);
+    iris.scale.set(1, 1, 0.52);
     socket.add(iris);
 
     const eyelid = new THREE.Mesh(
-      new THREE.SphereGeometry(0.0114 * scale, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.48),
+      new THREE.SphereGeometry(0.0124 * scale, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.46),
       skinMat
     );
-    eyelid.scale.set(1.08, 0.92, 0.9);
+    eyelid.scale.set(1.1, 0.88, 0.82);
     eyelid.rotation.x = -0.35; // relaxed open upper eyelid
     socket.add(eyelid);
 
-    // Subtle sculpted brow
+    // Subtle sculpted brow clearly visible above socket
     const brow = new THREE.Mesh(
-      new THREE.CapsuleGeometry(0.0022 * scale, 0.022 * scale, 4, 8),
+      new THREE.CapsuleGeometry(0.0024 * scale, 0.024 * scale, 4, 8),
       hairMat
     );
     brow.rotation.z = Math.PI / 2 - sgn * 0.08;
-    brow.position.set(sgn * eyeSep, 0.017 * scale, 0.004 * scale);
+    brow.position.set(sgn * eyeSep, 0.018 * scale, 0.006 * scale);
     eyeAnchor.add(brow);
 
     return { socket, eyelid };

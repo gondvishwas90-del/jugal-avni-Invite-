@@ -123,7 +123,7 @@ export function createEngagementRing(
   ringGroup.name = isBrideRing ? "avni-engagement-ring" : "jugal-engagement-ring";
 
   // Ring tube thickness sized so inner radius hugs fingerRadius cleanly without clipping
-  const tubeR = isBrideRing ? 0.0017 : 0.0022;
+  const tubeR = isBrideRing ? 0.0019 : 0.0026;
   const majorR = fingerRadius + tubeR * 0.92;
 
   // Torus sits in XY plane (hole along +Z). Rotate +90deg around X so hole aligns with +Y (finger axis!)
@@ -137,7 +137,6 @@ export function createEngagementRing(
     // Delicate antique-gold prong crown + solitaire stone on dorsal (+Z) side of finger
     const bezelGeo = new THREE.CylinderGeometry(0.0036, 0.0025, 0.0034, 8);
     bezelGeo.rotateX(Math.PI / 2);
-    bezelGeo.position?.set?.(0, 0, 0);
     const bezel = new THREE.Mesh(bezelGeo, materials.antiqueGold);
     bezel.position.set(0, 0, majorR + tubeR * 0.95);
     ringGroup.add(bezel);
@@ -175,15 +174,15 @@ export function buildRajasthaniCourtyard(
   };
 
   // Warm sunset courtyard atmosphere & sky fog
-  scene.background = new THREE.Color("#f5e3c6");
-  scene.fog = new THREE.FogExp2("#f3dfc0", 0.045);
+  scene.background = new THREE.Color("#efdab9");
+  scene.fog = new THREE.FogExp2("#edd6b2", 0.045);
   scene.environment = materials.envMap;
 
   // Lighting: Warm Golden-Hour Key + Soft Courtyard Sky Fill + Warm Rim + Brass Lanterns
-  const hemi = new THREE.HemisphereLight("#fff7e8", "#c89b6e", 1.15);
+  const hemi = new THREE.HemisphereLight("#fff3dc", "#b88456", 0.95);
   group.add(hemi);
 
-  const keyLight = new THREE.DirectionalLight("#ffe6be", 2.1);
+  const keyLight = new THREE.DirectionalLight("#ffe4b8", 1.85);
   keyLight.position.set(2.4, 4.2, 3.2);
   keyLight.castShadow = true;
   keyLight.shadow.mapSize.set(1024, 1024);
@@ -276,18 +275,33 @@ export function buildRajasthaniCourtyard(
   step.receiveShadow = true;
   group.add(step);
 
-  // Two brass urli floral urns flanking the rear arches
-  for (const ux of [-1.45, 1.45]) {
-    const urnGeo = trackGeo(new THREE.CylinderGeometry(0.22, 0.13, 0.24, 16));
+  // Two wide scalloped brass urli floral bowls flanking the rear arches
+  for (const ux of [-1.55, 1.55]) {
+    const urnGeo = trackGeo(new THREE.CylinderGeometry(0.24, 0.14, 0.14, 20));
     const urn = new THREE.Mesh(urnGeo, materials.antiqueGold);
-    urn.position.set(ux, 0.24, -1.52);
+    urn.position.set(ux, 0.19, -1.55);
     urn.castShadow = true;
     group.add(urn);
 
-    const flowerGeo = trackGeo(new THREE.SphereGeometry(0.19, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.5));
-    const flowers = new THREE.Mesh(flowerGeo, materials.petalRose);
-    flowers.position.set(ux, 0.34, -1.52);
-    group.add(flowers);
+    const rimGeo = trackGeo(new THREE.TorusGeometry(0.24, 0.015, 8, 24));
+    rimGeo.rotateX(Math.PI / 2);
+    const rim = new THREE.Mesh(rimGeo, materials.antiqueGold);
+    rim.position.set(ux, 0.26, -1.55);
+    group.add(rim);
+
+    // Floating rose blooms inside the wide urli bowl
+    for (let f = 0; f < 6; f++) {
+      const a = (f / 6) * Math.PI * 2;
+      const r = f === 0 ? 0 : 0.11;
+      const bloomGeo = trackGeo(new THREE.SphereGeometry(0.042, 8, 6));
+      bloomGeo.scale(1, 0.55, 1);
+      const bloom = new THREE.Mesh(
+        bloomGeo,
+        f % 2 === 0 ? materials.petalRose : materials.petalBlush
+      );
+      bloom.position.set(ux + Math.cos(a) * r, 0.262, -1.55 + Math.sin(a) * r);
+      group.add(bloom);
+    }
   }
 
   // Warm ambient courtyard point lights near lanterns

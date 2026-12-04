@@ -29,9 +29,195 @@ export function InvitationCardSection() {
   const tiltXRef = useRef<gsap.QuickToFunc | null>(null);
   const tiltYRef = useRef<gsap.QuickToFunc | null>(null);
   const isAnimatingRef = useRef(false);
+  const isOpenRef = useRef(false);
+  const hasAutoOpenedRef = useRef(false);
 
   const [isOpen, setIsOpen] = useState(false);
   const { couple, invitation } = WEDDING_CONFIG;
+
+  const handleUnseal = useCallback(() => {
+    if (isOpenRef.current || isAnimatingRef.current) return;
+    isOpenRef.current = true;
+    isAnimatingRef.current = true;
+    hasAutoOpenedRef.current = true;
+    setIsOpen(true);
+
+    tiltXRef.current?.(0);
+    tiltYRef.current?.(0);
+
+    const root = sectionRef.current;
+    if (!root) {
+      isAnimatingRef.current = false;
+      return;
+    }
+
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (prefersReduced) {
+      gsap.set("[data-inv-stage-reveal]", { opacity: 1, y: 0, clearProps: "opacity,transform" });
+      gsap.set("[data-patrika-doors]", { autoAlpha: 0 });
+      gsap.set("[data-patrika-inner]", { opacity: 1, scale: 1, y: 0 });
+      gsap.set("[data-patrika-stagger]", { opacity: 1, y: 0 });
+      gsap.set("[data-patrika-inner] [data-draw-path]", { strokeDashoffset: 0 });
+      isAnimatingRef.current = false;
+      return;
+    }
+
+    openTlRef.current?.kill();
+
+    const isDesktopWide = window.innerWidth >= 920;
+    const doorSwingAngle = isDesktopWide ? 116 : 98;
+    const sparks = root.querySelectorAll<HTMLElement>("[data-unseal-spark]");
+    const drawPaths = root.querySelectorAll<SVGGeometryElement>(
+      "[data-patrika-inner] [data-draw-path]"
+    );
+
+    const tl = gsap.timeline({
+      onComplete: () => {
+        isAnimatingRef.current = false;
+      },
+    });
+
+    // Ensure stage reveal is at full opacity before 3D shutters rotate
+    tl.to(
+      "[data-inv-stage-reveal]",
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.14,
+        ease: "power2.out",
+        overwrite: "auto",
+        clearProps: "opacity,transform",
+      },
+      0
+    );
+
+    // 1. Gold-leaf ember burst from seal center
+    tl.fromTo(
+      sparks,
+      { opacity: 0.95, scale: 1, x: 0, y: 0 },
+      {
+        opacity: 0,
+        scale: 0.2,
+        x: (i) => UNSEAL_SPARKS[i]?.dx ?? 0,
+        y: (i) => UNSEAL_SPARKS[i]?.dy ?? 0,
+        duration: 0.85,
+        ease: "power2.out",
+      },
+      0
+    );
+
+    // 2. Unlatch brass clasp & glide Zari silk ribbons apart
+    tl.to(
+      "[data-ribbon-left]",
+      {
+        x: -80,
+        opacity: 0,
+        duration: 0.48,
+        ease: "power2.inOut",
+      },
+      0.02
+    )
+      .to(
+        "[data-ribbon-right]",
+        {
+          x: 80,
+          opacity: 0,
+          duration: 0.48,
+          ease: "power2.inOut",
+        },
+        0.02
+      )
+      .to(
+        "[data-patrika-cover-ui]",
+        {
+          opacity: 0,
+          y: -12,
+          scale: 0.96,
+          duration: 0.4,
+          ease: "power2.out",
+        },
+        0.04
+      );
+
+    // 3. Swing double-sided 3D Jharokha doors outward (revealing gold brocade interior)
+    tl.to(
+      "[data-door-left]",
+      {
+        rotationY: -doorSwingAngle,
+        duration: 1.35,
+        ease: "power3.inOut",
+        force3D: true,
+      },
+      0.14
+    ).to(
+      "[data-door-right]",
+      {
+        rotationY: doorSwingAngle,
+        duration: 1.35,
+        ease: "power3.inOut",
+        force3D: true,
+      },
+      0.14
+    );
+
+    // On narrower screens, softly clear swung-out shutters after crossing 90 deg
+    if (!isDesktopWide) {
+      tl.to(
+        "[data-patrika-doors]",
+        {
+          autoAlpha: 0,
+          duration: 0.4,
+          ease: "power1.out",
+        },
+        0.95
+      );
+    }
+
+    // 4. Emerge cotton-rag Patrika broadsheet from the recessed palace alcove
+    tl.to(
+      "[data-patrika-inner]",
+      {
+        opacity: 1,
+        scale: 1,
+        y: 0,
+        duration: 0.85,
+        ease: "power3.out",
+      },
+      0.45
+    );
+
+    // 5. Gold-ink stroke draw on Ganesha crest
+    if (drawPaths.length > 0) {
+      tl.to(
+        drawPaths,
+        {
+          strokeDashoffset: 0,
+          duration: 0.95,
+          stagger: 0.055,
+          ease: "power2.out",
+        },
+        0.62
+      );
+    }
+
+    // 6. Stagger editorial typography & keepsake actions
+    tl.to(
+      "[data-patrika-stagger]",
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.7,
+        stagger: 0.07,
+        ease: "power3.out",
+      },
+      0.72
+    );
+
+    openTlRef.current = tl;
+  }, []);
 
   useEffect(() => {
     const root = sectionRef.current;
@@ -57,9 +243,29 @@ export function InvitationCardSection() {
 
       if (prefersReduced) {
         gsap.set("[data-inv-reveal]", { opacity: 1, y: 0 });
+        gsap.set("[data-inv-stage-reveal]", { opacity: 1, y: 0 });
         gsap.set("[data-inv-rule]", { scaleX: 1 });
         gsap.set("[data-patrika-stagger]", { opacity: 1, y: 0 });
         gsap.set(drawPaths, { strokeDashoffset: 0 });
+        ScrollTrigger.create({
+          trigger: stage,
+          start: "top 65%",
+          end: "bottom 20%",
+          onEnter: (self) => {
+            if (!hasAutoOpenedRef.current && !isOpenRef.current) {
+              hasAutoOpenedRef.current = true;
+              self.kill();
+              handleUnseal();
+            }
+          },
+          onEnterBack: (self) => {
+            if (!hasAutoOpenedRef.current && !isOpenRef.current) {
+              hasAutoOpenedRef.current = true;
+              self.kill();
+              handleUnseal();
+            }
+          },
+        });
         return;
       }
 
@@ -108,6 +314,44 @@ export function InvitationCardSection() {
         }
       );
 
+      gsap.fromTo(
+        "[data-inv-stage-reveal]",
+        { opacity: 0, y: 24 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.65,
+          ease: "power3.out",
+          clearProps: "opacity,transform",
+          scrollTrigger: {
+            trigger: stage,
+            start: "top 92%",
+            once: true,
+          },
+        }
+      );
+
+      // Automatically unseal & swing open the Jharokha doors smoothly upon reaching the card
+      ScrollTrigger.create({
+        trigger: stage,
+        start: "top 62%",
+        end: "bottom 20%",
+        onEnter: (self) => {
+          if (!hasAutoOpenedRef.current && !isOpenRef.current) {
+            hasAutoOpenedRef.current = true;
+            self.kill();
+            handleUnseal();
+          }
+        },
+        onEnterBack: (self) => {
+          if (!hasAutoOpenedRef.current && !isOpenRef.current) {
+            hasAutoOpenedRef.current = true;
+            self.kill();
+            handleUnseal();
+          }
+        },
+      });
+
       gsap.to("[data-inv-mandala]", {
         y: -52,
         rotation: 18,
@@ -127,7 +371,7 @@ export function InvitationCardSection() {
       tiltYRef.current = null;
       ctx.revert();
     };
-  }, []);
+  }, [handleUnseal]);
 
   const handleStagePointerMove = useCallback(
     (e: React.PointerEvent<HTMLDivElement>) => {
@@ -150,177 +394,13 @@ export function InvitationCardSection() {
     tiltYRef.current?.(0);
   }, []);
 
-  const handleUnseal = useCallback(() => {
-    if (isOpen || isAnimatingRef.current) return;
-    isAnimatingRef.current = true;
-    setIsOpen(true);
-
-    tiltXRef.current?.(0);
-    tiltYRef.current?.(0);
-
-    const root = sectionRef.current;
-    if (!root) {
-      isAnimatingRef.current = false;
-      return;
-    }
-
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    if (prefersReduced) {
-      gsap.set("[data-patrika-doors]", { autoAlpha: 0 });
-      gsap.set("[data-patrika-inner]", { opacity: 1, scale: 1, y: 0 });
-      gsap.set("[data-patrika-stagger]", { opacity: 1, y: 0 });
-      gsap.set("[data-patrika-inner] [data-draw-path]", { strokeDashoffset: 0 });
-      isAnimatingRef.current = false;
-      return;
-    }
-
-    openTlRef.current?.kill();
-
-    const isDesktopWide = window.innerWidth >= 920;
-    const doorSwingAngle = isDesktopWide ? 116 : 98;
-    const sparks = root.querySelectorAll<HTMLElement>("[data-unseal-spark]");
-    const drawPaths = root.querySelectorAll<SVGGeometryElement>(
-      "[data-patrika-inner] [data-draw-path]"
-    );
-
-    const tl = gsap.timeline({
-      onComplete: () => {
-        isAnimatingRef.current = false;
-      },
-    });
-
-    // 1. Gold-leaf ember burst from seal center
-    tl.fromTo(
-      sparks,
-      { opacity: 0.95, scale: 1, x: 0, y: 0 },
-      {
-        opacity: 0,
-        scale: 0.2,
-        x: (i) => UNSEAL_SPARKS[i]?.dx ?? 0,
-        y: (i) => UNSEAL_SPARKS[i]?.dy ?? 0,
-        duration: 0.82,
-        ease: "power2.out",
-      },
-      0
-    );
-
-    // 2. Unlatch brass clasp & glide Zari silk ribbons apart
-    tl.to(
-      "[data-ribbon-left]",
-      {
-        x: -72,
-        opacity: 0,
-        duration: 0.44,
-        ease: "power3.in",
-      },
-      0.03
-    )
-      .to(
-        "[data-ribbon-right]",
-        {
-          x: 72,
-          opacity: 0,
-          duration: 0.44,
-          ease: "power3.in",
-        },
-        0.03
-      )
-      .to(
-        "[data-patrika-cover-ui]",
-        {
-          opacity: 0,
-          y: -10,
-          scale: 0.95,
-          duration: 0.36,
-          ease: "power2.in",
-        },
-        0.04
-      );
-
-    // 3. Swing double-sided 3D Jharokha doors outward (revealing gold brocade interior)
-    tl.to(
-      "[data-door-left]",
-      {
-        rotationY: -doorSwingAngle,
-        duration: 1.15,
-        ease: "power3.inOut",
-      },
-      0.16
-    ).to(
-      "[data-door-right]",
-      {
-        rotationY: doorSwingAngle,
-        duration: 1.15,
-        ease: "power3.inOut",
-      },
-      0.16
-    );
-
-    // On narrower screens, softly clear swung-out shutters after crossing 90 deg
-    if (!isDesktopWide) {
-      tl.to(
-        "[data-patrika-doors]",
-        {
-          autoAlpha: 0,
-          duration: 0.35,
-          ease: "power1.out",
-        },
-        0.86
-      );
-    }
-
-    // 4. Emerge cotton-rag Patrika broadsheet from the recessed palace alcove
-    tl.to(
-      "[data-patrika-inner]",
-      {
-        opacity: 1,
-        scale: 1,
-        y: 0,
-        duration: 0.78,
-        ease: "power3.out",
-      },
-      0.42
-    );
-
-    // 5. Gold-ink stroke draw on Ganesha crest
-    if (drawPaths.length > 0) {
-      tl.to(
-        drawPaths,
-        {
-          strokeDashoffset: 0,
-          duration: 0.9,
-          stagger: 0.055,
-          ease: "power2.out",
-        },
-        0.58
-      );
-    }
-
-    // 6. Stagger editorial typography & keepsake actions
-    tl.to(
-      "[data-patrika-stagger]",
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.65,
-        stagger: 0.07,
-        ease: "power3.out",
-      },
-      0.66
-    );
-
-    openTlRef.current = tl;
-  }, [isOpen]);
-
   const handleReplay = useCallback(() => {
-    if (!isOpen || isAnimatingRef.current) return;
+    if (!isOpenRef.current || isAnimatingRef.current) return;
     isAnimatingRef.current = true;
 
     const root = sectionRef.current;
     if (!root) {
+      isOpenRef.current = false;
       setIsOpen(false);
       isAnimatingRef.current = false;
       return;
@@ -338,6 +418,7 @@ export function InvitationCardSection() {
         opacity: 1,
       });
       gsap.set("[data-patrika-cover-ui]", { opacity: 1, y: 0, scale: 1 });
+      isOpenRef.current = false;
       setIsOpen(false);
       isAnimatingRef.current = false;
       return;
@@ -358,6 +439,7 @@ export function InvitationCardSection() {
             // Ignore
           }
         });
+        isOpenRef.current = false;
         setIsOpen(false);
         isAnimatingRef.current = false;
       },
@@ -415,7 +497,7 @@ export function InvitationCardSection() {
       );
 
     openTlRef.current = closeTl;
-  }, [isOpen]);
+  }, []);
 
   return (
     <section
@@ -508,7 +590,7 @@ export function InvitationCardSection() {
 
         {/* Sculptural 3D Jharokha Palace Alcove Stage */}
         <div
-          data-inv-reveal
+          data-inv-stage-reveal
           className="relative mx-auto mt-12 max-w-[660px] [perspective:2000px] sm:mt-16"
         >
           {/* Floating Studio Ground Shadow */}
@@ -546,7 +628,7 @@ export function InvitationCardSection() {
               {/* Celebratory Gold-Leaf Ember Sparks */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 z-50 flex items-center justify-center"
+                className="pointer-events-none absolute inset-0 z-50 flex items-center justify-center [transform:translateZ(40px)]"
               >
                 {UNSEAL_SPARKS.map((spark, idx) => (
                   <span
