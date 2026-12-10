@@ -25,7 +25,7 @@ export function Navbar() {
         "fixed top-0 right-0 left-0 z-50 transition-all duration-300",
         scrolled
           ? "border-b border-[#c6963a]/30 bg-[#fdf9f3]/94 py-2.5 shadow-[0_10px_30px_-14px_rgba(54,9,24,0.18)] backdrop-blur-md"
-          : "bg-gradient-to-b from-[#fdf8ef]/88 via-[#fdf8ef]/55 to-transparent py-3.5"
+          : "bg-gradient-to-b from-[#0e162a]/75 via-[#131e38]/40 to-transparent py-3.5"
       )}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
@@ -39,12 +39,17 @@ export function Navbar() {
               "flex h-9 w-9 items-center justify-center rounded-full border font-[family-name:var(--font-display-royal)] text-xs font-semibold tracking-wider transition-colors",
               scrolled
                 ? "border-[#c6963a] bg-gradient-to-br from-[#8c1238] to-[#d81e5b] text-[#fdf9f3]"
-                : "border-[#c6963a]/80 bg-[#fffcf7]/90 text-[#7f1030] shadow-sm"
+                : "border-[#e8cb83]/75 bg-[#15223e]/80 text-[#fae4a6] shadow-sm backdrop-blur-sm"
             )}
           >
             J&amp;A
           </span>
-          <span className="hidden font-serif text-lg font-semibold tracking-wide text-[#4a0d22] sm:inline-block">
+          <span
+            className={cn(
+              "hidden font-serif text-lg font-semibold tracking-wide transition-colors sm:inline-block",
+              scrolled ? "text-[#4a0d22]" : "text-[#fdf9f3]"
+            )}
+          >
             {WEDDING_CONFIG.couple.displayTitle}
           </span>
         </a>
@@ -62,7 +67,7 @@ export function Navbar() {
                 "rounded-full px-3 py-1.5 text-xs font-medium tracking-wide transition-colors",
                 scrolled
                   ? "text-[#54182a] hover:bg-[#f3e4d2] hover:text-[#8c1238]"
-                  : "text-[#4a0d22]/90 hover:bg-[#f4e5cd]/70 hover:text-[#8c1238]"
+                  : "text-[#fdf9f3]/90 hover:bg-white/10 hover:text-[#fae4a6]"
               )}
             >
               {item.label}
@@ -72,7 +77,13 @@ export function Navbar() {
 
         {/* Actions: Music Toggle + Mobile Menu */}
         <div className="flex items-center gap-2">
-          <MusicToggleButton variant="compact" />
+          <MusicToggleButton
+            variant={scrolled ? "compact" : "hero"}
+            className={cn(
+              !scrolled &&
+                "border-[#e8cb83]/60 bg-[#15223e]/70 px-3 py-1.5 text-xs shadow-none sm:px-3 sm:py-1.5"
+            )}
+          />
 
           <button
             type="button"
@@ -83,7 +94,7 @@ export function Navbar() {
               "inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border transition-colors lg:hidden",
               scrolled
                 ? "border-[#c6963a]/50 bg-[#fffcf7] text-[#360918] hover:bg-[#f6eadb]"
-                : "border-[#c6963a]/60 bg-[#fffcf7]/90 text-[#4a0d22] shadow-sm hover:bg-[#f6eadb]"
+                : "border-[#e8cb83]/60 bg-[#15223e]/80 text-[#fae4a6] shadow-sm backdrop-blur-sm hover:bg-[#1e2f54]"
             )}
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}

@@ -2,27 +2,23 @@ import type { CelebrationEvent } from "@/data/wedding";
 
 export type CelebrationSceneId =
   | "engagement"
-  | "carnival"
-  | "sangeet"
-  | "wedding"
-  | "mehendi"
-  | "haldi"
-  | "cocktail"
+  | "golden-hues"
+  | "after-dark"
   | "baraat"
   | "jaimala"
   | "pheras";
 
 export type CardPresentationStyle =
   | "antique-gold-card"
-  | "rajasthani-scroll"
-  | "performance-frame"
-  | "royal-wedding-banner"
-  | "peacock-scroll"
   | "golden-tray"
   | "illuminated-sign"
   | "baraat-banner"
   | "floral-frame"
-  | "ceremonial-scroll";
+  | "ceremonial-scroll"
+  | "rajasthani-scroll"
+  | "performance-frame"
+  | "royal-wedding-banner"
+  | "peacock-scroll";
 
 export interface CelebrationChapterMeta {
   id: CelebrationSceneId;

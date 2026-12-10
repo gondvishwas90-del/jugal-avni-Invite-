@@ -274,8 +274,8 @@ export function evaluateEngagementScene(
   const t = Math.max(0, Math.min(16, tRaw));
   const { jugal, avni, family, avniRing, jugalRing, camera, petals } = handles;
 
-  configureRightGripAnchor(jugal, 1.0);
-  configureRightGripAnchor(avni, 0.92);
+  configureRightGripAnchor(jugal, 0.94);
+  configureRightGripAnchor(avni, 0.87);
 
   resetCharacterToRestPose(jugal);
   resetCharacterToRestPose(avni);
@@ -741,28 +741,28 @@ export function evaluateEngagementScene(
       fov = 38;
     }
   } else if (t < 7.0) {
-    // 3/4 Close-up 1: Jugal placing Avni's ring (both wrists & part of forearms visible)
+    // 3/4 Medium-Close Two-Shot 1: Jugal placing Avni's ring (couple faces + hands framed cleanly)
     const dolly = smoothstep(3.0, 6.8, t);
     if (isMobile) {
-      camPos.set(lerp(-0.18, -0.15, dolly), 1.24, lerp(1.04, 0.99, dolly));
-      camTarget.set(0.03, 1.07, 0.19);
-      fov = 38;
+      camPos.set(lerp(-0.22, -0.18, dolly), 1.30, lerp(1.78, 1.66, dolly));
+      camTarget.set(0.02, 1.20, 0.08);
+      fov = 42;
     } else {
-      camPos.set(lerp(-0.16, -0.14, dolly), 1.24, lerp(0.81, 0.76, dolly));
-      camTarget.set(0.03, 1.075, 0.19);
-      fov = 31;
+      camPos.set(lerp(-0.24, -0.20, dolly), 1.32, lerp(1.52, 1.42, dolly));
+      camTarget.set(0.02, 1.23, 0.08);
+      fov = 37;
     }
   } else if (t < 11.0) {
-    // 3/4 Close-up 2: Avni placing Jugal's ring (both wrists, forearms & Avni's ring visible)
+    // 3/4 Medium-Close Two-Shot 2: Avni placing Jugal's ring (couple faces + hands framed cleanly)
     const dolly = smoothstep(7.0, 10.8, t);
     if (isMobile) {
-      camPos.set(lerp(0.16, 0.14, dolly), 1.24, lerp(1.06, 1.01, dolly));
-      camTarget.set(-0.02, 1.09, 0.22);
-      fov = 38;
+      camPos.set(lerp(0.22, 0.18, dolly), 1.30, lerp(1.78, 1.66, dolly));
+      camTarget.set(-0.02, 1.20, 0.08);
+      fov = 42;
     } else {
-      camPos.set(lerp(0.15, 0.13, dolly), 1.24, lerp(0.84, 0.79, dolly));
-      camTarget.set(-0.02, 1.095, 0.22);
-      fov = 31;
+      camPos.set(lerp(0.24, 0.20, dolly), 1.32, lerp(1.52, 1.42, dolly));
+      camTarget.set(-0.02, 1.23, 0.08);
+      fov = 37;
     }
   } else if (t < 13.0) {
     // 11-13s: Return to medium shot for smiles, family applause, rose petals

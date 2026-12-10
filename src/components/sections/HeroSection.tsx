@@ -223,31 +223,32 @@ export function HeroSection() {
     <section
       ref={heroRef}
       id="hero"
-      className="relative flex min-h-[100svh] w-full flex-col items-center justify-start overflow-hidden bg-gradient-to-b from-[#fdfaf2] via-[#fbf0dc] to-[#f6e1c1] px-4 pt-16 pb-10 text-[#4a0d22] sm:h-[100svh] sm:min-h-[740px] sm:px-6 sm:pt-[72px] sm:pb-6 lg:px-10"
+      className="relative flex min-h-[100svh] w-full flex-col items-center justify-start overflow-hidden bg-[linear-gradient(180deg,#162340_0%,#243966_26%,#2e4476_52%,#161e34_100%)] px-4 pt-16 pb-10 text-[#fdf9f3] sm:h-[100svh] sm:min-h-[740px] sm:px-6 sm:pt-[68px] sm:pb-6 lg:px-10"
     >
-      {/* Layer 1: Luminous Daylight Shiv Vilas Palace & Walking Couple Backdrop */}
+      {/* Layer 1: Crisp Full-Resolution Original Shiv Vilas Resort Palace Backdrop */}
       <div
         data-palace-mask
         className="pointer-events-none absolute inset-0 overflow-hidden will-change-transform"
       >
         <div
           data-parallax-deep
-          className="absolute inset-x-0 bottom-0 h-[48svh] min-h-[340px] sm:h-[62svh] lg:h-[74vh] will-change-transform [mask-image:linear-gradient(to_bottom,transparent_0%,black_24%,black_100%)]"
+          className="absolute inset-x-0 bottom-0 h-[58svh] min-h-[380px] will-change-transform [mask-image:linear-gradient(to_bottom,transparent_0%,black_15%,black_100%)] sm:h-[70svh] lg:h-[78vh]"
         >
           <Image
             src={hero.illustrationSrc}
-            alt="Daylight watercolor illustration of Shiv Vilas palace courtyard with Jugal and Avni walking along the white marble pathway"
+            alt="Original architectural photograph of Shiv Vilas Resort palace facade and illuminated reflecting fountain courtyard in Kukas, Jaipur"
             fill
             priority
+            unoptimized
             sizes="100vw"
-            className="object-cover object-[50%_78%] sm:object-[50%_82%] lg:object-bottom"
+            className="object-cover object-[50%_72%] sm:object-[50%_76%] lg:object-bottom"
           />
         </div>
 
-        {/* Soft luminous ivory mist behind the upper sky typography */}
+        {/* Subtle natural twilight vignette in upper sky only (keeps palace 100% crisp) */}
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 top-0 h-[56%] bg-gradient-to-b from-[#fdfaf2] via-[#fdf7ea]/85 to-transparent"
+          className="absolute inset-x-0 top-0 h-[40%] bg-gradient-to-b from-[#121c34]/65 via-[#1a294d]/25 to-transparent"
         />
       </div>
 
@@ -257,7 +258,7 @@ export function HeroSection() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 flex items-start justify-center overflow-hidden pt-16 sm:pt-10"
       >
-        <MandalaPattern className="h-[380px] w-[380px] opacity-[0.12] sm:h-[520px] sm:w-[520px] lg:h-[600px] lg:w-[600px]" />
+        <MandalaPattern className="h-[380px] w-[380px] opacity-[0.11] sm:h-[520px] sm:w-[520px] lg:h-[580px] lg:w-[580px]" />
         <GoldenEmberMotes />
       </div>
 
@@ -287,13 +288,13 @@ export function HeroSection() {
 
         <div
           data-floral-corner-left
-          className="absolute bottom-0 -left-2 sm:bottom-1 sm:left-4 lg:left-10"
+          className="absolute bottom-0 -left-2 opacity-90 sm:bottom-1 sm:left-4 lg:left-10"
         >
           <CornerFloralBouquet />
         </div>
         <div
           data-floral-corner-right
-          className="absolute -right-2 bottom-0 sm:right-4 sm:bottom-1 lg:right-10"
+          className="absolute -right-2 bottom-0 opacity-90 sm:right-4 sm:bottom-1 lg:right-10"
         >
           <CornerFloralBouquet flipX />
         </div>
@@ -301,36 +302,36 @@ export function HeroSection() {
         <RosePetalCascade />
       </div>
 
-      {/* Layer 4: Central Editorial Royal Invitation Typography Floating in Open Sky */}
+      {/* Layer 4: Central Editorial Royal Invitation Typography in Open Twilight Sky */}
       <div
         data-hero-content
-        className="relative z-20 mx-auto flex w-full max-w-4xl flex-col items-center pb-[36svh] text-center sm:pb-0"
+        className="relative z-20 mx-auto flex w-full max-w-4xl flex-col items-center pb-[32svh] text-center sm:pb-0"
       >
         {/* Sacred Invocation & Host Crest */}
         <div data-hero-crest className="flex flex-col items-center">
           <GaneshaLineCrest
-            className="h-10 w-10 sm:h-12 sm:w-12"
-            strokeColor="#9f6f1f"
-            accentColor="#a61b3c"
+            className="h-9 w-9 sm:h-11 sm:w-11"
+            strokeColor="#f2d694"
+            accentColor="#fae6ab"
           />
-          <p className="mt-1 font-serif text-xs font-semibold tracking-[0.16em] text-[#841833] sm:text-sm">
+          <p className="mt-1 font-serif text-xs font-semibold tracking-[0.16em] text-[#fae4a6] drop-shadow-[0_2px_10px_rgba(12,18,36,0.65)] sm:text-sm">
             ॥ श्री गणेशाय नमः ॥
           </p>
-          <p className="mt-0.5 font-[family-name:var(--font-display-royal)] text-[10px] tracking-[0.32em] text-[#8e6218] uppercase sm:text-[11px]">
+          <p className="mt-0.5 font-[family-name:var(--font-display-royal)] text-[10px] tracking-[0.32em] text-[#e8cb83]/90 uppercase sm:text-[11px]">
             {invitation.sacredInvocation}
           </p>
-          <p className="mt-2 font-serif text-xs italic tracking-wide text-[#6b3441] sm:text-sm">
+          <p className="mt-1.5 font-serif text-xs italic tracking-wide text-[#f6e8d6]/90 sm:text-sm">
             {invitation.host} cordially invites you to celebrate
           </p>
         </div>
 
-        {/* Couple Names in Warm Copper-Crimson Calligraphy */}
+        {/* Couple Names in Luminous Ivory & Champagne Gold Calligraphy */}
         <h1
           data-hero-names
-          className="font-calligraphy mt-2 text-[clamp(3.15rem,8.4vw,6.4rem)] leading-[1.06] font-normal tracking-normal text-[#7a122b] drop-shadow-[0_2px_14px_rgba(253,248,238,0.95)]"
+          className="font-calligraphy mt-1.5 text-[clamp(3.1rem,8vw,6rem)] leading-[1.04] font-normal tracking-normal text-[#fdf9f3] drop-shadow-[0_4px_22px_rgba(10,16,32,0.75)]"
         >
           <span className="inline-block">{couple.groomFirst}</span>
-          <span className="mx-3 inline-block text-[0.72em] text-[#b37c20] sm:mx-5">
+          <span className="mx-3 inline-block text-[0.72em] text-[#f2d694] sm:mx-5">
             &amp;
           </span>
           <span className="inline-block">{couple.brideFirst}</span>
@@ -339,28 +340,28 @@ export function HeroSection() {
         {/* Main Heading */}
         <p
           data-hero-heading
-          className="mt-0.5 font-serif text-xl font-medium italic tracking-wide text-[#672132] sm:text-2xl md:text-3xl"
+          className="mt-0.5 font-serif text-xl font-medium italic tracking-wide text-[#f5e7d6] drop-shadow-[0_2px_12px_rgba(10,16,32,0.65)] sm:text-2xl md:text-[1.75rem]"
         >
           {hero.heading}
         </p>
 
-        <div data-hero-divider className="my-3.5 w-full sm:my-4">
-          <RoyalDivider />
+        <div data-hero-divider className="my-3 w-full sm:my-3.5">
+          <RoyalDivider light />
         </div>
 
         {/* Engraved Wedding Dates & Venue (Editorial Letterpress Format) */}
         <div
           data-hero-meta
-          className="flex flex-col items-center gap-1 border-y border-[#c6963a]/45 bg-[#fdf8ee]/70 px-5 py-2 sm:flex-row sm:gap-5 sm:px-9"
+          className="flex flex-col items-center gap-1 border-y border-[#e8cb83]/45 bg-[#131e38]/55 px-5 py-2 backdrop-blur-sm sm:flex-row sm:gap-5 sm:px-9"
         >
-          <span className="font-[family-name:var(--font-display-royal)] text-[11px] font-semibold tracking-[0.22em] text-[#6a152b] uppercase sm:text-xs">
+          <span className="font-[family-name:var(--font-display-royal)] text-[11px] font-semibold tracking-[0.22em] text-[#fae4a6] uppercase sm:text-xs">
             {hero.datesLabel}
           </span>
           <span
             aria-hidden="true"
-            className="hidden h-1.5 w-1.5 rotate-45 bg-[#c6963a] sm:inline-block"
+            className="hidden h-1.5 w-1.5 rotate-45 bg-[#e8cb83] sm:inline-block"
           />
-          <span className="font-[family-name:var(--font-display-royal)] text-[11px] font-medium tracking-[0.18em] text-[#592431] uppercase sm:text-xs">
+          <span className="font-[family-name:var(--font-display-royal)] text-[11px] font-medium tracking-[0.18em] text-[#fdf9f3]/90 uppercase sm:text-xs">
             {hero.locationLabel}
           </span>
         </div>
@@ -368,7 +369,7 @@ export function HeroSection() {
         {/* Interactive Actions: Explore Invitation + Music ON/OFF */}
         <div
           data-hero-actions
-          className="mt-5 flex flex-wrap items-center justify-center gap-3 sm:mt-6 sm:gap-3.5"
+          className="mt-4 flex flex-wrap items-center justify-center gap-3 sm:mt-5 sm:gap-3.5"
         >
           <motion.button
             type="button"
@@ -376,7 +377,7 @@ export function HeroSection() {
             whileHover={{ y: -2, scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             transition={{ type: "spring", stiffness: 360, damping: 22 }}
-            className="group relative inline-flex cursor-pointer items-center gap-2.5 overflow-hidden border border-[#d6aa50] bg-gradient-to-r from-[#7e1131] via-[#a81a44] to-[#7e1131] px-6 py-3 text-xs font-semibold tracking-[0.2em] text-[#fdf9f3] uppercase shadow-[0_12px_28px_rgba(122,18,43,0.28)] transition-colors hover:border-[#f2d694] sm:px-7"
+            className="group relative inline-flex cursor-pointer items-center gap-2.5 overflow-hidden border border-[#e8cb83] bg-gradient-to-r from-[#7e1131] via-[#a81a44] to-[#7e1131] px-6 py-3 text-xs font-semibold tracking-[0.2em] text-[#fdf9f3] uppercase shadow-[0_14px_30px_rgba(10,14,28,0.45)] transition-colors hover:border-[#fae4a6] sm:px-7"
           >
             <span
               aria-hidden="true"
@@ -392,31 +393,31 @@ export function HeroSection() {
             transition={{ type: "spring", stiffness: 380, damping: 24 }}
           >
             <MusicToggleButton
-              variant="compact"
-              className="rounded-none border-[#c6963a]/70 bg-[#fffcf7]/92 px-4 py-2.5 tracking-[0.12em] uppercase shadow-sm"
+              variant="hero"
+              className="rounded-none border-[#e8cb83]/60 bg-[#131e38]/65 px-4 py-2.5 tracking-[0.12em] uppercase shadow-sm"
             />
           </motion.div>
         </div>
       </div>
 
-      {/* Subtle Bottom-Right Scroll Indicator (leaves walking couple unobstructed) */}
+      {/* Subtle Bottom-Right Scroll Indicator */}
       <motion.button
         data-hero-scroll
         type="button"
         onClick={handleExploreClick}
         aria-label="Scroll to invitation details"
         whileHover={{ y: 2 }}
-        className="absolute right-4 bottom-4 z-20 flex cursor-pointer flex-col items-center gap-1 border border-[#c6963a]/55 bg-[#fdf8ee]/90 px-3.5 py-1.5 text-[#6d142b] shadow-sm transition-colors hover:bg-[#fffcf7] sm:right-8 sm:bottom-6"
+        className="absolute right-4 bottom-4 z-20 flex cursor-pointer flex-col items-center gap-1 border border-[#e8cb83]/55 bg-[#150812]/75 px-3.5 py-1.5 text-[#fae4a6] shadow-md backdrop-blur-md transition-colors hover:bg-[#2a0b1d]/85 sm:right-8 sm:bottom-6"
       >
         <span className="font-[family-name:var(--font-display-royal)] text-[9px] font-semibold tracking-[0.28em] uppercase">
           Scroll to Enter
         </span>
-        <span className="relative h-3.5 w-px overflow-hidden bg-[#c6963a]/40">
+        <span className="relative h-3.5 w-px overflow-hidden bg-[#e8cb83]/35">
           <motion.span
             aria-hidden="true"
             animate={{ y: ["-100%", "120%"] }}
             transition={{ duration: 1.7, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute inset-x-0 top-0 h-2 bg-[#8c1238]"
+            className="absolute inset-x-0 top-0 h-2 bg-[#fae4a6]"
           />
         </span>
       </motion.button>

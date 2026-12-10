@@ -21,9 +21,16 @@ export interface EngagementPBRMaterialSet {
   familySaffron: THREE.MeshPhysicalMaterial;
   familySage: THREE.MeshPhysicalMaterial;
   courtyardFloor: THREE.MeshStandardMaterial;
+  daisTop: THREE.MeshStandardMaterial;
   sandstone: THREE.MeshStandardMaterial;
+  sandstoneTrim: THREE.MeshStandardMaterial;
   marbleIvory: THREE.MeshStandardMaterial;
+  skyDome: THREE.MeshBasicMaterial;
   lanternGlow: THREE.MeshStandardMaterial;
+  flameEmissive: THREE.MeshBasicMaterial;
+  dustMoteGold: THREE.MeshBasicMaterial;
+  marigoldGold: THREE.MeshPhysicalMaterial;
+  marigoldCrimson: THREE.MeshPhysicalMaterial;
   petalRose: THREE.MeshPhysicalMaterial;
   petalBlush: THREE.MeshPhysicalMaterial;
   envMap: THREE.Texture;
@@ -327,13 +334,221 @@ function createCourtyardTileTexture() {
   const map = new THREE.CanvasTexture(colC);
   map.colorSpace = THREE.SRGBColorSpace;
   map.wrapS = map.wrapT = THREE.RepeatWrapping;
-  map.repeat.set(5, 5);
+  map.repeat.set(6, 6);
 
   const bumpMap = new THREE.CanvasTexture(bumpC);
   bumpMap.wrapS = bumpMap.wrapT = THREE.RepeatWrapping;
-  bumpMap.repeat.set(5, 5);
+  bumpMap.repeat.set(6, 6);
 
   return { map, bumpMap };
+}
+
+function createJaipurSandstoneTextures() {
+  const size = 512;
+  const [colC, colCtx] = makeCanvas(size, size);
+  const [bumpC, bumpCtx] = makeCanvas(size, size);
+
+  colCtx.fillStyle = "#d3a172";
+  colCtx.fillRect(0, 0, size, size);
+
+  bumpCtx.fillStyle = "#888888";
+  bumpCtx.fillRect(0, 0, size, size);
+
+  const rows = 8;
+  const rowH = size / rows;
+  let seed = 4099;
+  const rand = () => {
+    seed = (seed * 16807) % 2147483647;
+    return (seed - 1) / 2147483646;
+  };
+
+  for (let r = 0; r < rows; r++) {
+    const y = r * rowH;
+    const cols = 4;
+    const colW = size / cols;
+    const offset = r % 2 === 0 ? 0 : colW * 0.5;
+    for (let c = -1; c <= cols; c++) {
+      const x = c * colW + offset;
+      const shade = Math.floor((rand() - 0.5) * 18);
+      colCtx.fillStyle = `rgb(${210 + shade}, ${158 + Math.floor(shade * 0.85)}, ${112 + Math.floor(shade * 0.7)})`;
+      colCtx.fillRect(x + 2, y + 2, colW - 4, rowH - 4);
+
+      bumpCtx.strokeStyle = "#525252";
+      bumpCtx.lineWidth = 3;
+      bumpCtx.strokeRect(x, y, colW, rowH);
+    }
+  }
+
+  for (let i = 0; i < 6000; i++) {
+    const x = rand() * size;
+    const y = rand() * size;
+    colCtx.fillStyle =
+      rand() > 0.5 ? "rgba(255,236,214,0.09)" : "rgba(128,74,40,0.08)";
+    colCtx.fillRect(x, y, 2, 2);
+    const bv = Math.floor(114 + rand() * 34);
+    bumpCtx.fillStyle = `rgb(${bv},${bv},${bv})`;
+    bumpCtx.fillRect(x, y, 2, 2);
+  }
+
+  const map = new THREE.CanvasTexture(colC);
+  map.colorSpace = THREE.SRGBColorSpace;
+  map.wrapS = map.wrapT = THREE.RepeatWrapping;
+  map.repeat.set(2, 2);
+
+  const bumpMap = new THREE.CanvasTexture(bumpC);
+  bumpMap.wrapS = bumpMap.wrapT = THREE.RepeatWrapping;
+  bumpMap.repeat.set(2, 2);
+
+  return { map, bumpMap };
+}
+
+function createMakranaMarbleTextures() {
+  const size = 512;
+  const [colC, colCtx] = makeCanvas(size, size);
+  const [bumpC, bumpCtx] = makeCanvas(size, size);
+
+  colCtx.fillStyle = "#f4ead7";
+  colCtx.fillRect(0, 0, size, size);
+
+  bumpCtx.fillStyle = "#848484";
+  bumpCtx.fillRect(0, 0, size, size);
+
+  let seed = 8821;
+  const rand = () => {
+    seed = (seed * 16807) % 2147483647;
+    return (seed - 1) / 2147483646;
+  };
+
+  // Delicate organic marble veining
+  for (let v = 0; v < 22; v++) {
+    colCtx.beginPath();
+    let vx = rand() * size;
+    let vy = rand() * size;
+    colCtx.moveTo(vx, vy);
+    for (let s = 0; s < 10; s++) {
+      vx += 24 + rand() * 44;
+      vy += (rand() - 0.45) * 48;
+      colCtx.lineTo(vx, vy);
+    }
+    colCtx.strokeStyle =
+      v % 3 === 0 ? "rgba(196, 152, 82, 0.14)" : "rgba(182, 148, 122, 0.16)";
+    colCtx.lineWidth = 1.2 + rand() * 2.4;
+    colCtx.stroke();
+  }
+
+  const map = new THREE.CanvasTexture(colC);
+  map.colorSpace = THREE.SRGBColorSpace;
+  map.wrapS = map.wrapT = THREE.RepeatWrapping;
+
+  const bumpMap = new THREE.CanvasTexture(bumpC);
+  bumpMap.wrapS = bumpMap.wrapT = THREE.RepeatWrapping;
+
+  return { map, bumpMap };
+}
+
+function createDaisMandalaTexture() {
+  const size = 1024;
+  const [c, ctx] = makeCanvas(size, size);
+  const cx = size * 0.5;
+  const cy = size * 0.5;
+
+  const bgGrad = ctx.createRadialGradient(cx, cy, 40, cx, cy, size * 0.5);
+  bgGrad.addColorStop(0, "#fbf3e4");
+  bgGrad.addColorStop(0.7, "#f2e2c7");
+  bgGrad.addColorStop(1, "#e2c89f");
+  ctx.fillStyle = bgGrad;
+  ctx.fillRect(0, 0, size, size);
+
+  // Outer crimson & gold inlay rings
+  ctx.strokeStyle = "rgba(140, 18, 56, 0.55)";
+  ctx.lineWidth = 10;
+  ctx.beginPath();
+  ctx.arc(cx, cy, size * 0.45, 0, Math.PI * 2);
+  ctx.stroke();
+
+  ctx.strokeStyle = "rgba(198, 150, 58, 0.85)";
+  ctx.lineWidth = 5;
+  ctx.beginPath();
+  ctx.arc(cx, cy, size * 0.43, 0, Math.PI * 2);
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.arc(cx, cy, size * 0.31, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // 16-petal Jaipur lotus inlay
+  for (let i = 0; i < 16; i++) {
+    const a = (i / 16) * Math.PI * 2;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(a);
+    ctx.fillStyle =
+      i % 2 === 0 ? "rgba(140, 18, 56, 0.16)" : "rgba(198, 150, 58, 0.2)";
+    ctx.strokeStyle = "rgba(198, 150, 58, 0.55)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(0, -size * 0.1);
+    ctx.quadraticCurveTo(size * 0.055, -size * 0.24, 0, -size * 0.37);
+    ctx.quadraticCurveTo(-size * 0.055, -size * 0.24, 0, -size * 0.1);
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Center jewel medallion
+  ctx.fillStyle = "rgba(198, 150, 58, 0.35)";
+  ctx.beginPath();
+  ctx.arc(cx, cy, size * 0.075, 0, Math.PI * 2);
+  ctx.fill();
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function createDuskSkyTexture() {
+  const w = 1024;
+  const h = 512;
+  const [c, ctx] = makeCanvas(w, h);
+
+  const skyGrad = ctx.createLinearGradient(0, 0, 0, h);
+  skyGrad.addColorStop(0.0, "#7c3f58"); // dusty twilight rose-plum zenith
+  skyGrad.addColorStop(0.28, "#c26c7d"); // Jaipur dusk rose
+  skyGrad.addColorStop(0.52, "#f0a98e"); // warm coral-peach sunset
+  skyGrad.addColorStop(0.66, "#f8d39a"); // golden-hour horizon glow
+  skyGrad.addColorStop(0.82, "#edd2ae"); // warm palace haze
+  skyGrad.addColorStop(1.0, "#c89b6d");
+  ctx.fillStyle = skyGrad;
+  ctx.fillRect(0, 0, w, h);
+
+  // Soft solar glow centered behind rear arcade
+  const sunGlow = ctx.createRadialGradient(w * 0.5, h * 0.62, 10, w * 0.5, h * 0.62, w * 0.35);
+  sunGlow.addColorStop(0, "rgba(255, 245, 210, 0.68)");
+  sunGlow.addColorStop(0.45, "rgba(255, 208, 140, 0.28)");
+  sunGlow.addColorStop(1, "rgba(255, 208, 140, 0)");
+  ctx.fillStyle = sunGlow;
+  ctx.fillRect(0, 0, w, h);
+
+  // Subtle distant Aravalli hills ridge
+  ctx.fillStyle = "rgba(116, 56, 72, 0.26)";
+  ctx.beginPath();
+  ctx.moveTo(0, h * 0.69);
+  for (let x = 0; x <= w; x += 32) {
+    const hillY =
+      h * 0.67 -
+      Math.sin(x * 0.008) * 14 -
+      Math.cos(x * 0.021) * 9 -
+      Math.sin(x * 0.045) * 4;
+    ctx.lineTo(x, hillY);
+  }
+  ctx.lineTo(w, h);
+  ctx.lineTo(0, h);
+  ctx.closePath();
+  ctx.fill();
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
 }
 
 function createWarmCourtyardEnvMap(renderer: THREE.WebGLRenderer): THREE.Texture {
@@ -344,15 +559,16 @@ function createWarmCourtyardEnvMap(renderer: THREE.WebGLRenderer): THREE.Texture
   const domeGeo = new THREE.SphereGeometry(20, 24, 16);
   const [c, ctx] = makeCanvas(256, 128);
   const grad = ctx.createLinearGradient(0, 0, 0, 128);
-  grad.addColorStop(0.0, "#fff4de"); // warm sky zenith
-  grad.addColorStop(0.45, "#ffd79d"); // golden horizon glow
-  grad.addColorStop(0.6, "#f4b97c"); // amber courtyard walls
-  grad.addColorStop(1.0, "#8f5934"); // warm sandstone bounce
+  grad.addColorStop(0.0, "#fff5e4"); // luminous zenith
+  grad.addColorStop(0.32, "#f7c2ae"); // rose twilight
+  grad.addColorStop(0.52, "#ffd99c"); // golden-hour horizon
+  grad.addColorStop(0.68, "#e6a775"); // sandstone bounce
+  grad.addColorStop(1.0, "#854c2e"); // warm floor reflection
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 256, 128);
-  // Warm key sun hotspot for subtle specular catchlights on gold rings
-  const sunGrad = ctx.createRadialGradient(170, 36, 2, 170, 36, 36);
-  sunGrad.addColorStop(0, "rgba(255, 252, 235, 1)");
+  // Warm key sun hotspot for specular catchlights on gold rings & diamonds
+  const sunGrad = ctx.createRadialGradient(170, 36, 2, 170, 36, 42);
+  sunGrad.addColorStop(0, "rgba(255, 252, 238, 1)");
   sunGrad.addColorStop(1, "rgba(255, 235, 190, 0)");
   ctx.fillStyle = sunGrad;
   ctx.fillRect(0, 0, 256, 128);
@@ -437,6 +653,17 @@ export function createEngagementPBRMaterials(
   const floorTex = createCourtyardTileTexture();
   trackTex(floorTex.map);
   trackTex(floorTex.bumpMap);
+
+  const sandstoneTex = createJaipurSandstoneTextures();
+  trackTex(sandstoneTex.map);
+  trackTex(sandstoneTex.bumpMap);
+
+  const marbleTex = createMakranaMarbleTextures();
+  trackTex(marbleTex.map);
+  trackTex(marbleTex.bumpMap);
+
+  const daisMandalaTex = trackTex(createDaisMandalaTexture());
+  const skyDomeTex = trackTex(createDuskSkyTexture());
 
   const skinJugal = trackMat(
     new THREE.MeshPhysicalMaterial({
@@ -559,23 +786,23 @@ export function createEngagementPBRMaterials(
 
   const antiqueGold = trackMat(
     new THREE.MeshStandardMaterial({
-      color: new THREE.Color("#d6aa4f"),
-      metalness: 0.88,
-      roughness: 0.27,
-      envMapIntensity: 0.92,
+      color: new THREE.Color("#deb259"),
+      metalness: 0.9,
+      roughness: 0.22,
+      envMapIntensity: 1.35,
     })
   );
 
   const diamondStone = trackMat(
     new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color("#fffdf9"),
-      metalness: 0.05,
-      roughness: 0.06,
+      color: new THREE.Color("#fffefb"),
+      metalness: 0.04,
+      roughness: 0.04,
       clearcoat: 1.0,
-      clearcoatRoughness: 0.04,
-      ior: 2.2,
+      clearcoatRoughness: 0.03,
+      ior: 2.35,
       reflectivity: 1.0,
-      envMapIntensity: 1.4,
+      envMapIntensity: 1.85,
     })
   );
 
@@ -662,37 +889,104 @@ export function createEngagementPBRMaterials(
     new THREE.MeshStandardMaterial({
       map: floorTex.map,
       bumpMap: floorTex.bumpMap,
-      bumpScale: 0.008,
-      roughness: 0.78,
-      metalness: 0.03,
-      envMapIntensity: 0.48,
+      bumpScale: 0.009,
+      roughness: 0.56,
+      metalness: 0.04,
+      envMapIntensity: 0.72,
+    })
+  );
+
+  const daisTop = trackMat(
+    new THREE.MeshStandardMaterial({
+      map: daisMandalaTex,
+      bumpMap: marbleTex.bumpMap,
+      bumpScale: 0.004,
+      roughness: 0.42,
+      metalness: 0.05,
+      envMapIntensity: 0.8,
     })
   );
 
   const sandstone = trackMat(
     new THREE.MeshStandardMaterial({
-      color: new THREE.Color("#cfa06d"),
-      roughness: 0.88,
+      map: sandstoneTex.map,
+      bumpMap: sandstoneTex.bumpMap,
+      bumpScale: 0.012,
+      roughness: 0.84,
       metalness: 0.02,
-      envMapIntensity: 0.38,
+      envMapIntensity: 0.45,
+    })
+  );
+
+  const sandstoneTrim = trackMat(
+    new THREE.MeshStandardMaterial({
+      color: new THREE.Color("#be8356"),
+      bumpMap: sandstoneTex.bumpMap,
+      bumpScale: 0.009,
+      roughness: 0.78,
+      metalness: 0.04,
+      envMapIntensity: 0.5,
     })
   );
 
   const marbleIvory = trackMat(
     new THREE.MeshStandardMaterial({
-      color: new THREE.Color("#efe1ca"),
-      roughness: 0.56,
+      map: marbleTex.map,
+      bumpMap: marbleTex.bumpMap,
+      bumpScale: 0.005,
+      roughness: 0.45,
       metalness: 0.03,
-      envMapIntensity: 0.55,
+      envMapIntensity: 0.72,
+    })
+  );
+
+  const skyDome = trackMat(
+    new THREE.MeshBasicMaterial({
+      map: skyDomeTex,
+      side: THREE.BackSide,
+      fog: false,
     })
   );
 
   const lanternGlow = trackMat(
     new THREE.MeshStandardMaterial({
-      color: new THREE.Color("#ffdf94"),
-      emissive: new THREE.Color("#ffb647"),
-      emissiveIntensity: 1.6,
-      roughness: 0.3,
+      color: new THREE.Color("#ffe8ad"),
+      emissive: new THREE.Color("#ffc459"),
+      emissiveIntensity: 2.2,
+      roughness: 0.25,
+    })
+  );
+
+  const flameEmissive = trackMat(
+    new THREE.MeshBasicMaterial({
+      color: new THREE.Color("#ffdf8a"),
+    })
+  );
+
+  const dustMoteGold = trackMat(
+    new THREE.MeshBasicMaterial({
+      color: new THREE.Color("#ffe59e"),
+      transparent: true,
+      opacity: 0.65,
+      depthWrite: false,
+    })
+  );
+
+  const marigoldGold = trackMat(
+    new THREE.MeshPhysicalMaterial({
+      color: new THREE.Color("#f0a224"),
+      roughness: 0.65,
+      sheen: 0.45,
+      sheenColor: new THREE.Color("#ffd875"),
+    })
+  );
+
+  const marigoldCrimson = trackMat(
+    new THREE.MeshPhysicalMaterial({
+      color: new THREE.Color("#b41c47"),
+      roughness: 0.58,
+      sheen: 0.6,
+      sheenColor: new THREE.Color("#ff7b9e"),
     })
   );
 
@@ -737,9 +1031,16 @@ export function createEngagementPBRMaterials(
     familySaffron,
     familySage,
     courtyardFloor,
+    daisTop,
     sandstone,
+    sandstoneTrim,
     marbleIvory,
+    skyDome,
     lanternGlow,
+    flameEmissive,
+    dustMoteGold,
+    marigoldGold,
+    marigoldCrimson,
     petalRose,
     petalBlush,
     envMap,

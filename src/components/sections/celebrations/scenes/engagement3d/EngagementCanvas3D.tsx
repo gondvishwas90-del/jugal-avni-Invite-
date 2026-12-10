@@ -46,10 +46,11 @@ export function EngagementCanvas3D({
       };
     }
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    renderer.setPixelRatio(dpr);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 0.93;
+    renderer.toneMappingExposure = 0.88;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.domElement.style.width = "100%";
@@ -58,7 +59,7 @@ export function EngagementCanvas3D({
     host.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(38, 16 / 9, 0.08, 40);
+    const camera = new THREE.PerspectiveCamera(38, 16 / 9, 0.08, 45);
 
     const materials = createEngagementPBRMaterials(renderer);
     const courtyard = buildRajasthaniCourtyard(scene, materials);
@@ -67,7 +68,7 @@ export function EngagementCanvas3D({
     const jugal = createRiggedCharacter({ role: "jugal", materials });
     const avni = createRiggedCharacter({ role: "avni", materials });
 
-    // Three family members a few steps behind with clear silhouette separation
+    // Three family members on the rear sandstone step with clear silhouette separation
     const famLeft = createRiggedCharacter({ role: "family-elder-man", materials });
     famLeft.rootGroup.position.set(-0.98, 0.12, -1.62);
     famLeft.rootGroup.rotation.y = 0.22;
@@ -101,6 +102,8 @@ export function EngagementCanvas3D({
       avniRing,
       jugalRing,
       petals: courtyard.petals,
+      flames: courtyard.flames,
+      motes: courtyard.motes,
       dispose: () => {
         jugal.skinnedMesh.geometry.dispose();
         avni.skinnedMesh.geometry.dispose();
@@ -146,19 +149,51 @@ export function EngagementCanvas3D({
     );
     visObs.observe(host);
 
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const updateAmbientAtmosphere = (elapsedSec: number) => {
+      for (const f of handles.flames) {
+        const flicker =
+          1 +
+          Math.sin(elapsedSec * 7.5 + f.phase) * 0.14 +
+          Math.cos(elapsedSec * 12.2 + f.phase * 1.7) * 0.08;
+        f.mesh.scale.set(1, f.baseScaleY * flicker, 1);
+      }
+      for (const m of handles.motes) {
+        const yOffset = (elapsedSec * m.speedY + m.phase) % 2.1;
+        const y = 0.55 + ((m.baseY - 0.55 + yOffset) % 2.1);
+        const x = m.baseX + Math.sin(elapsedSec * 0.85 + m.phase) * m.driftAmp;
+        m.mesh.position.set(x, y, m.baseZ);
+      }
+    };
+
     // Render initial frame immediately
     evaluateEngagementScene(handles, timeRef.current, isMobile);
     renderer.render(scene, camera);
 
     let lastRenderedTick = -1;
+    let lastAmbientTime = 0;
     let rafId = 0;
 
-    const loop = () => {
+    const loop = (nowMs: number) => {
       rafId = window.requestAnimationFrame(loop);
       if (!isVisible) return;
-      if (dirtyTickRef.current !== lastRenderedTick) {
+
+      const timelineDirty = dirtyTickRef.current !== lastRenderedTick;
+      const ambientIntervalDue = !prefersReducedMotion && nowMs - lastAmbientTime >= 32;
+
+      if (timelineDirty) {
         lastRenderedTick = dirtyTickRef.current;
         evaluateEngagementScene(handles, timeRef.current, isMobile);
+      }
+
+      if (timelineDirty || ambientIntervalDue) {
+        if (ambientIntervalDue) {
+          lastAmbientTime = nowMs;
+          updateAmbientAtmosphere(nowMs * 0.001);
+        }
         renderer.render(scene, camera);
       }
     };

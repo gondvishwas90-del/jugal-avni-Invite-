@@ -86,39 +86,97 @@ class SkinnedGeometryAccumulator {
       }
     }
 
+    // Detect whether ring progression + radial basis produces inward-pointing triangles
+    let invertWinding = false;
+    if (ringCount >= 2 && radialSegs >= 3) {
+      const rTest = Math.min(Math.floor((ringCount - 1) / 2), ringCount - 2);
+      const a0 = rTest * cols;
+      const b0 = a0 + cols;
+      const d0 = a0 + 1;
+      const pA = new THREE.Vector3(positions[a0 * 3], positions[a0 * 3 + 1], positions[a0 * 3 + 2]);
+      const pB = new THREE.Vector3(positions[b0 * 3], positions[b0 * 3 + 1], positions[b0 * 3 + 2]);
+      const pD = new THREE.Vector3(positions[d0 * 3], positions[d0 * 3 + 1], positions[d0 * 3 + 2]);
+      const e1 = pB.clone().sub(pA);
+      const e2 = pD.clone().sub(pA);
+      const faceN = new THREE.Vector3().crossVectors(e1, e2);
+      const radialOut = pA.clone().sub(rings[rTest].center);
+      if (faceN.dot(radialOut) < 0) {
+        invertWinding = true;
+      }
+    }
+
     for (let r = 0; r < ringCount - 1; r++) {
       for (let s = 0; s < radialSegs; s++) {
         const a = r * cols + s;
         const b = a + cols;
         const c = b + 1;
         const d = a + 1;
-        indices.push(a, b, d);
-        indices.push(b, c, d);
+        if (invertWinding) {
+          indices.push(a, d, b);
+          indices.push(b, d, c);
+        } else {
+          indices.push(a, b, d);
+          indices.push(b, c, d);
+        }
       }
     }
 
-    if (capStart && ringCount > 0) {
+    if (capStart && ringCount >= 2) {
       const first = rings[0];
+      const next = rings[1];
+      const capDir = first.center.clone().sub(next.center);
       const capIdx = positions.length / 3;
       positions.push(first.center.x, first.center.y, first.center.z);
       normals.push(0, -1, 0);
       uvs.push(0.5, first.v);
       pushWeights(first.weights);
+      const p0 = new THREE.Vector3(positions[0], positions[1], positions[2]);
+      const p1 = new THREE.Vector3(positions[3], positions[4], positions[5]);
+      const triN = new THREE.Vector3().crossVectors(
+        p1.clone().sub(first.center),
+        p0.clone().sub(first.center)
+      );
+      const flipCap = triN.dot(capDir) < 0;
       for (let s = 0; s < radialSegs; s++) {
-        indices.push(capIdx, s + 1, s);
+        if (flipCap) {
+          indices.push(capIdx, s, s + 1);
+        } else {
+          indices.push(capIdx, s + 1, s);
+        }
       }
     }
 
-    if (capEnd && ringCount > 0) {
+    if (capEnd && ringCount >= 2) {
       const last = rings[ringCount - 1];
+      const prev = rings[ringCount - 2];
+      const capDir = last.center.clone().sub(prev.center);
       const base = (ringCount - 1) * cols;
       const capIdx = positions.length / 3;
       positions.push(last.center.x, last.center.y, last.center.z);
       normals.push(0, 1, 0);
       uvs.push(0.5, last.v);
       pushWeights(last.weights);
+      const p0 = new THREE.Vector3(
+        positions[base * 3],
+        positions[base * 3 + 1],
+        positions[base * 3 + 2]
+      );
+      const p1 = new THREE.Vector3(
+        positions[(base + 1) * 3],
+        positions[(base + 1) * 3 + 1],
+        positions[(base + 1) * 3 + 2]
+      );
+      const triN = new THREE.Vector3().crossVectors(
+        p0.clone().sub(last.center),
+        p1.clone().sub(last.center)
+      );
+      const flipCap = triN.dot(capDir) < 0;
       for (let s = 0; s < radialSegs; s++) {
-        indices.push(capIdx, base + s, base + s + 1);
+        if (flipCap) {
+          indices.push(capIdx, base + s + 1, base + s);
+        } else {
+          indices.push(capIdx, base + s, base + s + 1);
+        }
       }
     }
 
@@ -368,7 +426,7 @@ export function createRiggedCharacter(options: CharacterBuildOptions): RiggedCha
   const isFemale = isAvni || role === "family-woman" || role === "family-elder-woman";
 
   const scale = isJugal ? 1.0 : isAvni ? 0.93 : role === "family-elder-man" ? 0.98 : 0.91;
-  const handScale = isJugal ? 1.0 : isAvni ? 0.92 : 0.9;
+  const handScale = isJugal ? 0.94 : isAvni ? 0.87 : 0.87;
 
   // Material palette table for the multi-material SkinnedMesh
   const skinMat = isJugal
@@ -743,10 +801,10 @@ export function createRiggedCharacter(options: CharacterBuildOptions): RiggedCha
     const rings = [];
     for (let r = 0; r < skirtRings; r++) {
       const t = r / (skirtRings - 1);
-      const y = THREE.MathUtils.lerp(hipsPos.y + 0.03 * scale, 0.03 * scale, t);
+      const y = THREE.MathUtils.lerp(hipsPos.y + 0.03 * scale, 0.012 * scale, t);
       const flare = Math.pow(t, 0.68);
       const radiusX = THREE.MathUtils.lerp(wTorsoH * 0.95, 0.37 * scale, flare);
-      const radiusZ = THREE.MathUtils.lerp(dTorsoH * 1.18, 0.33 * scale, flare);
+      const radiusZ = THREE.MathUtils.lerp(dTorsoH * 1.18, 0.34 * scale, flare);
       const legMix = t * 0.22;
       rings.push({
         center: new THREE.Vector3(0, y, 0),
@@ -931,13 +989,13 @@ export function createRiggedCharacter(options: CharacterBuildOptions): RiggedCha
       );
     }
 
-    // Sculpted Mojari / Jutti shoe
-    const shoeLen = 0.23 * scale;
+    // Sculpted Mojari / Jutti shoe (tucked discreetly beneath lehenga hem for women)
+    const shoeLen = (isFemale ? 0.14 : 0.23) * scale;
     const shoeH = 0.055 * scale;
-    const shoeGeo = new THREE.CapsuleGeometry(0.038 * scale, shoeLen * 0.52, 6, 12);
+    const shoeGeo = new THREE.CapsuleGeometry(0.036 * scale, shoeLen * 0.48, 6, 12);
     shoeGeo.rotateX(Math.PI / 2);
-    shoeGeo.scale(1.05, 0.72, 1.0);
-    shoeGeo.translate(fPos.x, shoeH * 0.5, fPos.z + 0.055 * scale);
+    shoeGeo.scale(1.02, 0.7, 1.0);
+    shoeGeo.translate(fPos.x, shoeH * 0.5, fPos.z + (isFemale ? 0.018 : 0.055) * scale);
     acc.addRigidGeometry(
       shoeGeo,
       [[idxOf(leg.foot), 0.75], [idxOf(leg.toe), 0.25]],
@@ -1114,13 +1172,11 @@ export function createRiggedCharacter(options: CharacterBuildOptions): RiggedCha
     const armUp = new THREE.Vector3().crossVectors(worldAxisZ, armDir).normalize();
     if (armUp.y < 0) armUp.negate();
 
-    // Sleeve geometry (Jugal: full sherwani sleeve right up to wrist cuff; Avni: 3/4 embroidered choli sleeve)
-    const sleeveEndT = isFemale ? 0.42 : 0.94;
+    // Sleeve geometry (Jugal: full sherwani sleeve up to wrist cuff; Avni: 3/4 embroidered choli sleeve)
+    const sleeveEndT = isFemale ? 0.42 : 0.87;
     const sleeveEndPos = elPos.clone().lerp(wrPos, sleeveEndT);
     const sleeveLipInPos = elPos.clone().lerp(wrPos, sleeveEndT - 0.015);
-    const cuffWeights: [number, number][] = isFemale
-      ? [[idxOf(arm.forearm), 1.0]]
-      : [[idxOf(arm.forearm), 0.85], [idxOf(arm.hand), 0.15]];
+    const cuffWeights: [number, number][] = [[idxOf(arm.forearm), 1.0]];
 
     const sleeveRings = [
       {
@@ -1161,8 +1217,8 @@ export function createRiggedCharacter(options: CharacterBuildOptions): RiggedCha
       },
       {
         center: sleeveEndPos,
-        rx: (isFemale ? 0.034 : 0.033) * scale,
-        rz: (isFemale ? 0.035 : 0.035) * scale,
+        rx: (isFemale ? 0.034 : 0.0305) * scale,
+        rz: (isFemale ? 0.035 : 0.0315) * scale,
         axisX: worldAxisZ,
         axisZ: armUp,
         weights: cuffWeights,
@@ -1182,9 +1238,10 @@ export function createRiggedCharacter(options: CharacterBuildOptions): RiggedCha
     acc.addLoft(sleeveRings, 16, 2, false, false);
 
     // Tight cuff border band hugging the rolled cuff edge
-    const cuffGeo = new THREE.TorusGeometry((isFemale ? 0.033 : 0.032) * scale, 0.0024 * scale, 8, 18);
+    const cuffGeo = new THREE.TorusGeometry((isFemale ? 0.033 : 0.0298) * scale, 0.0022 * scale, 8, 18);
+    const forearmAxis = wrPos.clone().sub(elPos).normalize();
     const cuffMat = new THREE.Matrix4().makeRotationFromQuaternion(
-      new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), armDir)
+      new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), forearmAxis)
     );
     cuffMat.setPosition(sleeveEndPos);
     acc.addRigidGeometry(cuffGeo, cuffWeights, isJugal ? 3 : 4, cuffMat);

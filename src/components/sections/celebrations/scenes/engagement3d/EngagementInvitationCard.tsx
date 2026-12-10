@@ -78,6 +78,19 @@ export function EngagementInvitationCard({
             {event.subtitle}
           </p>
 
+          {event.ritualsIncluded && event.ritualsIncluded.length > 0 ? (
+            <div className="mt-2 flex flex-wrap justify-center gap-1.5">
+              {event.ritualsIncluded.map((ritual) => (
+                <span
+                  key={ritual}
+                  className="rounded-md border border-[#c6963a]/45 bg-[#fffaf0] px-2 py-0.5 text-[11px] font-medium text-[#7f1030]"
+                >
+                  {ritual}
+                </span>
+              ))}
+            </div>
+          ) : null}
+
           {/* Venue Line */}
           <div className="mt-2.5 flex items-center justify-center gap-1.5 border-t border-[#c6963a]/35 pt-2 text-[11px] font-medium text-[#653543] sm:text-xs">
             <MapPin className="h-3.5 w-3.5 shrink-0 text-[#9b1641]" />

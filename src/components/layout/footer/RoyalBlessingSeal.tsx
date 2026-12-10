@@ -2,11 +2,10 @@
 
 import { useCallback, useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValue, useSpring } from "framer-motion";
-import { Sparkles } from "lucide-react";
 import { WEDDING_CONFIG } from "@/data/wedding";
 
 const BLESSINGS = [
-  "Tap the royal seal to illuminate the palace & shower blessings",
+  "Tap the royal seal to shower blessings & kindle the palace lights",
   "Shubh Vivah — May their forever shine like Jaipur gold",
   "Two souls, one timeless journey in Kukas, Jaipur",
   "May every star over Shiv Vilas guard their sacred bond",
@@ -14,18 +13,18 @@ const BLESSINGS = [
 ] as const;
 
 const BURST_PARTICLES = [
-  { angle: -160, dist: 92, size: 7, color: "#f6df98", type: "spark" },
-  { angle: -135, dist: 118, size: 10, color: "#e54c7c", type: "petal" },
-  { angle: -105, dist: 104, size: 6, color: "#fae6ab", type: "spark" },
-  { angle: -75, dist: 122, size: 11, color: "#f29fb9", type: "petal" },
-  { angle: -45, dist: 96, size: 7, color: "#e8cb83", type: "spark" },
-  { angle: -15, dist: 112, size: 9, color: "#d81e5b", type: "petal" },
-  { angle: 15, dist: 98, size: 6, color: "#f6df98", type: "spark" },
-  { angle: 45, dist: 115, size: 10, color: "#e54c7c", type: "petal" },
-  { angle: 78, dist: 90, size: 6, color: "#fae6ab", type: "spark" },
-  { angle: 112, dist: 108, size: 10, color: "#f29fb9", type: "petal" },
-  { angle: 145, dist: 92, size: 7, color: "#e8cb83", type: "spark" },
-  { angle: 175, dist: 106, size: 9, color: "#d81e5b", type: "petal" },
+  { angle: -160, dist: 84, size: 6, color: "#f6df98", type: "spark" },
+  { angle: -135, dist: 106, size: 9, color: "#e54c7c", type: "petal" },
+  { angle: -105, dist: 96, size: 5, color: "#fae6ab", type: "spark" },
+  { angle: -75, dist: 110, size: 10, color: "#f29fb9", type: "petal" },
+  { angle: -45, dist: 88, size: 6, color: "#e8cb83", type: "spark" },
+  { angle: -15, dist: 102, size: 8, color: "#d81e5b", type: "petal" },
+  { angle: 15, dist: 90, size: 5, color: "#f6df98", type: "spark" },
+  { angle: 45, dist: 104, size: 9, color: "#e54c7c", type: "petal" },
+  { angle: 78, dist: 84, size: 5, color: "#fae6ab", type: "spark" },
+  { angle: 112, dist: 98, size: 9, color: "#f29fb9", type: "petal" },
+  { angle: 145, dist: 84, size: 6, color: "#e8cb83", type: "spark" },
+  { angle: 175, dist: 96, size: 8, color: "#d81e5b", type: "petal" },
 ] as const;
 
 interface BurstInstance {
@@ -38,9 +37,9 @@ interface RoyalBlessingSealProps {
 }
 
 /**
- * Interactive magnetic royal crest ("J & A") framed in an orbital stamp.
- * Clicking releases rose petals & sparks, triggers canvas shockwaves,
- * and progressively illuminates the Shiv Vilas palace skyline.
+ * Heirloom velvet & gold-foil wax seal crest ("J & A") framed in a delicate
+ * Rajasthani lotus-halo filigree. Clicking releases rose petals & gold sparks,
+ * triggers celestial ripples, and illuminates the palace lanterns below.
  */
 export function RoyalBlessingSeal({
   blessingCount,
@@ -61,8 +60,8 @@ export function RoyalBlessingSeal({
       const rect = el.getBoundingClientRect();
       const dx = event.clientX - (rect.left + rect.width / 2);
       const dy = event.clientY - (rect.top + rect.height / 2);
-      rawX.set(Math.max(-16, Math.min(16, dx * 0.24)));
-      rawY.set(Math.max(-16, Math.min(16, dy * 0.24)));
+      rawX.set(Math.max(-12, Math.min(12, dx * 0.2)));
+      rawY.set(Math.max(-12, Math.min(12, dy * 0.2)));
     },
     [rawX, rawY]
   );
@@ -89,36 +88,47 @@ export function RoyalBlessingSeal({
         ref={containerRef}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        className="relative flex h-40 w-40 items-center justify-center"
+        className="relative flex h-36 w-36 items-center justify-center"
       >
-        {/* Soft pulsing gold radial halo */}
+        {/* Warm candlelit radial glow */}
         <div
           aria-hidden="true"
-          className="animate-diya-pulse pointer-events-none absolute inset-2 rounded-full bg-radial from-[#e8cb83]/32 via-[#d81e5b]/14 to-transparent blur-lg"
+          className="animate-diya-pulse pointer-events-none absolute inset-3 rounded-full bg-radial from-[#e8cb83]/26 via-[#b81d4d]/12 to-transparent blur-lg"
         />
 
-        {/* Rotating Sanskrit/Editorial Orbit Stamp */}
+        {/* Delicate Rotating 12-Petal Lotus Filigree Halo */}
         <svg
           aria-hidden="true"
           viewBox="0 0 160 160"
-          className="animate-mandala-slow pointer-events-none absolute inset-0 h-full w-full text-[#e8cb83]/55"
+          className="animate-mandala-slow pointer-events-none absolute inset-0 h-full w-full text-[#e8cb83]/45"
+          fill="none"
         >
-          <defs>
-            <path
-              id="royal-seal-orbit-text"
-              d="M 80, 80 m -62, 0 a 62,62 0 1,1 124,0 a 62,62 0 1,1 -124,0"
-            />
-          </defs>
-          <text
-            fill="currentColor"
-            fontSize="7.4"
-            letterSpacing="3.35"
-            className="font-[family-name:var(--font-display-royal)] uppercase"
-          >
-            <textPath href="#royal-seal-orbit-text">
-              SHUBH VIVAH • JAIPUR 2027 • JUGAL &amp; AVNI •
-            </textPath>
-          </text>
+          <circle
+            cx="80"
+            cy="80"
+            r="68"
+            stroke="currentColor"
+            strokeWidth="0.6"
+            strokeDasharray="2 4"
+          />
+          <circle
+            cx="80"
+            cy="80"
+            r="59"
+            stroke="currentColor"
+            strokeWidth="0.5"
+            strokeOpacity="0.65"
+          />
+          {Array.from({ length: 12 }).map((_, idx) => (
+            <g key={idx} transform={`rotate(${idx * 30} 80 80)`}>
+              <path
+                d="M80 12 Q84 18 80 23 Q76 18 80 12 Z"
+                fill="currentColor"
+                fillOpacity="0.35"
+              />
+              <circle cx="80" cy="8" r="1.2" fill="currentColor" fillOpacity="0.7" />
+            </g>
+          ))}
         </svg>
 
         {/* Celebratory petal & spark bursts */}
@@ -156,7 +166,7 @@ export function RoyalBlessingSeal({
                           ? particle.size * 1.35
                           : particle.size,
                       backgroundColor: particle.color,
-                      boxShadow: `0 0 12px ${particle.color}`,
+                      boxShadow: `0 0 10px ${particle.color}`,
                     }}
                     className={
                       particle.type === "petal"
@@ -170,16 +180,16 @@ export function RoyalBlessingSeal({
           ))}
         </AnimatePresence>
 
-        {/* Magnetic Sculpted Brass & Velvet Wax Seal Button */}
+        {/* Sculpted Velvet & Antique Brass Monogram Seal */}
         <motion.button
           type="button"
           onClick={handleShowerBlessing}
           style={{ x: springX, y: springY }}
-          whileTap={{ scale: 0.91 }}
+          whileTap={{ scale: 0.93 }}
           aria-label="Tap the royal J and A seal to shower wedding blessings and light the palace"
-          className="group relative flex h-24 w-24 cursor-pointer items-center justify-center rounded-full border border-[#e8cb83]/70 bg-gradient-to-br from-[#891439] via-[#4a081d] to-[#24030e] shadow-[0_16px_38px_-8px_rgba(0,0,0,0.75),inset_0_1px_1px_rgba(255,236,184,0.4)] transition-shadow duration-300 hover:border-[#fae4a6] hover:shadow-[0_0_38px_rgba(232,203,131,0.42),inset_0_1px_2px_rgba(255,236,184,0.55)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e8cb83]"
+          className="group relative flex h-[86px] w-[86px] cursor-pointer items-center justify-center rounded-full border border-[#e8cb83]/65 bg-gradient-to-br from-[#7e1134] via-[#4a081d] to-[#23030d] shadow-[0_14px_34px_-8px_rgba(0,0,0,0.75),inset_0_1px_1px_rgba(255,236,184,0.38)] transition-all duration-300 hover:border-[#fae4a6] hover:shadow-[0_0_32px_rgba(232,203,131,0.36),inset_0_1px_2px_rgba(255,236,184,0.5)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e8cb83]"
         >
-          {/* Decorative filigree ring */}
+          {/* Fine Inner Engraved Rings */}
           <svg
             aria-hidden="true"
             viewBox="0 0 100 100"
@@ -190,11 +200,10 @@ export function RoyalBlessingSeal({
               data-footer-draw
               cx="50"
               cy="50"
-              r="45"
+              r="44"
               stroke="currentColor"
-              strokeOpacity="0.55"
-              strokeWidth="0.9"
-              strokeDasharray="3 3"
+              strokeOpacity="0.5"
+              strokeWidth="0.8"
             />
             <circle
               data-footer-draw
@@ -202,31 +211,29 @@ export function RoyalBlessingSeal({
               cy="50"
               r="38"
               stroke="currentColor"
-              strokeOpacity="0.35"
-              strokeWidth="0.7"
+              strokeOpacity="0.28"
+              strokeWidth="0.6"
+              strokeDasharray="2 2.5"
             />
           </svg>
 
-          <div className="relative flex flex-col items-center">
-            <span className="font-[family-name:var(--font-display-royal)] text-lg font-semibold tracking-[0.14em] text-[#fae4a6] transition-transform duration-300 group-hover:scale-105">
-              {WEDDING_CONFIG.couple.monogram}
-            </span>
-            <Sparkles className="mt-0.5 h-3 w-3 text-[#e8cb83]/85 transition-transform duration-300 group-hover:rotate-12" />
-          </div>
+          <span className="relative font-[family-name:var(--font-display-royal)] text-[17px] font-medium tracking-[0.12em] text-[#fae4a6] transition-transform duration-300 group-hover:scale-105">
+            {WEDDING_CONFIG.couple.monogram}
+          </span>
         </motion.button>
       </div>
 
-      {/* Rotating poetic blessing prompt + live session counter */}
+      {/* Poetic Italic Blessing Prompt & Subtle Offered Counter */}
       <div className="mt-1 flex flex-col items-center gap-2">
-        <div className="min-h-[20px]">
+        <div className="min-h-[24px] px-4">
           <AnimatePresence mode="wait">
             <motion.p
               key={blessingCount % BLESSINGS.length}
-              initial={{ opacity: 0, y: 6 }}
+              initial={{ opacity: 0, y: 5 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
+              exit={{ opacity: 0, y: -5 }}
               transition={{ duration: 0.35 }}
-              className="text-center text-[11px] tracking-[0.16em] text-[#f2d694]/90 uppercase"
+              className="text-center font-serif text-[15px] italic tracking-wide text-[#f4dfba]/90"
             >
               {activeMessage}
             </motion.p>
@@ -235,12 +242,12 @@ export function RoyalBlessingSeal({
 
         {blessingCount > 0 && (
           <motion.span
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#e8cb83]/35 bg-[#360717]/80 px-3 py-0.5 font-[family-name:var(--font-display-royal)] text-[9.5px] tracking-[0.2em] text-[#fae4a6] uppercase"
+            initial={{ opacity: 0, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="inline-flex items-center gap-2 rounded-full border border-[#e8cb83]/30 bg-[#2d0513]/75 px-3.5 py-0.5 font-[family-name:var(--font-display-royal)] text-[9.5px] tracking-[0.22em] text-[#f2d694] uppercase"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-[#e8cb83] shadow-[0_0_8px_#fae4a6]" />
-            {blessingCount} {blessingCount === 1 ? "Blessing" : "Blessings"} Illuminated
+            <span className="h-1 w-1 rotate-45 bg-[#e8cb83]" />
+            {blessingCount} {blessingCount === 1 ? "Blessing" : "Blessings"} Offered
           </motion.span>
         )}
       </div>

@@ -100,5 +100,19 @@ export interface EngagementSceneHandles {
     rotSpeed: [number, number, number];
     phase: number;
   }[];
+  flames: {
+    mesh: THREE.Mesh;
+    baseScaleY: number;
+    phase: number;
+  }[];
+  motes: {
+    mesh: THREE.Mesh;
+    baseX: number;
+    baseY: number;
+    baseZ: number;
+    speedY: number;
+    driftAmp: number;
+    phase: number;
+  }[];
   dispose: () => void;
 }
