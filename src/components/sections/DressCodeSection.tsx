@@ -18,7 +18,7 @@ export function DressCodeSection() {
           />
         </ScrollReveal>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mx-auto mt-12 grid max-w-5xl grid-cols-1 gap-6 sm:grid-cols-2">
           {WEDDING_CONFIG.dressCodes.map((item, idx) => (
             <ScrollReveal key={item.id} delayMs={idx * 65}>
               <article className="flex h-full flex-col justify-between rounded-2xl border border-[#c6963a]/40 bg-[#fffcf7] p-6 shadow-[0_14px_34px_-16px_rgba(54,9,24,0.2)] transition-all duration-300 hover:-translate-y-1 hover:border-[#c6963a]/75">

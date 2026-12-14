@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Agentation } from "agentation";
 import {
+  Alex_Brush,
   Cinzel,
   Cormorant_Garamond,
-  Great_Vibes,
   Plus_Jakarta_Sans,
 } from "next/font/google";
 import "./globals.css";
@@ -28,7 +28,7 @@ const royalDisplay = Cinzel({
   variable: "--font-display-royal",
 });
 
-const royalCalligraphy = Great_Vibes({
+const royalCalligraphy = Alex_Brush({
   subsets: ["latin"],
   weight: ["400"],
   variable: "--font-calligraphy",

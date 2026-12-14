@@ -184,15 +184,6 @@ export const WEDDING_CONFIG = {
       paletteSwatches: ["#E9B949", "#E85D75", "#FDF6EC"],
     },
     {
-      id: "dc-carnival",
-      eventTitle: "Carnival (Daytime)",
-      dateLabel: "27 February 2027",
-      attire: "TBC",
-      palette: "TBC",
-      notes: "Daytime carnival styling suggestions are TBC.",
-      paletteSwatches: ["#D81E5B", "#F2A65A", "#F8EFE2"],
-    },
-    {
       id: "dc-sangeet-cocktail",
       eventTitle: "Sangeet & Cocktail",
       dateLabel: "27 February 2027 (Evening)",

@@ -14,7 +14,7 @@ export function downloadWeddingIcs(): void {
     "DTSTART;VALUE=DATE:20270226",
     "DTEND;VALUE=DATE:20270301",
     "SUMMARY:Jugal & Avni — Royal Wedding Celebrations",
-    "DESCRIPTION:Hosted by The Panchal Family. Three days of Engagement, Carnival, Sangeet, and the Sacred Wedding at Shiv Vilas Resort, Kukas, Jaipur.",
+    "DESCRIPTION:Hosted by The Panchal Family. Three days of Engagement, Mehendi & Haldi, Sangeet, and the Sacred Wedding at Shiv Vilas Resort, Kukas, Jaipur.",
     "LOCATION:Shiv Vilas Resort, Kukas, Jaipur, Rajasthan, India",
     "STATUS:CONFIRMED",
     "END:VEVENT",

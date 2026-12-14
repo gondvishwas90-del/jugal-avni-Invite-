@@ -11,8 +11,8 @@ import { MandalaPattern } from "@/components/ornaments/MandalaPattern";
 import { RoyalCornerOrnament } from "@/components/ornaments/PalaceArch";
 import { RoyalDivider } from "@/components/ornaments/RoyalDivider";
 import { TwilightCelestialCanvas } from "@/components/layout/footer/TwilightCelestialCanvas";
-import { PalaceTwilightSkyline } from "@/components/layout/footer/PalaceTwilightSkyline";
 import { RoyalBlessingSeal } from "@/components/layout/footer/RoyalBlessingSeal";
+import { TypeGardenBackdrop } from "@/components/layout/footer/TypeGardenBackdrop";
 import { BaraatProcession } from "@/components/layout/footer/baraat/BaraatProcession";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -118,36 +118,6 @@ export function Footer() {
         }
       });
 
-      gsap.fromTo(
-        "[data-skyline-far]",
-        { y: 20 },
-        {
-          y: -8,
-          ease: "none",
-          scrollTrigger: {
-            trigger: root,
-            start: "top bottom",
-            end: "bottom bottom",
-            scrub: 0.9,
-          },
-        }
-      );
-
-      gsap.fromTo(
-        "[data-skyline-mid]",
-        { y: 12 },
-        {
-          y: -2,
-          ease: "none",
-          scrollTrigger: {
-            trigger: root,
-            start: "top bottom",
-            end: "bottom bottom",
-            scrub: 0.9,
-          },
-        }
-      );
-
       const revealTl = gsap.timeline({
         scrollTrigger: {
           trigger: root,
@@ -226,7 +196,7 @@ export function Footer() {
           className="pointer-events-none absolute -top-24 left-1/2 h-[34rem] w-[34rem] -translate-x-1/2 opacity-[0.055]"
         />
 
-        <div className="relative z-10 mx-auto max-w-5xl px-4 pt-14 pb-4 sm:px-6 sm:pt-16 lg:px-8">
+        <div className="relative z-10 mx-auto max-w-5xl px-4 pt-14 pb-14 sm:px-6 sm:pt-16 sm:pb-16 lg:px-8">
           {/* Sacred Invocation & Heirloom Wax Blessing Seal */}
           <div
             data-footer-stagger
@@ -246,11 +216,14 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Heirloom Editorial Wedding Monograph */}
-          <div
-            data-footer-stagger
-            className="relative mx-auto mt-10 max-w-4xl rounded-2xl border border-[#e8cb83]/30 bg-gradient-to-b from-[#330616]/60 via-[#260410]/70 to-[#1c030b]/80 px-6 py-10 text-center shadow-[0_32px_70px_-24px_rgba(0,0,0,0.75)] backdrop-blur-[3px] sm:px-12 sm:py-12"
-          >
+          {/* Heirloom Editorial Wedding Monograph with Type Garden Botanical Backdrop */}
+          <div className="relative mx-auto mt-10 max-w-4xl">
+            <TypeGardenBackdrop />
+
+            <div
+              data-footer-stagger
+              className="relative z-10 rounded-2xl border border-[#e8cb83]/30 bg-gradient-to-b from-[#330616]/52 via-[#260410]/60 to-[#1c030b]/68 px-6 py-10 text-center shadow-[0_32px_70px_-24px_rgba(0,0,0,0.75)] backdrop-blur-[2px] sm:px-12 sm:py-12"
+            >
             {/* Inner Engraved Hairline Frame */}
             <div
               aria-hidden="true"
@@ -394,13 +367,8 @@ export function Footer() {
               </nav>
             </div>
           </div>
+          </div>
         </div>
-
-        {/* Atmospheric Rajasthani Palace Horizon Anchoring the Sanctum */}
-        <PalaceTwilightSkyline
-          className="-mt-4 sm:-mt-8"
-          blessingCount={blessingCount}
-        />
       </div>
 
       {/* ACT III: Quiet Luxury Colophon */}
