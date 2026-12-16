@@ -83,15 +83,18 @@ export function RoyalCountdownArch({
           <circle cx="123" cy="26" r="1.4" fill="currentColor" fillOpacity="0.75" />
         </svg>
 
-        {/* Warm Ambient Diya Glow Behind Dial */}
+        {/* Warm Ambient Diya Glow Behind Dial (radial-gradient avoids GPU blur-2xl jank) */}
         <div
           aria-hidden="true"
           className={cn(
-            "pointer-events-none absolute top-1/2 left-1/2 h-28 w-28 -translate-x-1/2 -translate-y-1/2 rounded-full blur-2xl",
-            isPulseUnit
-              ? "animate-diya-pulse bg-[#e8cb83]/22"
-              : "bg-[#d81e5b]/16"
+            "pointer-events-none absolute top-1/2 left-1/2 h-36 w-36 -translate-x-1/2 -translate-y-1/2 rounded-full",
+            isPulseUnit && "animate-diya-pulse"
           )}
+          style={{
+            background: isPulseUnit
+              ? "radial-gradient(circle, rgba(232,203,131,0.28) 0%, rgba(232,203,131,0.08) 45%, transparent 72%)"
+              : "radial-gradient(circle, rgba(216,30,91,0.22) 0%, rgba(216,30,91,0.06) 45%, transparent 72%)",
+          }}
         />
 
         {/* Celestial Horology Progress Ring + Numeral */}
@@ -128,7 +131,7 @@ export function RoyalCountdownArch({
               cy="54"
               r={DIAL_RADIUS}
               fill="none"
-              stroke="url(#royalDialGrad)"
+              stroke={`url(#royalDialGrad-${label})`}
               strokeWidth="2.6"
               strokeLinecap="round"
               strokeDasharray={DIAL_CIRCUMFERENCE}
@@ -136,7 +139,7 @@ export function RoyalCountdownArch({
               className="transition-[stroke-dashoffset] duration-700 ease-out"
             />
             <defs>
-              <linearGradient id="royalDialGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <linearGradient id={`royalDialGrad-${label}`} x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stopColor="#fae5aa" />
                 <stop offset="50%" stopColor="#d81e5b" />
                 <stop offset="100%" stopColor="#e8cb83" />

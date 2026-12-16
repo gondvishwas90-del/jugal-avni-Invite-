@@ -279,14 +279,17 @@
 }
 
 .animate-mandala-slow {
+  will-change: transform;
   animation: slowSpin 90s linear infinite;
 }
 
 .animate-mandala-reverse {
+  will-change: transform;
   animation: slowSpinReverse 110s linear infinite;
 }
 
 .animate-diya-pulse {
+  will-change: transform, opacity;
   animation: diyaPulse 3.6s ease-in-out infinite;
 }
 
@@ -295,7 +298,15 @@
 }
 
 .animate-petal-drift {
+  will-change: transform, opacity;
   animation: petalDrift linear infinite;
+}
+
+.countdown-paused .animate-mandala-slow,
+.countdown-paused .animate-mandala-reverse,
+.countdown-paused .animate-diya-pulse,
+.countdown-paused .animate-petal-drift {
+  animation-play-state: paused !important;
 }
 
 @keyframes royalMarquee {

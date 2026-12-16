@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowDown, Calendar, MapPin, Sparkles } from "lucide-react";
 import { WEDDING_CONFIG } from "@/data/wedding";
 import { FloatingPetals, MandalaPattern } from "@/components/ornaments/MandalaPattern";
@@ -34,7 +34,8 @@ function computeTimeLeft(targetTimestamp: number): TimeLeft {
   return { completed: false, days, hours, minutes, seconds };
 }
 
-export function CountdownSection() {
+/** Isolated ticking state so the 1s interval never re-renders background mandalas/petals */
+function CountdownPavilion() {
   const targetTimestamp = new Date(WEDDING_CONFIG.countdown.targetIso).getTime();
   const [timeLeft, setTimeLeft] = useState<TimeLeft | null>(null);
 
@@ -72,10 +73,125 @@ export function CountdownSection() {
     },
   ];
 
+  if (timeLeft?.completed) {
+    return (
+      <div className="relative mx-auto max-w-2xl overflow-hidden rounded-3xl border border-[#e8cb83]/60 bg-gradient-to-b from-[#4f0921] via-[#380617] to-[#27030f] px-8 py-14 text-center shadow-[0_32px_80px_rgba(0,0,0,0.55)]">
+        <RoyalCornerOrnament className="absolute top-3 left-3 opacity-80" />
+        <RoyalCornerOrnament flipX className="absolute top-3 right-3 opacity-80" />
+        <RoyalCornerOrnament flipY className="absolute bottom-3 left-3 opacity-80" />
+        <RoyalCornerOrnament flipX flipY className="absolute right-3 bottom-3 opacity-80" />
+
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-[#fae5aa]/70 bg-[#8c1238] shadow-[0_0_32px_rgba(232,203,131,0.4)]">
+          <Sparkles className="h-8 w-8 text-[#fae5aa]" />
+        </div>
+        <p className="mt-5 font-serif text-3xl font-semibold text-[#fdf9f3] sm:text-5xl">
+          {WEDDING_CONFIG.countdown.completedMessage}
+        </p>
+        <p className="mt-3 text-sm text-[#f5ddd5]/85">
+          Welcome to Jaipur for the wedding celebrations of {WEDDING_CONFIG.couple.displayTitle}.
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <div
+      className="relative mx-auto max-w-5xl rounded-[28px] p-[2px] shadow-[0_36px_90px_-20px_rgba(0,0,0,0.7),0_10px_34px_-12px_rgba(232,203,131,0.22)]"
+      style={{
+        background:
+          "linear-gradient(145deg, rgba(250,229,170,0.75) 0%, rgba(198,150,58,0.45) 45%, rgba(116,77,17,0.6) 75%, rgba(242,214,148,0.7) 100%)",
+      }}
+    >
+      <div className="relative overflow-hidden rounded-[26px] bg-gradient-to-b from-[#4a081e] via-[#360515] to-[#24030d] px-4 pt-8 pb-6 sm:px-8 sm:pt-10 sm:pb-8 lg:px-10">
+        {/* Inner Hairline Frame & Ornate Corners */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-3 rounded-[18px] border border-[#e8cb83]/22"
+        />
+        <RoyalCornerOrnament className="absolute top-3 left-3 h-10 w-10 opacity-75 sm:h-12 sm:w-12" />
+        <RoyalCornerOrnament flipX className="absolute top-3 right-3 h-10 w-10 opacity-75 sm:h-12 sm:w-12" />
+        <RoyalCornerOrnament flipY className="absolute bottom-3 left-3 h-10 w-10 opacity-75 sm:h-12 sm:w-12" />
+        <RoyalCornerOrnament flipX flipY className="absolute right-3 bottom-3 h-10 w-10 opacity-75 sm:h-12 sm:w-12" />
+
+        {/* 4 Royal Jharokha Timepiece Arches */}
+        <div
+          aria-live="off"
+          className="relative z-10 grid grid-cols-2 items-stretch gap-4 sm:gap-6 lg:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr] lg:gap-4"
+        >
+          {units.map((unit, idx) => (
+            <div key={unit.label} className="contents">
+              <RoyalCountdownArch
+                label={unit.label}
+                value={unit.value}
+                progress={unit.progress}
+                isPulseUnit={unit.isPulseUnit}
+              />
+              {idx < units.length - 1 ? <RoyalTimeSeparator /> : null}
+            </div>
+          ))}
+        </div>
+
+        {/* Royal Pavilion Keepsake Bar */}
+        <div className="relative z-10 mt-8 flex flex-col items-center justify-between gap-4 border-t border-[#e8cb83]/22 pt-6 text-xs text-[#f6e3dc]/90 md:flex-row">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+            <span className="inline-flex items-center gap-2">
+              <Calendar className="h-3.5 w-3.5 text-[#e8cb83]" />
+              <span>
+                Celebrations:{" "}
+                <strong className="font-semibold text-[#fae5aa]">
+                  {WEDDING_CONFIG.hero.datesLabel}
+                </strong>
+              </span>
+            </span>
+            <span className="inline-flex items-center gap-2">
+              <MapPin className="h-3.5 w-3.5 text-[#e8cb83]" />
+              <span>{WEDDING_CONFIG.hero.locationLabel}</span>
+            </span>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
+            <a
+              href="#celebrations"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#e8cb83]/50 bg-[#5d0c28]/80 px-4 py-2 text-[11px] font-semibold tracking-wider text-[#fae5aa] uppercase transition-colors hover:border-[#fae5aa] hover:bg-[#7b1034]"
+            >
+              <span>View Celebrations</span>
+              <ArrowDown className="h-3 w-3" />
+            </a>
+            <a
+              href="#rsvp"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#fae5aa]/70 bg-gradient-to-r from-[#b41848] to-[#d81e5b] px-4 py-2 text-[11px] font-semibold tracking-wider text-[#fdf9f3] uppercase shadow-[0_8px_22px_rgba(216,30,91,0.35)] transition-transform hover:-translate-y-0.5"
+            >
+              <span>Confirm RSVP</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function CountdownSection() {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { rootMargin: "200px 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   return (
     <section
       id="countdown"
-      className="relative overflow-hidden bg-[#2b0411] text-[#fdf9f3]"
+      ref={sectionRef}
+      className={`relative overflow-hidden bg-[#2b0411] text-[#fdf9f3] [contain:layout_paint] ${
+        !inView ? "countdown-paused" : ""
+      }`}
     >
       {/* Top Woven Zari Ribbon Seam */}
       <div aria-hidden="true" className="bg-zari-ribbon relative z-20 h-[6px] w-full" />
@@ -132,7 +248,7 @@ export function CountdownSection() {
       <div className="relative z-10 mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
         {/* Editorial Royal Header */}
         <ScrollReveal className="mx-auto max-w-2xl text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#e8cb83]/45 bg-[#3e071a]/75 px-4 py-1.5 backdrop-blur-sm">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#e8cb83]/45 bg-[#3e071a]/90 px-4 py-1.5">
             <span className="h-1.5 w-1.5 rotate-45 bg-[#e8cb83]" aria-hidden="true" />
             <span className="font-[family-name:var(--font-display-royal)] text-[11px] tracking-[0.28em] text-[#f4db96] uppercase">
               Auspicious Muhurat &bull; Jaipur
@@ -163,96 +279,7 @@ export function CountdownSection() {
 
         {/* Centerpiece: Sculptural Royal Timepiece Pavilion */}
         <ScrollReveal delayMs={120} className="mt-12 sm:mt-14">
-          {timeLeft?.completed ? (
-            <div className="relative mx-auto max-w-2xl overflow-hidden rounded-3xl border border-[#e8cb83]/60 bg-gradient-to-b from-[#4f0921]/90 via-[#380617]/95 to-[#27030f]/98 px-8 py-14 text-center shadow-[0_32px_80px_rgba(0,0,0,0.55)] backdrop-blur-md">
-              <RoyalCornerOrnament className="absolute top-3 left-3 opacity-80" />
-              <RoyalCornerOrnament flipX className="absolute top-3 right-3 opacity-80" />
-              <RoyalCornerOrnament flipY className="absolute bottom-3 left-3 opacity-80" />
-              <RoyalCornerOrnament flipX flipY className="absolute right-3 bottom-3 opacity-80" />
-
-              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-[#fae5aa]/70 bg-[#8c1238] shadow-[0_0_32px_rgba(232,203,131,0.4)]">
-                <Sparkles className="h-8 w-8 text-[#fae5aa]" />
-              </div>
-              <p className="mt-5 font-serif text-3xl font-semibold text-[#fdf9f3] sm:text-5xl">
-                {WEDDING_CONFIG.countdown.completedMessage}
-              </p>
-              <p className="mt-3 text-sm text-[#f5ddd5]/85">
-                Welcome to Jaipur for the wedding celebrations of {WEDDING_CONFIG.couple.displayTitle}.
-              </p>
-            </div>
-          ) : (
-            <div className="relative mx-auto max-w-5xl rounded-[28px] p-[2px] shadow-[0_36px_90px_-20px_rgba(0,0,0,0.7),0_10px_34px_-12px_rgba(232,203,131,0.22)]"
-              style={{
-                background:
-                  "linear-gradient(145deg, rgba(250,229,170,0.75) 0%, rgba(198,150,58,0.45) 45%, rgba(116,77,17,0.6) 75%, rgba(242,214,148,0.7) 100%)",
-              }}
-            >
-              <div className="relative overflow-hidden rounded-[26px] bg-gradient-to-b from-[#4a081e]/92 via-[#360515]/96 to-[#24030d]/98 px-4 pt-8 pb-6 backdrop-blur-md sm:px-8 sm:pt-10 sm:pb-8 lg:px-10">
-                {/* Inner Hairline Frame & Ornate Corners */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-3 rounded-[18px] border border-[#e8cb83]/22"
-                />
-                <RoyalCornerOrnament className="absolute top-3 left-3 h-10 w-10 opacity-75 sm:h-12 sm:w-12" />
-                <RoyalCornerOrnament flipX className="absolute top-3 right-3 h-10 w-10 opacity-75 sm:h-12 sm:w-12" />
-                <RoyalCornerOrnament flipY className="absolute bottom-3 left-3 h-10 w-10 opacity-75 sm:h-12 sm:w-12" />
-                <RoyalCornerOrnament flipX flipY className="absolute right-3 bottom-3 h-10 w-10 opacity-75 sm:h-12 sm:w-12" />
-
-                {/* 4 Royal Jharokha Timepiece Arches */}
-                <div
-                  aria-live="off"
-                  className="relative z-10 grid grid-cols-2 items-stretch gap-4 sm:gap-6 lg:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr] lg:gap-4"
-                >
-                  {units.map((unit, idx) => (
-                    <div key={unit.label} className="contents">
-                      <RoyalCountdownArch
-                        label={unit.label}
-                        value={unit.value}
-                        progress={unit.progress}
-                        isPulseUnit={unit.isPulseUnit}
-                      />
-                      {idx < units.length - 1 ? <RoyalTimeSeparator /> : null}
-                    </div>
-                  ))}
-                </div>
-
-                {/* Royal Pavilion Keepsake Bar */}
-                <div className="relative z-10 mt-8 flex flex-col items-center justify-between gap-4 border-t border-[#e8cb83]/22 pt-6 text-xs text-[#f6e3dc]/90 md:flex-row">
-                  <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-                    <span className="inline-flex items-center gap-2">
-                      <Calendar className="h-3.5 w-3.5 text-[#e8cb83]" />
-                      <span>
-                        Celebrations:{" "}
-                        <strong className="font-semibold text-[#fae5aa]">
-                          {WEDDING_CONFIG.hero.datesLabel}
-                        </strong>
-                      </span>
-                    </span>
-                    <span className="inline-flex items-center gap-2">
-                      <MapPin className="h-3.5 w-3.5 text-[#e8cb83]" />
-                      <span>{WEDDING_CONFIG.hero.locationLabel}</span>
-                    </span>
-                  </div>
-
-                  <div className="flex flex-wrap items-center justify-center gap-2.5">
-                    <a
-                      href="#celebrations"
-                      className="inline-flex items-center gap-1.5 rounded-full border border-[#e8cb83]/50 bg-[#5d0c28]/70 px-4 py-2 text-[11px] font-semibold tracking-wider text-[#fae5aa] uppercase transition-all hover:border-[#fae5aa] hover:bg-[#7b1034]"
-                    >
-                      <span>View Celebrations</span>
-                      <ArrowDown className="h-3 w-3" />
-                    </a>
-                    <a
-                      href="#rsvp"
-                      className="inline-flex items-center gap-1.5 rounded-full border border-[#fae5aa]/70 bg-gradient-to-r from-[#b41848] to-[#d81e5b] px-4 py-2 text-[11px] font-semibold tracking-wider text-[#fdf9f3] uppercase shadow-[0_8px_22px_rgba(216,30,91,0.35)] transition-all hover:-translate-y-0.5"
-                    >
-                      <span>Confirm RSVP</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
+          <CountdownPavilion />
         </ScrollReveal>
       </div>
 

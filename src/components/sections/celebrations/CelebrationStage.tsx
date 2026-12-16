@@ -54,7 +54,7 @@ export function CelebrationStage({
           nearObserver.disconnect();
         }
       },
-      { rootMargin: "450px 0px" }
+      { rootMargin: "200px 0px" }
     );
 
     nearObserver.observe(el);

@@ -40,9 +40,9 @@ export function ScrollReveal({
   }, []);
 
   const hiddenTransform = {
-    up: "translate-y-7 opacity-0",
-    left: "-translate-x-8 opacity-0",
-    right: "translate-x-8 opacity-0",
+    up: "translate-y-4 opacity-0",
+    left: "-translate-x-6 opacity-0",
+    right: "translate-x-6 opacity-0",
     scale: "scale-95 opacity-0",
   }[direction];
 
@@ -51,7 +51,7 @@ export function ScrollReveal({
       ref={ref}
       style={{ transitionDelay: `${delayMs}ms` }}
       className={cn(
-        "transition-all duration-800 ease-out will-change-transform",
+        "transition-[opacity,transform] duration-700 ease-out",
         visible ? "translate-x-0 translate-y-0 scale-100 opacity-100" : hiddenTransform,
         className
       )}
