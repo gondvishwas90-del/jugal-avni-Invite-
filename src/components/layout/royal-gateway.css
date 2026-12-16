@@ -1,0 +1,88 @@
+/* Royal Gateway Preloader Styles & Keyframes */
+.rgw-root {
+  --rgw-background: #fdf9f3;
+  --rgw-card: #fff9eb;
+  --rgw-primary: #9e141e;
+  --rgw-gold: #dea645;
+  --rgw-gold-deep: #b16f23;
+  font-family: var(--font-serif-royal), "Cormorant Garamond", Georgia, serif;
+}
+
+.rgw-font-display {
+  font-family: var(--font-cinzel-decorative), var(--font-display-royal), "Cinzel Decorative", Georgia, serif;
+}
+
+.rgw-font-script {
+  font-family: var(--font-great-vibes), var(--font-calligraphy), "Great Vibes", cursive;
+}
+
+.rgw-bg-gold-grad {
+  background: linear-gradient(135deg, #dea645, #f3d489, #b16f23);
+}
+
+.rgw-shadow-royal {
+  box-shadow: 0 20px 50px -20px rgba(158, 20, 30, 0.45);
+}
+
+@keyframes rgw-ring {
+  0% {
+    transform: scale(var(--rgw-from, 1));
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(var(--rgw-scale, 2.1));
+    opacity: 0;
+  }
+}
+
+.rgw-ring {
+  will-change: transform, opacity;
+  animation: rgw-ring var(--rgw-time, 1.8s) ease-out var(--rgw-delay, 0s) infinite;
+}
+
+@keyframes rgw-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(var(--rgw-scale, 0.9));
+  }
+}
+
+.rgw-breathe {
+  will-change: transform;
+  animation: rgw-breathe var(--rgw-time, 1.8s) ease-in-out infinite;
+}
+
+@keyframes rgw-dust {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  33% {
+    transform: translate3d(14px, -31vh, 0);
+    opacity: 0.9;
+  }
+  66% {
+    transform: translate3d(-10px, -63vh, 0);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(0, -95vh, 0);
+    opacity: 0;
+  }
+}
+
+.rgw-dust {
+  will-change: transform, opacity;
+  animation: rgw-dust var(--rgw-time, 9s) linear var(--rgw-delay, 0s) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rgw-ring,
+  .rgw-breathe,
+  .rgw-dust {
+    animation: none !important;
+  }
+}

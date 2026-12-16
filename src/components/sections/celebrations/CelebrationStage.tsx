@@ -240,7 +240,7 @@ export function CelebrationStage({
           children
         ) : (
           <div className="flex h-full min-h-[380px] items-center justify-center text-xs tracking-widest text-[#8c1238]/60 uppercase">
-            Preparing {event.title} Story&hellip;
+            {`Preparing ${event.title} Story…`}
           </div>
         )}
       </div>

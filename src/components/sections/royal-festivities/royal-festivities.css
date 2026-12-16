@@ -1,0 +1,154 @@
+/* Standalone styles for Royal Festivities Story Timeline */
+.rf-root {
+  --rf-cream: #fbf1e4;
+  --rf-parchment: #ffe4b3;
+  --rf-crimson: #9e141e;
+  --rf-gold: #dea645;
+  --rf-gold-deep: #b16f23;
+  font-family: var(--font-serif-royal), "Cormorant Garamond", Georgia, serif;
+}
+
+.rf-font-display {
+  font-family: var(--font-cinzel-decorative), var(--font-display-royal), "Cinzel Decorative", Georgia, serif;
+}
+
+.rf-font-script {
+  font-family: var(--font-great-vibes), var(--font-calligraphy), "Great Vibes", cursive;
+}
+
+.rf-font-body {
+  font-family: var(--font-serif-royal), "Cormorant Garamond", Georgia, serif;
+}
+
+.rf-bg-gold-grad {
+  background: linear-gradient(135deg, #dea645, #f3d489, #b16f23);
+}
+
+.rf-text-gold-grad {
+  background: linear-gradient(135deg, #dea645, #f3d489, #b16f23);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.rf-lattice-bg {
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'72'%20height%3D'72'%20viewBox%3D'0%200%2072%2072'%3E%3Cpath%20d%3D'M36%202%20L70%2036%20L36%2070%20L2%2036%20Z'%20fill%3D'none'%20stroke%3D'%23b8862b'%20stroke-width%3D'1'%2F%3E%3Cpath%20d%3D'M36%2022%20Q44%2028%2036%2036%20Q28%2028%2036%2022%20Z%20M36%2050%20Q44%2044%2036%2036%20Q28%2044%2036%2050%20Z%20M22%2036%20Q28%2028%2036%2036%20Q28%2044%2022%2036%20Z%20M50%2036%20Q44%2028%2036%2036%20Q44%2044%2050%2036%20Z'%20fill%3D'none'%20stroke%3D'%23b8862b'%20stroke-width%3D'1'%2F%3E%3Ccircle%20cx%3D'36'%20cy%3D'36'%20r%3D'2'%20fill%3D'%23b8862b'%2F%3E%3C%2Fsvg%3E");
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 60% 55% at 50% 50%, rgba(0, 0, 0, 0.25), black 90%);
+  -webkit-mask-image: radial-gradient(ellipse 60% 55% at 50% 50%, rgba(0, 0, 0, 0.25), black 90%);
+}
+
+@keyframes rf-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.rf-spin {
+  will-change: transform;
+  animation: rf-spin var(--rf-time, 90s) linear infinite;
+}
+
+.rf-spin-back {
+  will-change: transform;
+  animation: rf-spin var(--rf-time, 90s) linear reverse infinite;
+}
+
+@keyframes rf-sway {
+  0%,
+  100% {
+    transform: rotate(calc(var(--rf-tilt, 1.5deg) * -1));
+  }
+  50% {
+    transform: translateY(var(--rf-by, -2px)) rotate(var(--rf-tilt, 1.5deg));
+  }
+}
+
+.rf-sway {
+  will-change: transform;
+  animation: rf-sway var(--rf-time, 2.4s) ease-in-out var(--rf-delay, 0s) infinite;
+}
+
+@keyframes rf-twinkle {
+  0%,
+  100% {
+    transform: scale(0.75);
+    opacity: 0.25;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.9;
+  }
+}
+
+.rf-twinkle {
+  will-change: transform, opacity;
+  animation: rf-twinkle var(--rf-time, 3.6s) ease-in-out var(--rf-delay, 0s) infinite;
+}
+
+@keyframes rf-petal-fall {
+  0% {
+    transform: translate3d(0, -10%, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(var(--rf-drift, 32px), 52vh, 0);
+    opacity: 0.78;
+  }
+  90% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(calc(var(--rf-drift, 32px) * 1.4), 108vh, 0);
+    opacity: 0;
+  }
+}
+
+.rf-petal {
+  will-change: transform, opacity;
+  animation: rf-petal-fall var(--rf-time, 14s) linear var(--rf-delay, 0s) infinite;
+}
+
+@keyframes rf-tumble {
+  0% {
+    transform: rotate(0deg) rotateX(0deg);
+  }
+  50% {
+    transform: rotate(180deg) rotateX(45deg);
+  }
+  100% {
+    transform: rotate(360deg) rotateX(0deg);
+  }
+}
+
+.rf-tumble {
+  display: block;
+  will-change: transform;
+  animation: rf-tumble var(--rf-spin-time, 6s) linear infinite;
+}
+
+.rf-paused .rf-spin,
+.rf-paused .rf-spin-back,
+.rf-paused .rf-sway,
+.rf-paused .rf-twinkle,
+.rf-paused .rf-petal,
+.rf-paused .rf-tumble {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rf-spin,
+  .rf-spin-back,
+  .rf-sway,
+  .rf-twinkle,
+  .rf-petal,
+  .rf-tumble {
+    animation: none !important;
+  }
+}

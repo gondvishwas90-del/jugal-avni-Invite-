@@ -3,7 +3,9 @@ import { Agentation } from "agentation";
 import {
   Alex_Brush,
   Cinzel,
+  Cinzel_Decorative,
   Cormorant_Garamond,
+  Great_Vibes,
   Plus_Jakarta_Sans,
 } from "next/font/google";
 import "./globals.css";
@@ -34,6 +36,18 @@ const royalCalligraphy = Alex_Brush({
   variable: "--font-calligraphy",
 });
 
+const royalFestivitiesDisplay = Cinzel_Decorative({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-cinzel-decorative",
+});
+
+const royalFestivitiesScript = Great_Vibes({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-great-vibes",
+});
+
 export const metadata: Metadata = {
   title: "Jugal & Avni | The Beginning of Forever — 26–28 Feb 2027",
   description:
@@ -53,7 +67,9 @@ export default function RootLayout({
         bodyFont.variable,
         royalSerif.variable,
         royalDisplay.variable,
-        royalCalligraphy.variable
+        royalCalligraphy.variable,
+        royalFestivitiesDisplay.variable,
+        royalFestivitiesScript.variable
       )}
     >
       <body className="min-h-full flex flex-col bg-[#fdf9f3] text-[#360918]">
