@@ -72,7 +72,7 @@ export default function RoyalFestivitiesStory({
 
   return (
     <section
-      id="royal-festivities"
+      id="celebrations"
       ref={sectionRef}
       aria-label={config.heading}
       className={`rf-root relative isolate w-full overflow-x-clip bg-[#fbf1e4] text-[#39150f] ${

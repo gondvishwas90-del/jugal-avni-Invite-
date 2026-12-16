@@ -6,7 +6,6 @@ import { Footer } from "@/components/layout/Footer";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { InvitationCardSection } from "@/components/sections/InvitationCardSection";
 import { CountdownSection } from "@/components/sections/CountdownSection";
-import { CelebrationsSection } from "@/components/sections/CelebrationsSection";
 import { RoyalFestivitiesStory } from "@/components/sections/royal-festivities";
 import { VenueSection } from "@/components/sections/VenueSection";
 import { RsvpSection } from "@/components/sections/RsvpSection";
@@ -24,7 +23,6 @@ export default function Home() {
             <HeroSection />
             <InvitationCardSection />
             <CountdownSection />
-            <CelebrationsSection />
             <RoyalFestivitiesStory />
             <VenueSection />
             <RsvpSection />
