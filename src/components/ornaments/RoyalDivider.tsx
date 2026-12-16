@@ -58,7 +58,7 @@ export function RoyalDivider({
 }
 
 interface SectionHeaderProps {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   subtitle?: string;
   light?: boolean;
@@ -74,17 +74,20 @@ export function SectionHeader({
 }: SectionHeaderProps) {
   return (
     <div className={cn("mx-auto max-w-2xl text-center", className)}>
-      <p
-        className={cn(
-          "font-[family-name:var(--font-display-royal)] text-xs tracking-[0.28em] uppercase sm:text-sm",
-          light ? "text-[#f2d694]" : "text-[#9b1641]"
-        )}
-      >
-        {eyebrow}
-      </p>
+      {eyebrow ? (
+        <p
+          className={cn(
+            "font-[family-name:var(--font-display-royal)] text-xs tracking-[0.28em] uppercase sm:text-sm",
+            light ? "text-[#f2d694]" : "text-[#9b1641]"
+          )}
+        >
+          {eyebrow}
+        </p>
+      ) : null}
       <h2
         className={cn(
-          "mt-2.5 text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl",
+          eyebrow ? "mt-2.5" : "",
+          "text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl",
           light ? "text-[#fdf9f3]" : "text-[#360918]"
         )}
       >

@@ -12,7 +12,6 @@ export function DressCodeSection() {
       <div className="mx-auto max-w-6xl">
         <ScrollReveal>
           <SectionHeader
-            eyebrow="Royal Attire"
             title="Wedding Dress Code"
             subtitle="Event-wise attire themes and royal colour palettes are currently TBC and will be shared here once finalized."
           />
