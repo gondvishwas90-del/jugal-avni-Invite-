@@ -116,7 +116,7 @@ export function GlassVideoCard({ item, media, index }: GlassVideoCardProps) {
         playsInline
         preload="auto"
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full scale-[1.02] object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+        className="pointer-events-none absolute inset-0 h-full w-full scale-[1.02] object-cover object-[50%_22%] transition-transform duration-700 ease-out group-hover:scale-[1.06]"
       />
 
       {/* Layer 2: Subtle Royal Depth Scrim (Keeps Upper Video Window Crisp, Anchors Frosted Panel Below) */}
