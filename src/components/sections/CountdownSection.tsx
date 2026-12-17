@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowDown, Calendar, MapPin, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { WEDDING_CONFIG } from "@/data/wedding";
 import { FloatingPetals, MandalaPattern } from "@/components/ornaments/MandalaPattern";
 import { RoyalCornerOrnament } from "@/components/ornaments/PalaceArch";
@@ -99,124 +99,55 @@ function CountdownPavilion({ inView }: { inView: boolean }) {
   return (
     <div
       ref={cardRef}
-      className="relative mx-auto max-w-4xl rounded-[28px] p-[2px] shadow-[0_36px_90px_-20px_rgba(0,0,0,0.7),0_10px_34px_-12px_rgba(232,203,131,0.22)]"
-      style={{
-        background:
-          "linear-gradient(145deg, rgba(250,229,170,0.8) 0%, rgba(198,150,58,0.5) 45%, rgba(116,77,17,0.65) 75%, rgba(242,214,148,0.75) 100%)",
-      }}
+      aria-live="off"
+      className={`rcd-root relative mx-auto w-full max-w-[340px] sm:max-w-[400px] md:max-w-[440px] ${
+        !inView ? "rcd-paused" : ""
+      }`}
     >
-      <div
-        className={`rcd-root rcd-paper-col relative overflow-hidden rounded-[26px] px-4 pt-8 pb-6 sm:px-8 sm:pt-10 sm:pb-8 lg:px-10 ${
-          !inView ? "rcd-paused" : ""
-        }`}
-        style={{ backgroundImage: `url(${ROSE_COUNTDOWN_DATA.assetBase}/paper.webp)` }}
+      {/* Plane 0: Back Floating Petals & Blossoms */}
+      <RosePetalsLayer layer="back" />
+
+      {/* Plane 1: Blooming Floral Plaque + Percentage-Locked Split-Flap Tiles */}
+      <motion.div
+        initial={
+          reduced
+            ? { opacity: 1, scale: 1, rotate: 0 }
+            : { opacity: 0, scale: 0.85, rotate: -3 }
+        }
+        animate={revealed ? { opacity: 1, scale: 1, rotate: 0 } : undefined}
+        transition={{
+          opacity: { duration: 0.9, ease: "easeOut" },
+          scale: { duration: 1.2, ease: [0.2, 0.8, 0.25, 1.1] },
+          rotate: { duration: 1.2, ease: [0.2, 0.8, 0.25, 1.1] },
+        }}
+        className="relative z-10 will-change-transform"
       >
-        {/* Subtle Warm Rose Vignette */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(ellipse 75% 65% at 50% 45%, rgba(255,250,242,0.55) 0%, rgba(255,241,223,0.15) 60%, rgba(239,169,201,0.22) 100%)",
-          }}
-        />
+        <div className="rcd-card-float relative aspect-[990/1083] w-full">
+          <img
+            src={`${ROSE_COUNTDOWN_DATA.assetBase}/frame.webp`}
+            alt="Floral wedding countdown"
+            width={990}
+            height={1083}
+            className="pointer-events-none block h-full w-full select-none drop-shadow-[0_18px_28px_rgba(0,0,0,0.45)]"
+            draggable={false}
+          />
 
-        {/* Inner Hairline Frame & Ornate Corners */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-3 rounded-[18px] border border-[#c6963a]/40"
-        />
-        <RoyalCornerOrnament className="absolute top-3 left-3 h-10 w-10 text-[#b16f23] opacity-75 sm:h-12 sm:w-12" />
-        <RoyalCornerOrnament flipX className="absolute top-3 right-3 h-10 w-10 text-[#b16f23] opacity-75 sm:h-12 sm:w-12" />
-        <RoyalCornerOrnament flipY className="absolute bottom-3 left-3 h-10 w-10 text-[#b16f23] opacity-75 sm:h-12 sm:w-12" />
-        <RoyalCornerOrnament flipX flipY className="absolute right-3 bottom-3 h-10 w-10 text-[#b16f23] opacity-75 sm:h-12 sm:w-12" />
-
-        {/* Rosé Romance — Floral Flip Countdown Plaque */}
-        <div
-          aria-live="off"
-          className="relative z-10 mx-auto w-full max-w-[330px] sm:max-w-[380px] md:max-w-[420px]"
-        >
-          {/* Plane 0: Back Floating Petals & Blossoms */}
-          <RosePetalsLayer layer="back" />
-
-          {/* Plane 1: Blooming Floral Plaque + Percentage-Locked Split-Flap Tiles */}
-          <motion.div
-            initial={
-              reduced
-                ? { opacity: 1, scale: 1, rotate: 0 }
-                : { opacity: 0, scale: 0.85, rotate: -3 }
-            }
-            animate={revealed ? { opacity: 1, scale: 1, rotate: 0 } : undefined}
-            transition={{
-              opacity: { duration: 0.9, ease: "easeOut" },
-              scale: { duration: 1.2, ease: [0.2, 0.8, 0.25, 1.1] },
-              rotate: { duration: 1.2, ease: [0.2, 0.8, 0.25, 1.1] },
-            }}
-            className="relative z-10 will-change-transform"
-          >
-            <div className="rcd-card-float relative aspect-[990/1083] w-full">
-              <img
-                src={`${ROSE_COUNTDOWN_DATA.assetBase}/frame.webp`}
-                alt="Floral wedding countdown"
-                width={990}
-                height={1083}
-                className="pointer-events-none block h-full w-full select-none drop-shadow-[0_14px_20px_rgba(112,26,53,0.16)]"
-                draggable={false}
-              />
-
-              {ROSE_COUNTDOWN_DATA.slots.map((slot) => (
-                <FlipDigitTile
-                  key={slot.key}
-                  value={parts ? parts[slot.key] : "--"}
-                  label={slot.label}
-                  left={slot.left}
-                  width={slot.width}
-                  revealDelay={slot.delay}
-                  inView={revealed}
-                />
-              ))}
-            </div>
-          </motion.div>
-
-          {/* Plane 2: Front Falling Rose Petals & Blossoms */}
-          <RosePetalsLayer layer="front" />
+          {ROSE_COUNTDOWN_DATA.slots.map((slot) => (
+            <FlipDigitTile
+              key={slot.key}
+              value={parts ? parts[slot.key] : "--"}
+              label={slot.label}
+              left={slot.left}
+              width={slot.width}
+              revealDelay={slot.delay}
+              inView={revealed}
+            />
+          ))}
         </div>
+      </motion.div>
 
-        {/* Royal Pavilion Keepsake Bar */}
-        <div className="relative z-10 mt-6 flex flex-col items-center justify-between gap-4 border-t border-[#c6963a]/30 pt-6 text-xs text-[#653543] md:flex-row">
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-            <span className="inline-flex items-center gap-2">
-              <Calendar className="h-3.5 w-3.5 text-[#9e7121]" />
-              <span>
-                Celebrations:{" "}
-                <strong className="font-semibold text-[#7f1030]">
-                  {WEDDING_CONFIG.hero.datesLabel}
-                </strong>
-              </span>
-            </span>
-            <span className="inline-flex items-center gap-2">
-              <MapPin className="h-3.5 w-3.5 text-[#9e7121]" />
-              <span>{WEDDING_CONFIG.hero.locationLabel}</span>
-            </span>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-center gap-2.5">
-            <a
-              href="#celebrations"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#c6963a]/60 bg-[#fffaf0] px-4 py-2 text-[11px] font-semibold tracking-wider text-[#7f1030] uppercase transition-colors hover:border-[#8c1238] hover:bg-[#f6eadb]"
-            >
-              <span>View Celebrations</span>
-              <ArrowDown className="h-3 w-3" />
-            </a>
-            <a
-              href="#rsvp"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#c6963a]/50 bg-gradient-to-r from-[#8c1238] to-[#d81e5b] px-4 py-2 text-[11px] font-semibold tracking-wider text-[#fdf9f3] uppercase shadow-[0_8px_22px_rgba(140,18,56,0.28)] transition-transform hover:-translate-y-0.5"
-            >
-              <span>Confirm RSVP</span>
-            </a>
-          </div>
-        </div>
-      </div>
+      {/* Plane 2: Front Falling Rose Petals & Blossoms */}
+      <RosePetalsLayer layer="front" />
     </div>
   );
 }
