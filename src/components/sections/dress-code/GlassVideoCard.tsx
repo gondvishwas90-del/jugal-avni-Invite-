@@ -62,7 +62,7 @@ export function GlassVideoCard({ item, media, index }: GlassVideoCardProps) {
       io.disconnect();
       video.removeEventListener("canplay", startPlay);
     };
-  }, []);
+  }, [media.videoSrc]);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
     if (e.pointerType === "touch" || !cardRef.current) return;
