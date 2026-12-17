@@ -11,7 +11,6 @@ import { MandalaPattern } from "@/components/ornaments/MandalaPattern";
 import { RoyalCornerOrnament } from "@/components/ornaments/PalaceArch";
 import { RoyalDivider } from "@/components/ornaments/RoyalDivider";
 import { TwilightCelestialCanvas } from "@/components/layout/footer/TwilightCelestialCanvas";
-import { RoyalBlessingSeal } from "@/components/layout/footer/RoyalBlessingSeal";
 import { TypeGardenBackdrop } from "@/components/layout/footer/TypeGardenBackdrop";
 import { BaraatProcession } from "@/components/layout/footer/baraat/BaraatProcession";
 
@@ -37,7 +36,6 @@ export function Footer() {
   const wordmarkRef = useRef<HTMLDivElement | null>(null);
   const pointerRef = useRef({ x: 0.5, y: 0.5, active: false });
 
-  const [blessingCount, setBlessingCount] = useState(0);
   const [spotlight, setSpotlight] = useState({ x: 50, y: 50, active: false });
 
   const daysUntil = useSyncExternalStore(
@@ -45,10 +43,6 @@ export function Footer() {
     getDaysSnapshot,
     getServerDaysSnapshot
   );
-
-  const handleBlessing = useCallback(() => {
-    setBlessingCount((prev) => prev + 1);
-  }, []);
 
   const handleSanctumPointerMove = useCallback(
     (event: React.MouseEvent<HTMLDivElement>) => {
@@ -186,7 +180,7 @@ export function Footer() {
       >
         {/* Interactive Canvas Starlight, Embers & Blessing Shockwaves */}
         <TwilightCelestialCanvas
-          blessingPulse={blessingCount}
+          blessingPulse={0}
           pointerRef={pointerRef}
         />
 
@@ -197,7 +191,7 @@ export function Footer() {
         />
 
         <div className="relative z-10 mx-auto max-w-5xl px-4 pt-14 pb-14 sm:px-6 sm:pt-16 sm:pb-16 lg:px-8">
-          {/* Sacred Invocation & Heirloom Wax Blessing Seal */}
+          {/* Sacred Invocation */}
           <div
             data-footer-stagger
             className="flex flex-col items-center text-center"
@@ -207,13 +201,6 @@ export function Footer() {
               <span>{WEDDING_CONFIG.invitation.sacredInvocation}</span>
               <Sparkles className="h-3 w-3 text-[#e8cb83]" />
             </p>
-
-            <div className="mt-5">
-              <RoyalBlessingSeal
-                blessingCount={blessingCount}
-                onBlessing={handleBlessing}
-              />
-            </div>
           </div>
 
           {/* Heirloom Editorial Wedding Monograph with Type Garden Botanical Backdrop */}
