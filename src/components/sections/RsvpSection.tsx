@@ -21,7 +21,10 @@ import {
   type OtpPlaceholderState,
   type RsvpRecord,
 } from "@/lib/rsvp-service";
+import Image from "next/image";
 import { SectionHeader } from "@/components/ornaments/RoyalDivider";
+import { MandalaPattern } from "@/components/ornaments/MandalaPattern";
+import { RoyalCornerOrnament } from "@/components/ornaments/PalaceArch";
 import { ScrollReveal } from "@/components/ornaments/ScrollReveal";
 import { cn } from "@/lib/utils";
 
@@ -134,7 +137,18 @@ export function RsvpSection() {
       id="rsvp"
       className="bg-royal-gradient-deep relative overflow-hidden px-4 py-20 text-[#fdf9f3] sm:px-6 sm:py-24 lg:px-8"
     >
-      <div className="mx-auto max-w-4xl">
+      {/* Subtle Ambient Mandala & Royal Spotlight */}
+      <MandalaPattern className="pointer-events-none absolute top-1/2 left-1/2 h-[580px] w-[580px] -translate-x-1/2 -translate-y-1/2 opacity-[0.07]" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 65% 55% at 50% 58%, rgba(232,203,131,0.14) 0%, transparent 72%)",
+        }}
+      />
+
+      <div className="relative z-10 mx-auto max-w-7xl">
         <ScrollReveal>
           <SectionHeader
             light
@@ -144,8 +158,82 @@ export function RsvpSection() {
           />
         </ScrollReveal>
 
-        <ScrollReveal delayMs={100} className="mt-10">
-          <div className="overflow-hidden rounded-3xl border border-[#e8cb83]/45 bg-[#fffcf7] p-6 text-[#360918] shadow-[0_28px_70px_rgba(0,0,0,0.35)] sm:p-10">
+        {/* Mobile/Tablet Welcoming Couple Cutouts Above Card */}
+        <ScrollReveal delayMs={60} className="mt-8 flex items-end justify-center gap-3 lg:hidden">
+          <div className="relative h-44 w-28 sm:h-52 sm:w-32">
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-2 bottom-2 h-24 rounded-full bg-[#e8cb83]/20 blur-xl"
+            />
+            <Image
+              src="/images/groom-jugal-cutout.png"
+              alt="Groom Jugal welcoming guests"
+              fill
+              sizes="128px"
+              className="object-contain object-bottom drop-shadow-[0_14px_20px_rgba(0,0,0,0.45)]"
+            />
+          </div>
+          <div className="relative h-44 w-28 sm:h-52 sm:w-32">
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-2 bottom-2 h-24 rounded-full bg-[#e8cb83]/20 blur-xl"
+            />
+            <Image
+              src="/images/bride-avni-cutout.png"
+              alt="Bride Avni welcoming guests"
+              fill
+              sizes="128px"
+              className="object-contain object-bottom drop-shadow-[0_14px_20px_rgba(0,0,0,0.45)]"
+            />
+          </div>
+        </ScrollReveal>
+
+        <ScrollReveal delayMs={100} className="-mt-3 lg:mt-12">
+          <div className="relative flex items-end justify-center gap-2 xl:gap-5">
+            {/* Desktop Left Cutout: Groom Jugal */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none relative hidden shrink-0 lg:block lg:h-[500px] lg:w-[190px] xl:h-[540px] xl:w-[225px]"
+            >
+              <div
+                className="absolute inset-x-2 bottom-8 h-64 rounded-full opacity-75 blur-2xl"
+                style={{
+                  background:
+                    "radial-gradient(circle, rgba(232,203,131,0.34) 0%, rgba(216,30,91,0.16) 55%, transparent 75%)",
+                }}
+              />
+              <Image
+                src="/images/groom-jugal-cutout.png"
+                alt="Groom Jugal welcoming guests"
+                fill
+                sizes="225px"
+                className="object-contain object-bottom drop-shadow-[0_24px_30px_rgba(0,0,0,0.55)]"
+              />
+            </div>
+
+            {/* Center Royal RSVP Folio */}
+            <div className="relative w-full max-w-3xl overflow-hidden rounded-3xl border border-[#e8cb83]/60 bg-gradient-to-b from-[#fffdf9] via-[#fffaf0] to-[#fdf3e3] p-6 text-[#360918] shadow-[0_32px_80px_rgba(0,0,0,0.48),inset_0_1px_0_rgba(255,255,255,0.8)] sm:p-10">
+              {/* Inner Engraved Gold Frame & Corner Filigree */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-2.5 rounded-[18px] border border-[#c6963a]/28"
+              />
+              <RoyalCornerOrnament className="pointer-events-none absolute top-2.5 left-2.5 h-9 w-9 text-[#c6963a]/60" />
+              <RoyalCornerOrnament
+                flipX
+                className="pointer-events-none absolute top-2.5 right-2.5 h-9 w-9 text-[#c6963a]/60"
+              />
+              <RoyalCornerOrnament
+                flipY
+                className="pointer-events-none absolute bottom-2.5 left-2.5 h-9 w-9 text-[#c6963a]/60"
+              />
+              <RoyalCornerOrnament
+                flipX
+                flipY
+                className="pointer-events-none absolute right-2.5 bottom-2.5 h-9 w-9 text-[#c6963a]/60"
+              />
+
+              <div className="relative z-10">
             {/* Deadline & Privacy Header Strip */}
             <div className="flex flex-col gap-3 rounded-2xl border border-[#c6963a]/35 bg-[#fdf6eb] p-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-2.5 text-sm font-medium text-[#7f1030]">
@@ -456,6 +544,29 @@ export function RsvpSection() {
                 </div>
               </form>
             )}
+              </div>
+            </div>
+
+            {/* Desktop Right Cutout: Bride Avni */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none relative hidden shrink-0 lg:block lg:h-[500px] lg:w-[205px] xl:h-[540px] xl:w-[240px]"
+            >
+              <div
+                className="absolute inset-x-2 bottom-8 h-64 rounded-full opacity-75 blur-2xl"
+                style={{
+                  background:
+                    "radial-gradient(circle, rgba(232,203,131,0.34) 0%, rgba(216,30,91,0.16) 55%, transparent 75%)",
+                }}
+              />
+              <Image
+                src="/images/bride-avni-cutout.png"
+                alt="Bride Avni welcoming guests"
+                fill
+                sizes="240px"
+                className="object-contain object-bottom drop-shadow-[0_24px_30px_rgba(0,0,0,0.55)]"
+              />
+            </div>
           </div>
         </ScrollReveal>
       </div>

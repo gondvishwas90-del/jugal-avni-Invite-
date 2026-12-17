@@ -1,0 +1,71 @@
+/* Smooth falling + landing bounce animation for Contact section peony blossoms */
+@keyframes cf-fall-bounce {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.84);
+    animation-timing-function: ease-in;
+  }
+  10% {
+    opacity: 0.96;
+    transform: translate3d(calc(var(--cf-dx, 24px) * 0.16), 14cqh, 0)
+      rotate(calc(var(--cf-rot, 140deg) * 0.18)) scale(0.96);
+    animation-timing-function: cubic-bezier(0.35, 0, 0.72, 0.45);
+  }
+  40% {
+    opacity: 0.96;
+    transform: translate3d(calc(var(--cf-dx, 24px) * 0.62), 54cqh, 0)
+      rotate(calc(var(--cf-rot, 140deg) * 0.6)) scale(1);
+    animation-timing-function: cubic-bezier(0.38, 0.04, 0.8, 0.6);
+  }
+  66% {
+    opacity: 0.98;
+    transform: translate3d(var(--cf-dx, 24px), calc(100cqh - 86px), 0)
+      rotate(var(--cf-rot, 140deg)) scale(1.09, 0.91);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  75% {
+    opacity: 0.98;
+    transform: translate3d(calc(var(--cf-dx, 24px) * 1.07), calc(100cqh - 128px), 0)
+      rotate(calc(var(--cf-rot, 140deg) + 16deg)) scale(0.95, 1.05);
+    animation-timing-function: cubic-bezier(0.55, 0.05, 0.85, 0.5);
+  }
+  82% {
+    opacity: 0.95;
+    transform: translate3d(calc(var(--cf-dx, 24px) * 1.12), calc(100cqh - 84px), 0)
+      rotate(calc(var(--cf-rot, 140deg) + 26deg)) scale(1.07, 0.93);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  88% {
+    opacity: 0.92;
+    transform: translate3d(calc(var(--cf-dx, 24px) * 1.15), calc(100cqh - 102px), 0)
+      rotate(calc(var(--cf-rot, 140deg) + 31deg)) scale(0.98, 1.02);
+    animation-timing-function: ease-in;
+  }
+  93% {
+    opacity: 0.86;
+    transform: translate3d(calc(var(--cf-dx, 24px) * 1.17), calc(100cqh - 84px), 0)
+      rotate(calc(var(--cf-rot, 140deg) + 34deg)) scale(1, 1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--cf-dx, 24px) * 1.18), calc(100cqh - 80px), 0)
+      rotate(calc(var(--cf-rot, 140deg) + 36deg)) scale(0.92);
+  }
+}
+
+.cf-flower {
+  will-change: transform, opacity;
+  transform-origin: center bottom;
+  animation: cf-fall-bounce var(--cf-dur, 7.5s) var(--cf-delay, 0s) infinite;
+}
+
+.cf-paused .cf-flower {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cf-flower {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+}
