@@ -178,58 +178,45 @@ export function GlassVideoCard({ item, media, index }: GlassVideoCardProps) {
         </span>
       </div>
 
-      {/* Bottom Sheer Frosted Glass Panel (Single Blur Pass + High Transparency So Full Video Shows Through) */}
-      <div className="relative z-10 mt-40 rounded-2xl border border-white/25 bg-[#1a040d]/22 p-4 shadow-[0_12px_32px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.28)] backdrop-blur-[10px] sm:mt-44 sm:p-5">
-        <p className="font-[family-name:var(--font-display-royal)] text-[10px] tracking-[0.3em] text-[#fae5aa] uppercase [text-shadow:0_1px_6px_rgba(0,0,0,0.85)]">
-          Chapter 0{index + 1} · Attire Guide
-        </p>
-
-        <h3 className="mt-1 font-serif text-2xl leading-snug font-semibold text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.85)]">
-          {item.eventTitle}
-        </h3>
-
-        <div className="mt-3.5 grid grid-cols-2 gap-2.5">
-          <div className="rounded-xl border border-white/20 bg-black/18 px-3 py-2">
-            <span className="block text-[10px] font-medium tracking-[0.16em] text-white/80 uppercase [text-shadow:0_1px_4px_rgba(0,0,0,0.8)]">
-              Attire
-            </span>
-            <span className="mt-0.5 block text-xs font-semibold text-white [text-shadow:0_1px_4px_rgba(0,0,0,0.8)]">
-              {item.attire}
-            </span>
-          </div>
-          <div className="rounded-xl border border-[#e8cb83]/35 bg-black/18 px-3 py-2">
-            <span className="block text-[10px] font-medium tracking-[0.16em] text-white/80 uppercase [text-shadow:0_1px_4px_rgba(0,0,0,0.8)]">
-              Palette
-            </span>
-            <span className="mt-0.5 block text-xs font-semibold text-[#fae5aa] [text-shadow:0_1px_4px_rgba(0,0,0,0.8)]">
-              {item.palette}
-            </span>
-          </div>
-        </div>
-
-        <p className="mt-3 text-xs leading-relaxed text-white/90 [text-shadow:0_1px_6px_rgba(0,0,0,0.85)] sm:text-[13px]">
-          {item.notes}
-        </p>
-
-        <div className="mt-3.5 flex items-center justify-between border-t border-white/20 pt-3">
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-medium tracking-[0.12em] text-[#fae6b0] uppercase [text-shadow:0_1px_4px_rgba(0,0,0,0.8)]">
-            <Sparkles className="h-3.5 w-3.5 text-[#e8cb83]" />
-            Palette Preview
-          </span>
-
-          <div className="flex items-center gap-2" aria-hidden="true">
+      {/* Bottom Compact Sheer Frosted Glass Panel (Short Height + Deep Frosted Blur) */}
+      <div className="relative z-10 mt-52 rounded-2xl border border-white/30 bg-[#18030b]/18 px-4 py-3.5 shadow-[0_12px_32px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.32)] backdrop-blur-xl sm:mt-56 sm:px-5 sm:py-4">
+        <div className="flex items-center justify-between gap-2">
+          <p className="font-[family-name:var(--font-display-royal)] text-[10px] tracking-[0.26em] text-[#fae5aa] uppercase [text-shadow:0_1px_6px_rgba(0,0,0,0.85)]">
+            Chapter 0{index + 1} · Attire Guide
+          </p>
+          <div className="flex items-center gap-1.5" aria-hidden="true">
+            <Sparkles className="mr-0.5 h-3 w-3 text-[#e8cb83]" />
             {item.paletteSwatches.map((color) => (
               <span
                 key={color}
                 style={{
                   backgroundColor: color,
-                  boxShadow: `0 0 10px ${color}99`,
+                  boxShadow: `0 0 8px ${color}aa`,
                 }}
-                className="h-4 w-4 rounded-full border border-white/60"
+                className="h-3.5 w-3.5 rounded-full border border-white/65"
               />
             ))}
           </div>
         </div>
+
+        <h3 className="mt-1 font-serif text-xl leading-tight font-semibold text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.9)] sm:text-2xl">
+          {item.eventTitle}
+        </h3>
+
+        <div className="mt-2.5 flex flex-wrap items-center gap-2 text-[11px]">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-black/20 px-2.5 py-1 text-white [text-shadow:0_1px_4px_rgba(0,0,0,0.8)]">
+            <span className="text-white/75 uppercase">Attire:</span>
+            <strong className="font-semibold">{item.attire}</strong>
+          </span>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e8cb83]/40 bg-black/20 px-2.5 py-1 text-[#fae5aa] [text-shadow:0_1px_4px_rgba(0,0,0,0.8)]">
+            <span className="text-white/75 uppercase">Palette:</span>
+            <strong className="font-semibold">{item.palette}</strong>
+          </span>
+        </div>
+
+        <p className="mt-2 line-clamp-1 text-xs text-white/90 [text-shadow:0_1px_6px_rgba(0,0,0,0.85)]">
+          {item.notes}
+        </p>
       </div>
     </article>
   );
