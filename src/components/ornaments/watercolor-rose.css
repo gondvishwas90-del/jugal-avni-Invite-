@@ -1,0 +1,62 @@
+/* GPU-composited breeze sway animations operating purely in local un-flipped coordinates.
+   Corner mirroring lives on a wrapper with default center (50% 50%) transform-origin
+   so mirrored corners NEVER shift outside their bounding boxes. */
+
+@keyframes wrc-corner-breeze {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translate3d(2px, -2px, 0) rotate(1.35deg) scale(1.016);
+  }
+}
+
+@keyframes wrc-border-sway {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -3px, 0) scale(1.008);
+  }
+}
+
+.wrc-corner-anim {
+  transform-origin: 10% 90%;
+  will-change: transform;
+  animation: wrc-corner-breeze 6.6s ease-in-out infinite;
+}
+
+.wrc-delay-1 {
+  animation-delay: -1.6s;
+  animation-duration: 6.9s;
+}
+
+.wrc-delay-2 {
+  animation-delay: -0.8s;
+  animation-duration: 7.2s;
+}
+
+.wrc-delay-3 {
+  animation-delay: -2.4s;
+  animation-duration: 6.4s;
+}
+
+.wrc-border-anim {
+  transform-origin: center bottom;
+  will-change: transform;
+  animation: wrc-border-sway 7.4s ease-in-out infinite;
+}
+
+.wrc-paused .wrc-corner-anim,
+.wrc-paused .wrc-border-anim {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wrc-corner-anim,
+  .wrc-border-anim {
+    animation: none !important;
+  }
+}

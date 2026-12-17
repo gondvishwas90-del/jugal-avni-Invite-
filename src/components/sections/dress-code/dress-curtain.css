@@ -1,4 +1,4 @@
-/* Royal Fairy Curtain Stage Styles */
+/* Royal Fairy Curtain Stage Styles — GPU-composited only (zero box-shadow/layout repaints) */
 .dc-velvet-left {
   background:
     linear-gradient(180deg, rgba(16, 2, 8, 0.42) 0%, transparent 18%, transparent 82%, rgba(16, 2, 8, 0.52) 100%),
@@ -58,8 +58,8 @@
     opacity: 0.35;
   }
   50% {
-    transform: translate3d(6px, -12px, 0) scale(1.25);
-    opacity: 0.95;
+    transform: translate3d(6px, -12px, 0) scale(1.2);
+    opacity: 0.9;
   }
 }
 
@@ -68,23 +68,26 @@
   animation: dcFairyFloat var(--dc-time, 3.2s) ease-in-out var(--dc-delay, 0s) infinite;
 }
 
-@keyframes dcTiebackGlow {
+@keyframes dcTiebackHalo {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgba(250, 229, 170, 0.45), 0 12px 32px rgba(0, 0, 0, 0.45);
+    transform: scale(1);
+    opacity: 0.5;
   }
   50% {
-    box-shadow: 0 0 0 14px rgba(250, 229, 170, 0), 0 16px 38px rgba(232, 203, 131, 0.35);
+    transform: scale(1.06);
+    opacity: 0.15;
   }
 }
 
-.dc-tieback-pulse {
-  animation: dcTiebackGlow 2.4s ease-in-out infinite;
+.dc-tieback-halo {
+  will-change: transform, opacity;
+  animation: dcTiebackHalo 2.6s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .dc-fairy-spark,
-  .dc-tieback-pulse {
+  .dc-tieback-halo {
     animation: none !important;
   }
 }

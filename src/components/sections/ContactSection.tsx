@@ -2,6 +2,7 @@ import { Car, Compass, MessageSquareHeart, Phone, UserRound } from "lucide-react
 import { WEDDING_CONFIG } from "@/data/wedding";
 import { SectionHeader } from "@/components/ornaments/RoyalDivider";
 import { ScrollReveal } from "@/components/ornaments/ScrollReveal";
+import { WatercolorRoseBorder } from "@/components/ornaments/WatercolorRoseCorner";
 import { FallingBouncingFlowers } from "@/components/sections/contact/FallingBouncingFlowers";
 
 const ROLE_ICONS = [Compass, MessageSquareHeart, Car];
@@ -12,42 +13,20 @@ export function ContactSection() {
       id="contact"
       className="bg-ivory-cream relative overflow-hidden px-4 pt-32 pb-32 sm:px-6 sm:pt-44 sm:pb-44 lg:px-8 lg:pt-52 lg:pb-52"
     >
-      {/* Top Floral Cutout Border — Full Width Edge-to-Edge */}
+      {/* Top Option B Watercolor Rose Border — Full Width Edge-to-Edge, Unclipped */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 z-0 flex h-28 w-full overflow-hidden select-none sm:h-36 lg:h-44"
+        className="pointer-events-none absolute inset-x-0 top-0 z-0 w-full select-none"
       >
-        <img
-          src="/images/contact/floral-top.png"
-          alt=""
-          className="h-full w-1/2 shrink-0 object-cover object-top opacity-95 drop-shadow-[0_10px_22px_rgba(92,16,40,0.14)]"
-          draggable={false}
-        />
-        <img
-          src="/images/contact/floral-top.png"
-          alt=""
-          className="h-full w-1/2 shrink-0 -scale-x-100 object-cover object-top opacity-95 drop-shadow-[0_10px_22px_rgba(92,16,40,0.14)]"
-          draggable={false}
-        />
+        <WatercolorRoseBorder edge="top" className="w-full" />
       </div>
 
-      {/* Bottom Floral Cutout Border — Full Width Edge-to-Edge */}
+      {/* Bottom Option B Watercolor Rose Border — Full Width Edge-to-Edge, Unclipped */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 flex h-28 w-full overflow-hidden select-none sm:h-36 lg:h-44"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 w-full select-none"
       >
-        <img
-          src="/images/contact/floral-bottom.png"
-          alt=""
-          className="h-full w-1/2 shrink-0 object-cover object-bottom opacity-95 drop-shadow-[0_-10px_22px_rgba(92,16,40,0.14)]"
-          draggable={false}
-        />
-        <img
-          src="/images/contact/floral-bottom.png"
-          alt=""
-          className="h-full w-1/2 shrink-0 -scale-x-100 object-cover object-bottom opacity-95 drop-shadow-[0_-10px_22px_rgba(92,16,40,0.14)]"
-          draggable={false}
-        />
+        <WatercolorRoseBorder edge="bottom" className="w-full" />
       </div>
 
       {/* Falling Crimson Peony Flowers That Bounce Softly on the Bottom Floral Bed */}

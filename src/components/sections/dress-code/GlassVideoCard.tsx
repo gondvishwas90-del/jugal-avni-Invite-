@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from "react";
 import { Shirt, Sparkles } from "lucide-react";
 import type { DressCodeItem } from "@/data/wedding";
+import { useDressCurtainOpen } from "./DressCodeCurtainStage";
 
 export interface DressCardMedia {
   videoSrc: string;
@@ -19,6 +20,7 @@ interface GlassVideoCardProps {
 export function GlassVideoCard({ item, media, index }: GlassVideoCardProps) {
   const cardRef = useRef<HTMLElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const curtainsOpen = useDressCurtainOpen();
 
   const goldTint = item.paletteSwatches[2] ?? "#C9A24D";
 
@@ -30,8 +32,8 @@ export function GlassVideoCard({ item, media, index }: GlassVideoCardProps) {
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    if (prefersReduced) {
-      video.pause();
+    if (prefersReduced || !curtainsOpen) {
+      if (!video.paused) video.pause();
       return;
     }
 
@@ -56,14 +58,14 @@ export function GlassVideoCard({ item, media, index }: GlassVideoCardProps) {
     return () => {
       io.disconnect();
     };
-  }, [media.videoSrc]);
+  }, [media.videoSrc, curtainsOpen]);
 
   return (
     <article
       ref={cardRef}
       className="relative flex h-full min-h-[460px] flex-col justify-between overflow-hidden rounded-[26px] border border-[#c6963a]/55 bg-[#1b030c] p-5 [contain:layout_paint] shadow-[0_26px_60px_-20px_rgba(54,9,24,0.42),inset_0_1px_0_rgba(255,248,225,0.45)] sm:p-6"
     >
-      {/* Layer 1: Full-Clarity Ceremony Video */}
+      {/* Layer 1: Hardware-Promoted Ceremony Video */}
       <video
         ref={videoRef}
         src={media.videoSrc}
@@ -71,12 +73,12 @@ export function GlassVideoCard({ item, media, index }: GlassVideoCardProps) {
         loop
         muted
         playsInline
-        preload="metadata"
+        preload="auto"
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[50%_22%] [transform:translateZ(0)]"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[50%_26%] [transform:translate3d(0,0,0)] will-change-transform"
       />
 
-      {/* Layer 2: Subtle Edge Scrim Only (Keeps Full Video Visible End-to-End) */}
+      {/* Layer 2: Subtle Edge Scrim Only */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
@@ -94,9 +96,9 @@ export function GlassVideoCard({ item, media, index }: GlassVideoCardProps) {
         className="pointer-events-none absolute inset-[8px] rounded-[18px] border border-[#e8cb83]/30"
       />
 
-      {/* Top Glass Header Bar */}
+      {/* Top Header Bar */}
       <div className="relative z-10 flex items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-2 rounded-full border border-[#e8cb83]/50 bg-[#1c040e]/45 px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.16em] text-[#fae6b0] uppercase [text-shadow:0_1px_4px_rgba(0,0,0,0.65)]">
+        <span className="inline-flex items-center gap-2 rounded-full border border-[#e8cb83]/50 bg-[#1c040e]/65 px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.16em] text-[#fae6b0] uppercase [text-shadow:0_1px_4px_rgba(0,0,0,0.65)]">
           <span
             className="h-1.5 w-1.5 rounded-full"
             style={{
@@ -108,13 +110,13 @@ export function GlassVideoCard({ item, media, index }: GlassVideoCardProps) {
           {item.dateLabel}
         </span>
 
-        <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#e8cb83]/50 bg-[#1c040e]/45 text-[#fae6b0] shadow-inner">
+        <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#e8cb83]/50 bg-[#1c040e]/65 text-[#fae6b0] shadow-inner">
           <Shirt className="h-4 w-4" />
         </span>
       </div>
 
-      {/* Bottom Compact Sheer Frosted Glass Panel */}
-      <div className="relative z-10 mt-52 rounded-2xl border border-white/30 bg-[#18030b]/18 px-4 py-3.5 shadow-[0_12px_32px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.32)] backdrop-blur-xl sm:mt-56 sm:px-5 sm:py-4">
+      {/* Bottom Silk-Glass Panel (Compositor-Safe: Zero Multi-Pass Live Video Blur Lag) */}
+      <div className="relative z-10 mt-52 rounded-2xl border border-white/30 bg-gradient-to-t from-[#16030a]/82 via-[#1d050e]/68 to-[#240612]/54 px-4 py-3.5 shadow-[0_12px_32px_rgba(0,0,0,0.34),inset_0_1px_0_rgba(255,255,255,0.32)] sm:mt-56 sm:px-5 sm:py-4">
         <div className="flex items-center justify-between gap-2">
           <p className="font-[family-name:var(--font-display-royal)] text-[10px] tracking-[0.26em] text-[#fae5aa] uppercase [text-shadow:0_1px_6px_rgba(0,0,0,0.85)]">
             Chapter 0{index + 1} · Attire Guide
@@ -139,11 +141,11 @@ export function GlassVideoCard({ item, media, index }: GlassVideoCardProps) {
         </h3>
 
         <div className="mt-2.5 flex flex-wrap items-center gap-2 text-[11px]">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-black/20 px-2.5 py-1 text-white [text-shadow:0_1px_4px_rgba(0,0,0,0.8)]">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-black/25 px-2.5 py-1 text-white [text-shadow:0_1px_4px_rgba(0,0,0,0.8)]">
             <span className="text-white/75 uppercase">Attire:</span>
             <strong className="font-semibold">{item.attire}</strong>
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e8cb83]/40 bg-black/20 px-2.5 py-1 text-[#fae5aa] [text-shadow:0_1px_4px_rgba(0,0,0,0.8)]">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e8cb83]/40 bg-black/25 px-2.5 py-1 text-[#fae5aa] [text-shadow:0_1px_4px_rgba(0,0,0,0.8)]">
             <span className="text-white/75 uppercase">Palette:</span>
             <strong className="font-semibold">{item.palette}</strong>
           </span>

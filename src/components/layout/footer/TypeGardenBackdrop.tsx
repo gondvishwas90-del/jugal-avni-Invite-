@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { WatercolorRoseCorner } from "@/components/ornaments/WatercolorRoseCorner";
 
 interface PaletteEntry {
   stem: string;
@@ -431,10 +432,35 @@ export function TypeGardenBackdrop() {
   }, []);
 
   return (
-    <canvas
-      ref={canvasRef}
-      aria-hidden="true"
-      className="pointer-events-none absolute -inset-x-6 -inset-y-6 h-[calc(100%+3rem)] w-[calc(100%+3rem)] [mask-image:radial-gradient(ellipse_96%_92%_at_50%_50%,black_62%,transparent_100%)] sm:-inset-x-14 sm:-inset-y-8 sm:h-[calc(100%+4rem)] sm:w-[calc(100%+7rem)]"
-    />
+    <>
+      <canvas
+        ref={canvasRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-x-6 -inset-y-6 h-[calc(100%+3rem)] w-[calc(100%+3rem)] [mask-image:radial-gradient(ellipse_96%_92%_at_50%_50%,black_62%,transparent_100%)] sm:-inset-x-14 sm:-inset-y-8 sm:h-[calc(100%+4rem)] sm:w-[calc(100%+7rem)]"
+      />
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-x-4 -inset-y-6 z-20 overflow-visible sm:-inset-x-14 sm:-inset-y-8 lg:-inset-x-24 lg:-inset-y-10"
+      >
+        <WatercolorRoseCorner
+          corner="top-left"
+          className="absolute top-0 left-0 h-36 w-36 opacity-95 sm:h-56 sm:w-56 lg:h-64 lg:w-64"
+        />
+        <WatercolorRoseCorner
+          corner="top-right"
+          className="absolute top-0 right-0 h-36 w-36 opacity-95 sm:h-56 sm:w-56 lg:h-64 lg:w-64"
+        />
+        <WatercolorRoseCorner
+          corner="bottom-left"
+          className="absolute bottom-0 left-0 h-40 w-40 opacity-95 sm:h-60 sm:w-60 lg:h-72 lg:w-72"
+        />
+        <WatercolorRoseCorner
+          corner="bottom-right"
+          className="absolute right-0 bottom-0 h-40 w-40 opacity-95 sm:h-60 sm:w-60 lg:h-72 lg:w-72"
+        />
+      </div>
+    </>
   );
 }
+

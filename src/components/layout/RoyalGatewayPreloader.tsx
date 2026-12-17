@@ -188,37 +188,117 @@ export function RoyalGatewayPreloader() {
               draggable={false}
             />
 
-            {/* Doorway Center Container (Dead-Center Horizontally & Vertically Inside Wooden Door Panels) */}
+            {/* "THE WEDDING OF" Descending Smoothly From Above the Peacock Crown onto Upper Door */}
             <AnimatePresence>
               {!opening && (
                 <motion.div
                   aria-hidden="true"
-                  className="pointer-events-none absolute z-10 flex flex-col items-center justify-center gap-[4.5cqw] px-[1.5cqw] text-center [container-type:inline-size]"
+                  className="pointer-events-none absolute z-20 flex items-center justify-center text-center [container-type:inline-size]"
                   style={{
                     left: "42.3%",
-                    top: "51%",
                     width: "15.6%",
-                    height: "40%",
+                  }}
+                  initial={
+                    reduced
+                      ? { opacity: 1, top: "52.5%" }
+                      : { opacity: 0, top: "10%", scale: 1.08 }
+                  }
+                  animate={{ opacity: 1, top: "52.5%", scale: 1 }}
+                  exit={{ opacity: 0, scale: 1.06 }}
+                  transition={
+                    opening
+                      ? { duration: 0.18 }
+                      : {
+                          duration: 1.35,
+                          delay: 0.15,
+                          ease: [0.22, 1, 0.36, 1],
+                        }
+                  }
+                >
+                  <p className="rgw-font-display px-[2cqw] py-[1cqw] text-[6.4cqw] font-semibold tracking-[0.24em] text-white drop-shadow-[0_2px_8px_rgba(12,4,2,0.98)]">
+                    THE WEDDING OF
+                  </p>
+                </motion.div>
+              )}
+            </AnimatePresence>
+
+            {/* First Box (Lower-Left Floral Wall Panel): "Jugal" */}
+            <AnimatePresence>
+              {!opening && (
+                <motion.div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute z-10 flex items-center justify-center text-center [container-type:inline-size]"
+                  style={{
+                    left: "27.0%",
+                    top: "74.5%",
+                    width: "12.0%",
+                    height: "15.5%",
+                  }}
+                  initial={reduced ? { opacity: 1 } : { opacity: 0, scale: 0.92 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{
+                    duration: opening ? 0.18 : 0.75,
+                    delay: opening ? 0 : 0.25,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                >
+                  <p className="font-calligraphy px-[2cqw] text-[29cqw] leading-none text-white [text-shadow:0_2px_4px_rgba(12,4,2,0.98),0_4px_14px_rgba(12,4,2,0.95)]">
+                    Jugal
+                  </p>
+                </motion.div>
+              )}
+            </AnimatePresence>
+
+            {/* Second Box (Lower-Right Floral Wall Panel): "Avni" with Distinct Capital "A" */}
+            <AnimatePresence>
+              {!opening && (
+                <motion.div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute z-10 flex items-center justify-center text-center [container-type:inline-size]"
+                  style={{
+                    left: "61.0%",
+                    top: "74.5%",
+                    width: "12.0%",
+                    height: "15.5%",
+                  }}
+                  initial={reduced ? { opacity: 1 } : { opacity: 0, scale: 0.92 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{
+                    duration: opening ? 0.18 : 0.75,
+                    delay: opening ? 0 : 0.25,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                >
+                  <p className="font-calligraphy px-[2cqw] text-[29cqw] leading-none text-white [text-shadow:0_2px_4px_rgba(12,4,2,0.98),0_4px_14px_rgba(12,4,2,0.95)]">
+                    Avni
+                  </p>
+                </motion.div>
+              )}
+            </AnimatePresence>
+
+            {/* Doorway Center Tap-to-Open Cue */}
+            <AnimatePresence>
+              {!opening && (
+                <motion.div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute z-10 flex flex-col items-center justify-center text-center [container-type:inline-size]"
+                  style={{
+                    left: "42.3%",
+                    top: "62%",
+                    width: "15.6%",
+                    height: "28%",
                   }}
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 1.06 }}
                   transition={{
                     duration: opening ? 0.2 : 0.6,
-                    delay: opening ? 0 : 0.15,
+                    delay: opening ? 0 : 0.2,
                     ease: [0.22, 1, 0.36, 1],
                   }}
                 >
-                  {/* Couple Name (Clean Over Wooden Door, No Dark Box) */}
-                  <div className="w-full py-[2cqw]">
-                    <p className="rgw-font-display text-[6.2cqw] tracking-[0.24em] text-[#fae4a6] drop-shadow-[0_2px_6px_rgba(24,8,4,0.9)]">
-                      THE WEDDING OF
-                    </p>
-                    <p className="rgw-font-script mt-[2cqw] text-[22cqw] leading-[1.06] text-[#fff8eb] drop-shadow-[0_3px_10px_rgba(24,8,4,0.95)]">
-                      Jugal &amp; Avni
-                    </p>
-                  </div>
-
                   {/* Tap to Open Cue */}
                   <div className="flex flex-col items-center gap-1.5">
                     <span className="relative flex h-10 w-10 items-center justify-center sm:h-11 sm:w-11">

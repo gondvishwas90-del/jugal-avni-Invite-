@@ -11,11 +11,10 @@ import { MusicToggleButton } from "@/components/layout/MusicProvider";
 import { MandalaPattern } from "@/components/ornaments/MandalaPattern";
 import { RoyalDivider } from "@/components/ornaments/RoyalDivider";
 import {
-  CornerFloralBouquet,
   GaneshaLineCrest,
-  HangingFloralToran,
   RoyalArchCanopy,
 } from "@/components/ornaments/PalaceIllustrations";
+import { WatercolorRoseCorner } from "@/components/ornaments/WatercolorRoseCorner";
 import {
   GoldenEmberMotes,
   RosePetalCascade,
@@ -70,26 +69,20 @@ export function HeroSection() {
         ease: "power2.out",
       }, 0)
         .from(
-          ["[data-toran-left]", "[data-toran-right]"],
+          [
+            "[data-floral-top-left]",
+            "[data-floral-top-right]",
+            "[data-floral-corner-left]",
+            "[data-floral-corner-right]",
+          ],
           {
             opacity: 0,
-            y: -18,
-            duration: 0.75,
-            stagger: 0.08,
-            ease: "back.out(1.2)",
-          },
-          0.05
-        )
-        .from(
-          ["[data-floral-corner-left]", "[data-floral-corner-right]"],
-          {
-            opacity: 0,
-            y: 16,
-            scale: 0.94,
-            duration: 0.75,
+            scale: 0.92,
+            duration: 0.8,
             stagger: 0.06,
+            ease: "power2.out",
           },
-          0.1
+          0.08
         )
         .to(
           drawPaths,
@@ -109,7 +102,6 @@ export function HeroSection() {
             "[data-hero-divider]",
             "[data-hero-meta]",
             "[data-hero-actions]",
-            "[data-hero-scroll]",
           ],
           {
             opacity: 0,
@@ -119,24 +111,6 @@ export function HeroSection() {
           },
           0.08
         );
-
-      // Gentle swaying motion on the hanging temple bells & floral garlands
-      gsap.to("[data-toran-left]", {
-        rotation: 1.5,
-        duration: 3.4,
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut",
-        delay: 0.8,
-      });
-      gsap.to("[data-toran-right]", {
-        rotation: -1.5,
-        duration: 3.7,
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut",
-        delay: 1.0,
-      });
 
       // ScrollTrigger: gentle palace walkthrough depth glide into #invitation
       ScrollTrigger.create({
@@ -276,31 +250,44 @@ export function HeroSection() {
           <RoyalArchCanopy />
         </div>
 
-        {/* Top-Left & Top-Right Floral Brackets + Hanging Golden Bells */}
+        {/* Top-Left & Top-Right Option B Watercolor Rose Corners (Flush in Top Corners) */}
         <div
-          data-toran-left
-          className="absolute top-11 -left-2 origin-top sm:top-12 sm:left-2 lg:left-6"
+          data-floral-top-left
+          className="absolute top-0 left-0 opacity-95"
         >
-          <HangingFloralToran side="left" />
+          <WatercolorRoseCorner
+            corner="top-left"
+            className="h-36 w-36 sm:h-52 sm:w-52 lg:h-64 lg:w-64"
+          />
         </div>
         <div
-          data-toran-right
-          className="absolute top-11 -right-2 origin-top sm:top-12 sm:right-2 lg:right-6"
+          data-floral-top-right
+          className="absolute top-0 right-0 opacity-95"
         >
-          <HangingFloralToran side="right" />
+          <WatercolorRoseCorner
+            corner="top-right"
+            className="h-36 w-36 sm:h-52 sm:w-52 lg:h-64 lg:w-64"
+          />
         </div>
 
+        {/* Bottom-Left & Bottom-Right Option B Watercolor Rose Corners */}
         <div
           data-floral-corner-left
-          className="absolute bottom-1.5 -left-2 opacity-90 sm:bottom-2 sm:left-4 lg:left-10"
+          className="absolute bottom-1.5 left-0 opacity-95"
         >
-          <CornerFloralBouquet />
+          <WatercolorRoseCorner
+            corner="bottom-left"
+            className="h-40 w-40 sm:h-56 sm:w-56 lg:h-72 lg:w-72"
+          />
         </div>
         <div
           data-floral-corner-right
-          className="absolute -right-2 bottom-1.5 opacity-90 sm:right-4 sm:bottom-2 lg:right-10"
+          className="absolute right-0 bottom-1.5 opacity-95"
         >
-          <CornerFloralBouquet flipX />
+          <WatercolorRoseCorner
+            corner="bottom-right"
+            className="h-40 w-40 sm:h-56 sm:w-56 lg:h-72 lg:w-72"
+          />
         </div>
 
         <RosePetalCascade />
@@ -403,28 +390,6 @@ export function HeroSection() {
           </motion.div>
         </div>
       </div>
-
-      {/* Subtle Bottom-Right Scroll Indicator */}
-      <motion.button
-        data-hero-scroll
-        type="button"
-        onClick={handleExploreClick}
-        aria-label="Scroll to invitation details"
-        whileHover={{ y: 2 }}
-        className="absolute right-4 bottom-5 z-20 flex cursor-pointer flex-col items-center gap-1 border border-[#e8cb83]/55 bg-[#150812]/75 px-3.5 py-1.5 text-[#fae4a6] shadow-md backdrop-blur-md transition-colors hover:bg-[#2a0b1d]/85 sm:right-8 sm:bottom-7"
-      >
-        <span className="font-[family-name:var(--font-display-royal)] text-[9px] font-semibold tracking-[0.28em] uppercase">
-          Scroll to Enter
-        </span>
-        <span className="relative h-3.5 w-px overflow-hidden bg-[#e8cb83]/35">
-          <motion.span
-            aria-hidden="true"
-            animate={{ y: ["-100%", "120%"] }}
-            transition={{ duration: 1.7, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute inset-x-0 top-0 h-2 bg-[#fae4a6]"
-          />
-        </span>
-      </motion.button>
 
       {/* Bottom Woven Zari Ribbon Seam */}
       <div aria-hidden="true" className="bg-zari-ribbon absolute inset-x-0 bottom-0 z-30 h-[6px] w-full" />
