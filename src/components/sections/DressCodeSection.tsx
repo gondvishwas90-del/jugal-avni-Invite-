@@ -15,7 +15,7 @@ const CARD_MEDIA: DressCardMedia[] = [
   },
   {
     videoSrc: "/videos/dress-mehendi-haldi.mp4",
-    posterSrc: "/images/hero-palace-daylight.jpg",
+    posterSrc: "/images/dress-code/mehendi-haldi.webp",
     overlayTint:
       "radial-gradient(circle at 80% 20%, rgba(233,185,73,0.18) 0%, transparent 58%)",
   },
