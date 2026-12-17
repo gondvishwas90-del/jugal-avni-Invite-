@@ -565,14 +565,12 @@ export function InvitationCardSection() {
 
         {/* Kinetic Editorial Section Title */}
         <div className="mx-auto max-w-2xl text-center">
-          <div className="overflow-hidden">
-            <h2
-              data-inv-reveal
-              className="text-3xl font-semibold tracking-tight text-[#360918] sm:text-5xl md:text-[3.35rem]"
-            >
-              Digital Wedding Invitation
-            </h2>
-          </div>
+          <h2
+            data-inv-reveal
+            className="pb-1 text-3xl leading-[1.2] font-semibold tracking-tight text-[#360918] sm:text-5xl md:text-[3.35rem]"
+          >
+            Digital Wedding Invitation
+          </h2>
 
           <div data-inv-reveal>
             <RoyalDivider className="mt-4" />
