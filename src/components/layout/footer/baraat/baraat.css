@@ -4,8 +4,23 @@
    multi-joint elbow/knee/wrist/fabric layering and asymmetric organic curves.
    ============================================================================ */
 
+.baraat-paused,
 .baraat-paused * {
   animation-play-state: paused !important;
+}
+
+@keyframes baraatConveyor {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.baraat-track-conveyor {
+  will-change: transform;
+  animation: baraatConveyor 18s linear infinite;
 }
 
 /* --- Horse 4-Beat Walk Cycle (Facing Left) --- */
@@ -481,7 +496,19 @@
   }
 }
 
-/* --- Umbrella & Latkan Sway --- */
+/* --- Umbrella, Palki & Latkan Sway --- */
+@keyframes palkiBob {
+  0%, 50%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-3.2px) rotate(-0.55deg);
+  }
+  75% {
+    transform: translateY(-2.4px) rotate(0.5deg);
+  }
+}
+
 @keyframes chhatriBob {
   0%, 100% {
     transform: rotate(-1.8deg) translateY(0px);

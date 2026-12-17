@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
 import { Shirt, Sparkles } from "lucide-react";
 import type { DressCodeItem } from "@/data/wedding";
 
@@ -19,8 +19,6 @@ interface GlassVideoCardProps {
 export function GlassVideoCard({ item, media, index }: GlassVideoCardProps) {
   const cardRef = useRef<HTMLElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const rafRef = useRef<number | null>(null);
-  const [hovered, setHovered] = useState(false);
 
   const goldTint = item.paletteSwatches[2] ?? "#C9A24D";
 
@@ -57,67 +55,15 @@ export function GlassVideoCard({ item, media, index }: GlassVideoCardProps) {
 
     return () => {
       io.disconnect();
-      if (rafRef.current !== null) {
-        window.cancelAnimationFrame(rafRef.current);
-      }
     };
   }, [media.videoSrc]);
-
-  const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
-    if (e.pointerType === "touch" || !cardRef.current) return;
-    const clientX = e.clientX;
-    const clientY = e.clientY;
-    if (rafRef.current !== null) return;
-
-    rafRef.current = window.requestAnimationFrame(() => {
-      rafRef.current = null;
-      const el = cardRef.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      const x = ((clientX - rect.left) / rect.width) * 100;
-      const y = ((clientY - rect.top) / rect.height) * 100;
-      const rx = ((0.5 - y / 100) * 3.5).toFixed(2);
-      const ry = ((x / 100 - 0.5) * 4.5).toFixed(2);
-
-      el.style.setProperty("--gx", `${x.toFixed(1)}%`);
-      el.style.setProperty("--gy", `${y.toFixed(1)}%`);
-      el.style.setProperty("--rx", `${rx}deg`);
-      el.style.setProperty("--ry", `${ry}deg`);
-    });
-  };
-
-  const handlePointerLeave = () => {
-    setHovered(false);
-    if (rafRef.current !== null) {
-      window.cancelAnimationFrame(rafRef.current);
-      rafRef.current = null;
-    }
-    if (!cardRef.current) return;
-    cardRef.current.style.setProperty("--gx", "50%");
-    cardRef.current.style.setProperty("--gy", "28%");
-    cardRef.current.style.setProperty("--rx", "0deg");
-    cardRef.current.style.setProperty("--ry", "0deg");
-  };
 
   return (
     <article
       ref={cardRef}
-      onPointerEnter={() => setHovered(true)}
-      onPointerMove={handlePointerMove}
-      onPointerLeave={handlePointerLeave}
-      style={
-        {
-          "--gx": "50%",
-          "--gy": "28%",
-          "--rx": "0deg",
-          "--ry": "0deg",
-          transform:
-            "perspective(1200px) rotateX(var(--rx)) rotateY(var(--ry)) translateZ(0)",
-        } as React.CSSProperties
-      }
-      className="group relative flex h-full min-h-[460px] flex-col justify-between overflow-hidden rounded-[26px] border border-[#c6963a]/55 bg-[#1b030c] p-5 [contain:layout_paint] shadow-[0_26px_60px_-20px_rgba(54,9,24,0.42),inset_0_1px_0_rgba(255,248,225,0.45)] transition-[border-color,box-shadow] duration-300 ease-out hover:border-[#e8cb83] hover:shadow-[0_32px_72px_-18px_rgba(54,9,24,0.55),0_0_28px_-10px_rgba(198,150,58,0.45),inset_0_1px_0_rgba(255,250,235,0.65)] sm:p-6"
+      className="relative flex h-full min-h-[460px] flex-col justify-between overflow-hidden rounded-[26px] border border-[#c6963a]/55 bg-[#1b030c] p-5 [contain:layout_paint] shadow-[0_26px_60px_-20px_rgba(54,9,24,0.42),inset_0_1px_0_rgba(255,248,225,0.45)] sm:p-6"
     >
-      {/* Layer 1: Full-Clarity Ceremony Video (Hardware-Composited, No Hover Scale Jank) */}
+      {/* Layer 1: Full-Clarity Ceremony Video */}
       <video
         ref={videoRef}
         src={media.videoSrc}
@@ -130,7 +76,7 @@ export function GlassVideoCard({ item, media, index }: GlassVideoCardProps) {
         className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[50%_22%] [transform:translateZ(0)]"
       />
 
-      {/* Layer 2: Light Subtle Edge Scrim Only (Keeps Full Video Visible End-to-End) */}
+      {/* Layer 2: Subtle Edge Scrim Only (Keeps Full Video Visible End-to-End) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
@@ -142,24 +88,13 @@ export function GlassVideoCard({ item, media, index }: GlassVideoCardProps) {
         }}
       />
 
-      {/* Layer 3: Pointer-Tracking Specular Glass Sheen */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 transition-opacity duration-300"
-        style={{
-          opacity: hovered ? 0.9 : 0.25,
-          background:
-            "radial-gradient(280px circle at var(--gx) var(--gy), rgba(255,244,214,0.24), rgba(232,203,131,0.06) 42%, transparent 72%)",
-        }}
-      />
-
-      {/* Layer 4: Inner Hairline Champagne-Gold Glass Bevel */}
+      {/* Layer 3: Inner Hairline Champagne-Gold Glass Bevel */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-[8px] rounded-[18px] border border-[#e8cb83]/30"
       />
 
-      {/* Top Glass Header Bar (Translucent Without Nested Blur Pass) */}
+      {/* Top Glass Header Bar */}
       <div className="relative z-10 flex items-center justify-between gap-2">
         <span className="inline-flex items-center gap-2 rounded-full border border-[#e8cb83]/50 bg-[#1c040e]/45 px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.16em] text-[#fae6b0] uppercase [text-shadow:0_1px_4px_rgba(0,0,0,0.65)]">
           <span
@@ -178,7 +113,7 @@ export function GlassVideoCard({ item, media, index }: GlassVideoCardProps) {
         </span>
       </div>
 
-      {/* Bottom Compact Sheer Frosted Glass Panel (Short Height + Deep Frosted Blur) */}
+      {/* Bottom Compact Sheer Frosted Glass Panel */}
       <div className="relative z-10 mt-52 rounded-2xl border border-white/30 bg-[#18030b]/18 px-4 py-3.5 shadow-[0_12px_32px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.32)] backdrop-blur-xl sm:mt-56 sm:px-5 sm:py-4">
         <div className="flex items-center justify-between gap-2">
           <p className="font-[family-name:var(--font-display-royal)] text-[10px] tracking-[0.26em] text-[#fae5aa] uppercase [text-shadow:0_1px_6px_rgba(0,0,0,0.85)]">

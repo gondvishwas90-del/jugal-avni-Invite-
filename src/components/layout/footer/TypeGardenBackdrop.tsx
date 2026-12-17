@@ -3,37 +3,14 @@
 import { useEffect, useRef } from "react";
 
 interface PaletteEntry {
-  petals: readonly [string, string, string];
   stem: string;
-  line: string;
 }
 
 const GARDEN_PALETTES: readonly PaletteEntry[] = [
-  // Dusk (rose / crimson on emerald)
-  {
-    petals: ["#FFB3C7", "#F06292", "#B0174F"],
-    stem: "#3E8C72",
-    line: "#FFE3EC",
-  },
-  // Peony (blush / deep rose)
-  {
-    petals: ["#F8BBD0", "#EC407A", "#9C0F4E"],
-    stem: "#2F7D5B",
-    line: "#FFF0F5",
-  },
-  // Saffron (warm gold / amber)
-  {
-    petals: ["#FFE7A3", "#FFC233", "#D97B00"],
-    stem: "#46896B",
-    line: "#FFF4E0",
-  },
+  { stem: "#2e6b57" },
+  { stem: "#245746" },
+  { stem: "#377861" },
 ] as const;
-
-interface WobblePoint {
-  cos: number;
-  sin: number;
-  rScale: number;
-}
 
 interface LeafSpec {
   t: number;
@@ -43,7 +20,7 @@ interface LeafSpec {
   angleOffset: number;
 }
 
-interface RosePlant {
+interface LotusPlant {
   baseXRatio: number;
   baseYRatio: number;
   tipXOffset: number;
@@ -54,14 +31,8 @@ interface RosePlant {
   swayAmp: number;
   palette: PaletteEntry;
   leaves: LeafSpec[];
-  outerScale: number;
-  midScale: number;
-  heartScale: number;
-  outerRing: WobblePoint[];
-  midRing: WobblePoint[];
-  heartRing: WobblePoint[];
-  spiralTurns: number;
-  spiralDir: 1 | -1;
+  bloomWidth: number;
+  tiltBias: number;
 }
 
 function seededRandom(seed: number): () => number {
@@ -70,23 +41,6 @@ function seededRandom(seed: number): () => number {
     s = (s * 9301 + 49297) % 233280;
     return s / 233280;
   };
-}
-
-function buildWobbleRing(
-  rand: () => number,
-  segments: number,
-  jitter: number
-): WobblePoint[] {
-  const pts: WobblePoint[] = [];
-  for (let i = 0; i < segments; i++) {
-    const angle = (i / segments) * Math.PI * 2 + (rand() - 0.5) * 0.14;
-    pts.push({
-      cos: Math.cos(angle),
-      sin: Math.sin(angle),
-      rScale: 1 + (rand() - 0.5) * jitter,
-    });
-  }
-  return pts;
 }
 
 function clamp(val: number, min: number, max: number): number {
@@ -99,8 +53,8 @@ function easeOutBack(t: number): number {
   return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
 }
 
-function createGardenPlants(): RosePlant[] {
-  // Arranged in organic clumps framing behind & around the card edges without cluttering center text
+function createGardenPlants(): LotusPlant[] {
+  // Exact same organic arrangement framing behind & around the Footer monograph card edges
   const anchors: Array<{ bx: number; by: number; ty: number; scale: number }> = [
     // Left flank rising stems
     { bx: 0.04, by: 0.96, ty: 0.24, scale: 1.05 },
@@ -130,7 +84,7 @@ function createGardenPlants(): RosePlant[] {
   return anchors.map((anchor, idx) => {
     const rand = seededRandom(idx * 37 + 11);
     const palette = GARDEN_PALETTES[idx % GARDEN_PALETTES.length];
-    const baseRadius = (20 + rand() * 12) * anchor.scale;
+    const bloomWidth = (56 + rand() * 24) * anchor.scale;
 
     const leafCount = 3 + Math.floor(rand() * 2);
     const leaves: LeafSpec[] = Array.from({ length: leafCount }, (_, li) => ({
@@ -152,56 +106,10 @@ function createGardenPlants(): RosePlant[] {
       swayAmp: 3.5 + rand() * 4.5,
       palette,
       leaves,
-      outerScale: baseRadius,
-      midScale: baseRadius * (0.64 + rand() * 0.08),
-      heartScale: baseRadius * (0.36 + rand() * 0.06),
-      outerRing: buildWobbleRing(rand, 14, 0.34),
-      midRing: buildWobbleRing(rand, 12, 0.32),
-      heartRing: buildWobbleRing(rand, 10, 0.28),
-      spiralTurns: 1.8 + rand() * 0.7,
-      spiralDir: rand() > 0.5 ? 1 : -1,
+      bloomWidth,
+      tiltBias: (rand() - 0.5) * 0.14,
     };
   });
-}
-
-function drawWobbledBand(
-  ctx: CanvasRenderingContext2D,
-  cx: number,
-  cy: number,
-  radius: number,
-  ring: WobblePoint[],
-  fillColor: string,
-  strokeColor: string,
-  strokeAlpha: number
-) {
-  const len = ring.length;
-  if (len < 3 || radius <= 0.4) return;
-
-  ctx.beginPath();
-  for (let i = 0; i <= len; i++) {
-    const curr = ring[i % len];
-    const next = ring[(i + 1) % len];
-    const x0 = cx + curr.cos * radius * curr.rScale;
-    const y0 = cy + curr.sin * radius * curr.rScale * 0.86;
-    const x1 = cx + next.cos * radius * next.rScale;
-    const y1 = cy + next.sin * radius * next.rScale * 0.86;
-    const mx = (x0 + x1) * 0.5;
-    const my = (y0 + y1) * 0.5;
-    if (i === 0) {
-      ctx.moveTo(mx, my);
-    } else {
-      ctx.quadraticCurveTo(x0, y0, mx, my);
-    }
-  }
-  ctx.closePath();
-  ctx.fillStyle = fillColor;
-  ctx.fill();
-
-  ctx.strokeStyle = strokeColor;
-  ctx.globalAlpha *= strokeAlpha;
-  ctx.lineWidth = 0.85;
-  ctx.stroke();
-  ctx.globalAlpha /= strokeAlpha;
 }
 
 function drawTeardropLeaf(
@@ -235,9 +143,9 @@ function drawTeardropLeaf(
 }
 
 /**
- * TYPE GARDEN generative botanical canvas placed behind the Footer monograph card:
- * quadratic tapering stems, alternating teardrop leaves, three-band wobbled roses
- * with spiral heart lines, gentle Breathe sway, and a visiting butterfly — with zero text.
+ * Botanical garden backdrop placed behind the Footer monograph card:
+ * quadratic tapering stems, alternating teardrop leaves, uploaded lotus flower
+ * cutout blooms with easeOutBack growth & breeze sway, and a visiting butterfly.
  */
 export function TypeGardenBackdrop() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -253,6 +161,10 @@ export function TypeGardenBackdrop() {
     ).matches;
 
     const plants = createGardenPlants();
+
+    const lotusImg = new window.Image();
+    let imgReady = false;
+    lotusImg.src = "/images/footer/lotus-head-cutout.png";
 
     let width = canvas.clientWidth || 1000;
     let height = canvas.clientHeight || 540;
@@ -306,7 +218,7 @@ export function TypeGardenBackdrop() {
         const segments = 12;
         const maxSeg = Math.max(1, Math.floor(segments * stemProgress));
         ctx.save();
-        ctx.globalAlpha = 0.68;
+        ctx.globalAlpha = 0.74;
         ctx.lineCap = "round";
         ctx.strokeStyle = plant.palette.stem;
 
@@ -332,7 +244,7 @@ export function TypeGardenBackdrop() {
             2 * (1 - t1) * t1 * cy +
             t1 * t1 * ty;
 
-          ctx.lineWidth = Math.max(0.9, 3.2 * (1 - t0 * 0.72));
+          ctx.lineWidth = Math.max(1.1, 3.4 * (1 - t0 * 0.72));
           ctx.beginPath();
           ctx.moveTo(x0, y0);
           ctx.lineTo(x1, y1);
@@ -369,8 +281,8 @@ export function TypeGardenBackdrop() {
           );
         }
 
-        // 3. Three-band wobbled rose & spiral heart at stem tip
-        if (bloomScale > 0.02) {
+        // 3. Uploaded lotus flower cutout bloom at stem tip
+        if (bloomScale > 0.02 && imgReady) {
           const tipX =
             (1 - stemProgress) * (1 - stemProgress) * bx +
             2 * (1 - stemProgress) * stemProgress * cx +
@@ -380,57 +292,40 @@ export function TypeGardenBackdrop() {
             2 * (1 - stemProgress) * stemProgress * cy +
             stemProgress * stemProgress * ty;
 
-          ctx.globalAlpha = 0.82 * clamp(bloomScale, 0, 1);
-          drawWobbledBand(
-            ctx,
-            tipX,
-            tipY,
-            plant.outerScale * bloomScale,
-            plant.outerRing,
-            plant.palette.petals[0],
-            plant.palette.line,
-            0.35
-          );
-          drawWobbledBand(
-            ctx,
-            tipX,
-            tipY,
-            plant.midScale * bloomScale,
-            plant.midRing,
-            plant.palette.petals[1],
-            plant.palette.line,
-            0.4
-          );
-          drawWobbledBand(
-            ctx,
-            tipX,
-            tipY,
-            plant.heartScale * bloomScale,
-            plant.heartRing,
-            plant.palette.petals[2],
-            plant.palette.line,
-            0.45
+          const tdx =
+            2 * (1 - stemProgress) * (cx - bx) +
+            2 * stemProgress * (tx - cx);
+          const tdy =
+            2 * (1 - stemProgress) * (cy - by) +
+            2 * stemProgress * (ty - cy);
+          const stemTilt = clamp(
+            Math.atan2(tdy, tdx) + Math.PI * 0.5 + plant.tiltBias,
+            -0.38,
+            0.38
           );
 
-          // Single spiral line over the heart
-          const maxSpiralR = plant.heartScale * 0.72 * bloomScale;
-          if (maxSpiralR > 2) {
-            ctx.beginPath();
-            const steps = 18;
-            for (let si = 0; si <= steps; si++) {
-              const frac = si / steps;
-              const theta = frac * Math.PI * 2 * plant.spiralTurns * plant.spiralDir;
-              const sr = frac * maxSpiralR;
-              const sx = tipX + Math.cos(theta) * sr;
-              const sy = tipY + Math.sin(theta) * sr * 0.86;
-              if (si === 0) ctx.moveTo(sx, sy);
-              else ctx.lineTo(sx, sy);
-            }
-            ctx.strokeStyle = plant.palette.line;
-            ctx.globalAlpha = 0.72;
-            ctx.lineWidth = 0.9;
-            ctx.stroke();
-          }
+          const aspect = lotusImg.naturalHeight / lotusImg.naturalWidth;
+          const drawW = plant.bloomWidth * bloomScale;
+          const drawH = drawW * aspect;
+
+          ctx.save();
+          ctx.translate(tipX, tipY);
+          ctx.rotate(stemTilt);
+
+          // Soft warm pearl-petal aura behind each bloom
+          const glow = ctx.createRadialGradient(0, -drawH * 0.42, 2, 0, -drawH * 0.42, drawW * 0.65);
+          glow.addColorStop(0, "rgba(255, 232, 214, 0.24)");
+          glow.addColorStop(1, "rgba(255, 232, 214, 0)");
+          ctx.globalAlpha = 0.9 * clamp(bloomScale, 0, 1);
+          ctx.fillStyle = glow;
+          ctx.beginPath();
+          ctx.arc(0, -drawH * 0.42, drawW * 0.65, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Anchor the calyx base (84% down the cutout) directly onto the stem tip
+          ctx.globalAlpha = 0.94 * clamp(bloomScale, 0, 1);
+          ctx.drawImage(lotusImg, -drawW * 0.5, -drawH * 0.84, drawW, drawH);
+          ctx.restore();
         }
 
         ctx.restore();
@@ -479,6 +374,16 @@ export function TypeGardenBackdrop() {
         ctx.restore();
       }
     };
+
+    lotusImg.onload = () => {
+      imgReady = lotusImg.naturalWidth > 0;
+      if (prefersReducedMotion && isVisible) {
+        drawGardenFrame(performance.now());
+      }
+    };
+    if (lotusImg.complete && lotusImg.naturalWidth > 0) {
+      imgReady = true;
+    }
 
     const tick = (nowMs: number) => {
       if (!isVisible || document.hidden) return;

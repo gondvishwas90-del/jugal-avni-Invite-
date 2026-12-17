@@ -5,12 +5,13 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import "./royal-gateway.css";
 
 const P = {
-  swingAt: 0.9,
-  swing: 2.6,
-  pushAt: 1.5,
-  push: 3,
-  floodAt: 3.3,
-  done: 4.6,
+  swingAt: 0.06,
+  swing: 1.05,
+  pushAt: 0.16,
+  push: 1.12,
+  fadeAt: 0.72,
+  fade: 0.55,
+  done: 1.32,
 };
 
 const STAGE_ASPECT = 1.7768331562167907;
@@ -21,11 +22,15 @@ export function RoyalGatewayPreloader() {
   const [opening, setOpening] = useState(false);
   const [opened, setOpened] = useState(false);
 
-  // Lock page scroll while preloader gate is active
+  // Lock page scroll while preloader gate is active and ensure top position on open
   useEffect(() => {
-    if (opened) return;
+    if (opened) {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      return;
+    }
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     return () => {
       document.body.style.overflow = prevOverflow;
     };
@@ -33,7 +38,7 @@ export function RoyalGatewayPreloader() {
 
   useEffect(() => {
     if (!opening) return;
-    const delayMs = reduced ? 350 : P.done * 1000;
+    const delayMs = reduced ? 280 : P.done * 1000;
     const timer = window.setTimeout(() => {
       setOpened(true);
     }, delayMs);
@@ -53,11 +58,20 @@ export function RoyalGatewayPreloader() {
           aria-modal="true"
           aria-label="Royal Wedding Invitation Gateway"
           initial={{ opacity: 1 }}
+          animate={{ opacity: opening ? 0 : 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: reduced ? 0.35 : 1.0, ease: [0.22, 1, 0.36, 1] }}
-          className="rgw-root fixed inset-0 z-[200] h-dvh w-screen overflow-hidden bg-[#080e2c]"
+          transition={
+            opening
+              ? {
+                  delay: reduced ? 0 : P.fadeAt,
+                  duration: reduced ? 0.25 : P.fade,
+                  ease: [0.22, 1, 0.36, 1],
+                }
+              : { duration: 0.3 }
+          }
+          className="rgw-root fixed inset-0 z-[200] h-dvh w-screen overflow-hidden bg-transparent"
         >
-          {/* Aspect-Locked 3D Stage */}
+          {/* Aspect-Locked 3D Stage (With Transparent Doorway Cutout Revealing Hero Behind) */}
           <motion.div
             className="absolute left-1/2 top-1/2 will-change-transform"
             style={{
@@ -69,12 +83,12 @@ export function RoyalGatewayPreloader() {
               perspective: 1400,
               perspectiveOrigin: "50.12% 69.18%",
             }}
-            initial={{ scale: 1.04, opacity: 1 }}
+            initial={{ scale: 1.03, opacity: 1 }}
             animate={
               opening
                 ? reduced
                   ? { scale: 1, opacity: 1 }
-                  : { scale: [1, 1.08, 5.5], opacity: 1 }
+                  : { scale: [1, 1.06, 3.8], opacity: 1 }
                 : { scale: 1, opacity: 1 }
             }
             transition={
@@ -83,27 +97,27 @@ export function RoyalGatewayPreloader() {
                     scale: {
                       duration: P.pushAt + P.push,
                       times: [0, P.pushAt / (P.pushAt + P.push), 1],
-                      ease: ["easeOut", [0.7, 0, 0.3, 1]],
+                      ease: ["easeOut", [0.65, 0, 0.25, 1]],
                     },
-                    opacity: { duration: 0.3 },
+                    opacity: { duration: 0.2 },
                   }
                 : {
-                    scale: { duration: 1.2, ease: [0.22, 1, 0.36, 1] },
+                    scale: { duration: 1.1, ease: [0.22, 1, 0.36, 1] },
                   }
             }
           >
-            {/* Archway & 5 Peacocks */}
+            {/* Archway & 5 Peacocks with Transparent Center Doorway Opening */}
             <img
-              src={`${ASSET_BASE}/peacock-hd.webp`}
+              src={`${ASSET_BASE}/peacock-arch-cutout.webp`}
               alt="Palace gate"
               className="absolute inset-0 h-full w-full will-change-transform select-none"
               style={{ transform: "translateZ(0)" }}
               draggable={false}
             />
 
-            {/* Inner Glow Opening Behind Doors */}
+            {/* Subtle Translucent Golden Rim Glow Around Open Archway (No Opaque White Blur) */}
             <div
-              className="absolute"
+              className="pointer-events-none absolute"
               style={{
                 left: "42.105%",
                 top: "46.759%",
@@ -114,7 +128,7 @@ export function RoyalGatewayPreloader() {
                 WebkitMaskImage: `url(${ASSET_BASE}/peacock-opening.png)`,
                 WebkitMaskSize: "100% 100%",
                 background:
-                  "radial-gradient(ellipse at 50% 60%, var(--rgw-background) 55%, var(--rgw-gold) 115%)",
+                  "radial-gradient(ellipse at 50% 55%, transparent 58%, rgba(222, 166, 69, 0.28) 100%)",
               }}
             />
 
@@ -126,7 +140,7 @@ export function RoyalGatewayPreloader() {
               initial={{ rotateY: 0, opacity: 1 }}
               animate={
                 opening
-                  ? { rotateY: 86, opacity: 0.72 }
+                  ? { rotateY: 88, opacity: 0.7 }
                   : { rotateY: 0, opacity: 1 }
               }
               style={{
@@ -139,8 +153,8 @@ export function RoyalGatewayPreloader() {
                 backfaceVisibility: "hidden",
               }}
               transition={{
-                delay: opening ? P.swingAt : 0,
-                duration: opening ? (reduced ? 0.3 : P.swing) : 0,
+                delay: opening ? (reduced ? 0 : P.swingAt) : 0,
+                duration: opening ? (reduced ? 0.22 : P.swing) : 0,
                 ease: [0.65, 0, 0.35, 1],
               }}
               draggable={false}
@@ -154,7 +168,7 @@ export function RoyalGatewayPreloader() {
               initial={{ rotateY: 0, opacity: 1 }}
               animate={
                 opening
-                  ? { rotateY: -86, opacity: 0.72 }
+                  ? { rotateY: -88, opacity: 0.7 }
                   : { rotateY: 0, opacity: 1 }
               }
               style={{
@@ -167,164 +181,163 @@ export function RoyalGatewayPreloader() {
                 backfaceVisibility: "hidden",
               }}
               transition={{
-                delay: opening ? P.swingAt : 0,
-                duration: opening ? (reduced ? 0.3 : P.swing) : 0,
+                delay: opening ? (reduced ? 0 : P.swingAt) : 0,
+                duration: opening ? (reduced ? 0.22 : P.swing) : 0,
                 ease: [0.65, 0, 0.35, 1],
               }}
               draggable={false}
             />
 
-            {/* Center "TAP TO OPEN" Cue */}
+            {/* Doorway Center Container (Dead-Center Horizontally & Vertically Inside Wooden Door Panels) */}
             <AnimatePresence>
               {!opening && (
                 <motion.div
                   aria-hidden="true"
-                  className="pointer-events-none absolute flex flex-col items-center gap-2"
+                  className="pointer-events-none absolute z-10 flex flex-col items-center justify-center gap-[4.5cqw] px-[1.5cqw] text-center [container-type:inline-size]"
                   style={{
-                    left: "50.12%",
-                    top: "69.18%",
-                    transform: "translateX(-50%) translateY(-50%)",
+                    left: "42.3%",
+                    top: "51%",
+                    width: "15.6%",
+                    height: "40%",
                   }}
-                  initial={{ opacity: 0, scale: 0.85 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 1.6 }}
-                  transition={
-                    opening
-                      ? { duration: 0.5 }
-                      : {
-                          duration: 0.6,
-                          delay: 0.35,
-                          ease: [0.22, 1, 0.36, 1],
-                        }
-                  }
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 1.06 }}
+                  transition={{
+                    duration: opening ? 0.2 : 0.6,
+                    delay: opening ? 0 : 0.15,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
                 >
-                  <span className="relative flex h-12 w-12 items-center justify-center">
-                    <span
-                      className="rgw-ring absolute inset-0 rounded-full border border-[#dea645]"
-                      style={
-                        {
-                          "--rgw-time": "1.8s",
-                          "--rgw-delay": "0s",
-                          "--rgw-from": "1",
-                          "--rgw-scale": "2.1",
-                        } as React.CSSProperties
-                      }
-                    />
-                    <span
-                      className="rgw-ring absolute inset-0 rounded-full border border-[#dea645]"
-                      style={
-                        {
-                          "--rgw-time": "1.8s",
-                          "--rgw-delay": "0.9s",
-                          "--rgw-from": "1",
-                          "--rgw-scale": "2.1",
-                        } as React.CSSProperties
-                      }
-                    />
-                    <span
-                      className="rgw-bg-gold-grad rgw-shadow-royal rgw-breathe flex h-12 w-12 items-center justify-center rounded-full text-[#39150f]"
-                      style={
-                        {
-                          "--rgw-time": "1.8s",
-                          "--rgw-scale": "0.9",
-                        } as React.CSSProperties
-                      }
-                    >
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="24"
-                        height="24"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="h-5 w-5"
-                        aria-hidden="true"
+                  {/* Couple Name (Clean Over Wooden Door, No Dark Box) */}
+                  <div className="w-full py-[2cqw]">
+                    <p className="rgw-font-display text-[6.2cqw] tracking-[0.24em] text-[#fae4a6] drop-shadow-[0_2px_6px_rgba(24,8,4,0.9)]">
+                      THE WEDDING OF
+                    </p>
+                    <p className="rgw-font-script mt-[2cqw] text-[22cqw] leading-[1.06] text-[#fff8eb] drop-shadow-[0_3px_10px_rgba(24,8,4,0.95)]">
+                      Jugal &amp; Avni
+                    </p>
+                  </div>
+
+                  {/* Tap to Open Cue */}
+                  <div className="flex flex-col items-center gap-1.5">
+                    <span className="relative flex h-10 w-10 items-center justify-center sm:h-11 sm:w-11">
+                      <span
+                        className="rgw-ring absolute inset-0 rounded-full border border-[#dea645]"
+                        style={
+                          {
+                            "--rgw-time": "1.8s",
+                            "--rgw-delay": "0s",
+                            "--rgw-from": "1",
+                            "--rgw-scale": "2.05",
+                          } as React.CSSProperties
+                        }
+                      />
+                      <span
+                        className="rgw-ring absolute inset-0 rounded-full border border-[#dea645]"
+                        style={
+                          {
+                            "--rgw-time": "1.8s",
+                            "--rgw-delay": "0.9s",
+                            "--rgw-from": "1",
+                            "--rgw-scale": "2.05",
+                          } as React.CSSProperties
+                        }
+                      />
+                      <span
+                        className="rgw-bg-gold-grad rgw-shadow-royal rgw-breathe flex h-10 w-10 items-center justify-center rounded-full text-[#39150f] sm:h-11 sm:w-11"
+                        style={
+                          {
+                            "--rgw-time": "1.8s",
+                            "--rgw-scale": "0.9",
+                          } as React.CSSProperties
+                        }
                       >
-                        <path d="M22 14a8 8 0 0 1-8 8" />
-                        <path d="M18 11v-1a2 2 0 0 0-2-2a2 2 0 0 0-2 2" />
-                        <path d="M14 10V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1" />
-                        <path d="M10 9.5V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v10" />
-                        <path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
-                      </svg>
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="24"
+                          height="24"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          className="h-4.5 w-4.5 sm:h-5 sm:w-5"
+                          aria-hidden="true"
+                        >
+                          <path d="M22 14a8 8 0 0 1-8 8" />
+                          <path d="M18 11v-1a2 2 0 0 0-2-2a2 2 0 0 0-2 2" />
+                          <path d="M14 10V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1" />
+                          <path d="M10 9.5V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v10" />
+                          <path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+                        </svg>
+                      </span>
                     </span>
-                  </span>
-                  <span className="rgw-font-display rounded-full bg-[#080e2c]/60 px-3 py-1 text-[0.6rem] tracking-[0.3em] text-[#fbedd1]">
-                    TAP TO OPEN
-                  </span>
+                    <span className="rgw-font-display whitespace-nowrap rounded-full border border-[#e8cb83]/45 bg-[#120604]/75 px-3 py-1 text-[0.58rem] tracking-[0.26em] text-[#fbedd1] shadow-sm">
+                      TAP TO OPEN
+                    </span>
+                  </div>
                 </motion.div>
               )}
             </AnimatePresence>
 
-            {/* Center Door Seam Light Crack */}
+            {/* Quick Gold Light Sparkle Along Door Seam as Doors Part */}
             <motion.div
               aria-hidden="true"
-              className="absolute w-[0.5%] rounded-full bg-white blur-[2px]"
+              className="pointer-events-none absolute w-[0.4%] rounded-full bg-[#fae5aa] blur-[2px]"
               style={{
-                left: "50.12%",
+                left: "49.92%",
                 top: "46.759%",
                 height: "44.846%",
-                transform: "translateX(-50%)",
                 transformOrigin: "center center",
               }}
               initial={{ opacity: 0, scaleY: 0 }}
               animate={
                 opening
-                  ? { opacity: [0, 1, 1, 0], scaleY: [0, 1, 1, 1] }
+                  ? { opacity: [0, 0.85, 0], scaleY: [0, 1, 1] }
                   : { opacity: 0, scaleY: 0 }
               }
               transition={{
-                duration: P.swingAt + 0.9,
-                times: [0, 0.45, 0.8, 1],
+                duration: 0.45,
+                times: [0, 0.35, 1],
                 ease: "easeOut",
               }}
             />
           </motion.div>
 
-          {/* Floating Gold Dust Particles (16 spans) */}
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-            {Array.from({ length: 16 }).map((_, i) => (
-              <span
-                key={i}
-                className={`rgw-dust absolute bottom-0 h-1.5 w-1.5 rounded-full bg-[#dea645] ${
-                  i >= 8 ? "hidden md:block" : ""
-                }`}
-                style={
-                  {
-                    left: `${(53 * i + 7) % 100}%`,
-                    "--rgw-time": `${7 + (i % 5) * 1.6}s`,
-                    "--rgw-delay": `${0.55 * i}s`,
-                  } as React.CSSProperties
-                }
-              />
-            ))}
-          </div>
+          {/* Floating Gold Dust Particles (Hidden on Opening so Hero Stays Crystal Clear) */}
+          {!opening && (
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+              {Array.from({ length: 16 }).map((_, i) => (
+                <span
+                  key={i}
+                  className={`rgw-dust absolute bottom-0 h-1.5 w-1.5 rounded-full bg-[#dea645] ${
+                    i >= 8 ? "hidden md:block" : ""
+                  }`}
+                  style={
+                    {
+                      left: `${(53 * i + 7) % 100}%`,
+                      "--rgw-time": `${7 + (i % 5) * 1.6}s`,
+                      "--rgw-delay": `${0.55 * i}s`,
+                    } as React.CSSProperties
+                  }
+                />
+              ))}
+            </div>
+          )}
 
-          {/* Radial Vignette Overlay */}
+          {/* Subtle Radial Vignette Overlay (Fades Out as Doors Open) */}
           <motion.div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                "radial-gradient(ellipse at center, transparent 45%, rgba(17, 2, 0, 0.75))",
+                "radial-gradient(ellipse at center, transparent 48%, rgba(17, 2, 0, 0.65))",
             }}
-            initial={{ opacity: 0.55 }}
-            animate={{ opacity: opening ? 1 : 0.55 }}
-            transition={{ duration: 0.9 }}
-          />
-
-          {/* Cream Flood Transition Overlay */}
-          <motion.div
-            className="pointer-events-none absolute inset-0 bg-[#fdf9f3]"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: opening ? 1 : 0 }}
-            transition={{
-              delay: opening ? (reduced ? 0 : P.floodAt) : 0,
-              duration: opening ? (reduced ? 0.3 : 1.2) : 0.2,
-              ease: "easeIn",
-            }}
+            initial={{ opacity: 0.5 }}
+            animate={{ opacity: opening ? 0 : 0.5 }}
+            transition={{ duration: 0.45 }}
           />
 
           {/* Full-Screen Clickable Hit Target */}
@@ -335,65 +348,6 @@ export function RoyalGatewayPreloader() {
             onClick={handleOpen}
             className="absolute inset-0 h-full w-full cursor-pointer"
           />
-
-          {/* Bottom Couple Title Overlay */}
-          <AnimatePresence>
-            {!opening && (
-              <motion.div
-                className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center gap-3 bg-gradient-to-t from-[#080e2c]/85 via-[#080e2c]/45 to-transparent px-6 pb-10 pt-28 text-center text-[#fbedd1]"
-                initial="hidden"
-                animate="visible"
-                exit="exit"
-                variants={{
-                  hidden: {},
-                  visible: {
-                    transition: {
-                      staggerChildren: 0.2,
-                      delayChildren: 0.2,
-                    },
-                  },
-                  exit: {
-                    opacity: 0,
-                    y: 40,
-                    transition: { duration: 0.6 },
-                  },
-                }}
-              >
-                <motion.p
-                  variants={{
-                    hidden: { opacity: 0, y: 30 },
-                    visible: {
-                      opacity: 1,
-                      y: 0,
-                      transition: {
-                        duration: 0.8,
-                        ease: [0.22, 1, 0.36, 1],
-                      },
-                    },
-                  }}
-                  className="rgw-font-display text-xs tracking-[0.4em] text-[#dea645]"
-                >
-                  THE WEDDING OF
-                </motion.p>
-                <motion.p
-                  variants={{
-                    hidden: { opacity: 0, y: 30 },
-                    visible: {
-                      opacity: 1,
-                      y: 0,
-                      transition: {
-                        duration: 0.8,
-                        ease: [0.22, 1, 0.36, 1],
-                      },
-                    },
-                  }}
-                  className="rgw-font-script text-5xl drop-shadow-lg md:text-6xl"
-                >
-                  Jugal &amp; Avni
-                </motion.p>
-              </motion.div>
-            )}
-          </AnimatePresence>
         </motion.div>
       )}
     </AnimatePresence>

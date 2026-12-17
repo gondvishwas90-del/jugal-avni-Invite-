@@ -7,27 +7,40 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
+function forceScrollTop() {
+  if ("scrollRestoration" in window.history) {
+    window.history.scrollRestoration = "manual";
+  }
+  if (window.location.hash) {
+    window.history.replaceState(
+      null,
+      "",
+      window.location.pathname + window.location.search
+    );
+  }
+  document.documentElement.scrollTop = 0;
+  document.body.scrollTop = 0;
+  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+}
+
 /**
- * Integrates Lenis smooth scrolling with GSAP ScrollTrigger and preserves
- * smooth anchor navigation across all sections while respecting reduced motion.
+ * Integrates Lenis smooth scrolling with GSAP ScrollTrigger and guarantees
+ * the page always starts at the header/top on initial entry or refresh.
  */
 export function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
-    if ("scrollRestoration" in window.history) {
-      window.history.scrollRestoration = "manual";
-    }
-    if (window.location.hash) {
-      window.history.replaceState(
-        null,
-        "",
-        window.location.pathname + window.location.search
-      );
-    }
-    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-    const rafId = window.requestAnimationFrame(() => {
-      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-    });
-    return () => window.cancelAnimationFrame(rafId);
+    forceScrollTop();
+    const rafId = window.requestAnimationFrame(forceScrollTop);
+    const onLoad = () => forceScrollTop();
+    const onBeforeUnload = () => forceScrollTop();
+
+    window.addEventListener("load", onLoad);
+    window.addEventListener("beforeunload", onBeforeUnload);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener("load", onLoad);
+      window.removeEventListener("beforeunload", onBeforeUnload);
+    };
   }, []);
 
   useEffect(() => {
@@ -45,6 +58,8 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
       smoothWheel: true,
       touchMultiplier: 1.5,
     });
+
+    lenis.scrollTo(0, { immediate: true, force: true });
 
     const onScroll = () => {
       ScrollTrigger.update();

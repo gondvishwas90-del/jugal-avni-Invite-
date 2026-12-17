@@ -1,0 +1,90 @@
+/* Royal Fairy Curtain Stage Styles */
+.dc-velvet-left {
+  background:
+    linear-gradient(180deg, rgba(16, 2, 8, 0.42) 0%, transparent 18%, transparent 82%, rgba(16, 2, 8, 0.52) 100%),
+    repeating-linear-gradient(
+      90deg,
+      #3d0618 0px,
+      #6a0c2b 22px,
+      #8b143b 42px,
+      #4b081e 62px,
+      #781032 84px,
+      #380515 104px
+    );
+}
+
+.dc-velvet-right {
+  background:
+    linear-gradient(180deg, rgba(16, 2, 8, 0.42) 0%, transparent 18%, transparent 82%, rgba(16, 2, 8, 0.52) 100%),
+    repeating-linear-gradient(
+      -90deg,
+      #3d0618 0px,
+      #6a0c2b 22px,
+      #8b143b 42px,
+      #4b081e 62px,
+      #781032 84px,
+      #380515 104px
+    );
+}
+
+.dc-sheer-overlay {
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 35%, rgba(250, 229, 170, 0.14) 0%, transparent 65%),
+    radial-gradient(ellipse 65% 50% at 50% 72%, rgba(216, 30, 91, 0.18) 0%, transparent 68%);
+}
+
+.dc-zari-edge {
+  background: linear-gradient(
+    180deg,
+    #b68429 0%,
+    #fae5aa 25%,
+    #d4a64a 50%,
+    #fae5aa 75%,
+    #9e7121 100%
+  );
+  box-shadow: 0 0 18px rgba(232, 203, 131, 0.45);
+}
+
+.dc-valance-scallop {
+  background:
+    radial-gradient(circle at 50% 0%, #6d0d2c 0%, #420518 75%, #29030f 100%);
+  box-shadow: 0 10px 26px rgba(18, 2, 8, 0.48);
+}
+
+@keyframes dcFairyFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.85);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(6px, -12px, 0) scale(1.25);
+    opacity: 0.95;
+  }
+}
+
+.dc-fairy-spark {
+  will-change: transform, opacity;
+  animation: dcFairyFloat var(--dc-time, 3.2s) ease-in-out var(--dc-delay, 0s) infinite;
+}
+
+@keyframes dcTiebackGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(250, 229, 170, 0.45), 0 12px 32px rgba(0, 0, 0, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 14px rgba(250, 229, 170, 0), 0 16px 38px rgba(232, 203, 131, 0.35);
+  }
+}
+
+.dc-tieback-pulse {
+  animation: dcTiebackGlow 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dc-fairy-spark,
+  .dc-tieback-pulse {
+    animation: none !important;
+  }
+}

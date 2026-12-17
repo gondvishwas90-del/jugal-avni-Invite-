@@ -120,12 +120,12 @@ export function GroomOnHorse() {
           strokeWidth="1"
         />
 
-        {/* Crimson & Gold Zari Jhool (Royal Saddle Cloth) */}
+        {/* Coral-Pink & Gold Zari Jhool (Royal Saddle Cloth) */}
         <path
           d="M92 99 Q124 106 160 99 Q173 116 168 144 Q130 150 88 141 Q86 120 92 99 Z"
-          fill="url(#groom-crimson-silk)"
+          fill="url(#groom-rani-silk)"
           stroke="#fae095"
-          strokeWidth="1.5"
+          strokeWidth="1.6"
         />
         <path
           d="M97 108 L158 108 M93 135 Q128 141 164 135"
@@ -246,12 +246,12 @@ export function GroomOnHorse() {
             />
           </g>
 
-          {/* Sculpted Ivory & Gold Brocade Sherwani */}
+          {/* Sculpted Pink-and-Gold Patterned Sherwani with Teal-Green Sash */}
           <path
             d="M112 60 Q125 56 138 62 L141 106 Q123 111 108 103 Z"
-            fill="url(#groom-ivory-silk)"
-            stroke="#cbb494"
-            strokeWidth="1"
+            fill="url(#groom-rani-silk)"
+            stroke="#fae095"
+            strokeWidth="1.1"
           />
           {/* Gold Zari Collar & Vertical Placket */}
           <path
@@ -260,10 +260,10 @@ export function GroomOnHorse() {
             stroke="url(#groom-gold-zari)"
             strokeWidth="2"
           />
-          {/* Royal Crimson Stole Draped Front */}
+          {/* Royal Teal-Green Sash Draped Across Shoulder */}
           <path
             d="M114 62 Q123 82 112 106 L105 104 Q113 82 108 64 Z"
-            fill="url(#groom-crimson-silk)"
+            fill="url(#groom-emerald-silk)"
             stroke="#fae095"
             strokeWidth="0.9"
           />

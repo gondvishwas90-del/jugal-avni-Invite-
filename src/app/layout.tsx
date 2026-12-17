@@ -73,6 +73,11 @@ export default function RootLayout({
       )}
     >
       <body className="min-h-full flex flex-col bg-[#fdf9f3] text-[#360918]">
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if('scrollRestoration'in history)history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);window.scrollTo(0,0);}catch(e){}`,
+          }}
+        />
         {children}
         {process.env.NODE_ENV === "development" ? <Agentation /> : null}
       </body>
