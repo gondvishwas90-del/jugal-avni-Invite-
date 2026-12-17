@@ -10,23 +10,23 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="bg-ivory-cream relative overflow-hidden px-4 pt-28 pb-32 sm:px-6 sm:pt-36 sm:pb-40 lg:px-8 lg:pt-44 lg:pb-48"
+      className="bg-ivory-cream relative overflow-hidden px-4 pt-32 pb-32 sm:px-6 sm:pt-44 sm:pb-44 lg:px-8 lg:pt-52 lg:pb-52"
     >
       {/* Top Floral Cutout Border — Full Width Edge-to-Edge */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 z-0 flex w-full overflow-hidden select-none"
+        className="pointer-events-none absolute inset-x-0 top-0 z-0 flex h-28 w-full overflow-hidden select-none sm:h-36 lg:h-44"
       >
         <img
           src="/images/contact/floral-top.png"
           alt=""
-          className="h-auto w-1/2 shrink-0 object-cover object-top opacity-95 drop-shadow-[0_10px_22px_rgba(92,16,40,0.14)]"
+          className="h-full w-1/2 shrink-0 object-cover object-top opacity-95 drop-shadow-[0_10px_22px_rgba(92,16,40,0.14)]"
           draggable={false}
         />
         <img
           src="/images/contact/floral-top.png"
           alt=""
-          className="h-auto w-1/2 shrink-0 -scale-x-100 object-cover object-top opacity-95 drop-shadow-[0_10px_22px_rgba(92,16,40,0.14)]"
+          className="h-full w-1/2 shrink-0 -scale-x-100 object-cover object-top opacity-95 drop-shadow-[0_10px_22px_rgba(92,16,40,0.14)]"
           draggable={false}
         />
       </div>
@@ -34,18 +34,18 @@ export function ContactSection() {
       {/* Bottom Floral Cutout Border — Full Width Edge-to-Edge */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 flex w-full overflow-hidden select-none"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 flex h-28 w-full overflow-hidden select-none sm:h-36 lg:h-44"
       >
         <img
           src="/images/contact/floral-bottom.png"
           alt=""
-          className="h-auto w-1/2 shrink-0 object-cover object-bottom opacity-95 drop-shadow-[0_-10px_22px_rgba(92,16,40,0.14)]"
+          className="h-full w-1/2 shrink-0 object-cover object-bottom opacity-95 drop-shadow-[0_-10px_22px_rgba(92,16,40,0.14)]"
           draggable={false}
         />
         <img
           src="/images/contact/floral-bottom.png"
           alt=""
-          className="h-auto w-1/2 shrink-0 -scale-x-100 object-cover object-bottom opacity-95 drop-shadow-[0_-10px_22px_rgba(92,16,40,0.14)]"
+          className="h-full w-1/2 shrink-0 -scale-x-100 object-cover object-bottom opacity-95 drop-shadow-[0_-10px_22px_rgba(92,16,40,0.14)]"
           draggable={false}
         />
       </div>
@@ -54,13 +54,11 @@ export function ContactSection() {
       <FallingBouncingFlowers />
 
       <div className="relative z-10 mx-auto max-w-6xl">
-        <ScrollReveal>
-          <SectionHeader
-            eyebrow="Hospitality &amp; Assistance"
-            title="Contact &amp; Help Desk"
-            subtitle={`For venue directions, RSVP assistance, or travel coordination, ${WEDDING_CONFIG.invitation.host} will share dedicated family contact numbers here soon.`}
-          />
-        </ScrollReveal>
+        <SectionHeader
+          eyebrow="Hospitality &amp; Assistance"
+          title="Contact &amp; Help Desk"
+          subtitle={`For venue directions, RSVP assistance, or travel coordination, ${WEDDING_CONFIG.invitation.host} will share dedicated family contact numbers here soon.`}
+        />
 
         <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
           {WEDDING_CONFIG.contacts.map((contact, idx) => {
