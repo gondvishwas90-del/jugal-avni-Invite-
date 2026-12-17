@@ -6,10 +6,7 @@ import type { DressCodeItem } from "@/data/wedding";
 
 export interface DressCardMedia {
   videoSrc: string;
-  backdropSrc: string;
-  videoBlendClass: string;
-  playbackRate: number;
-  startTime: number;
+  posterSrc: string;
   overlayTint: string;
 }
 
@@ -26,24 +23,10 @@ export function GlassVideoCard({ item, media, index }: GlassVideoCardProps) {
 
   const goldTint = item.paletteSwatches[2] ?? "#C9A24D";
 
-  // Play/pause ambient video cleanly based on visibility & reduced-motion preference
   useEffect(() => {
     const el = cardRef.current;
     const video = videoRef.current;
     if (!el || !video) return;
-
-    video.playbackRate = media.playbackRate;
-
-    const applyStartTime = () => {
-      if (media.startTime > 0 && video.duration > media.startTime) {
-        video.currentTime = media.startTime;
-      }
-    };
-    if (video.readyState >= 1) {
-      applyStartTime();
-    } else {
-      video.addEventListener("loadedmetadata", applyStartTime, { once: true });
-    }
 
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -53,19 +36,33 @@ export function GlassVideoCard({ item, media, index }: GlassVideoCardProps) {
       return;
     }
 
+    const startPlay = () => {
+      video.play().catch(() => {});
+    };
+
+    if (video.readyState >= 2) {
+      startPlay();
+    } else {
+      video.addEventListener("canplay", startPlay, { once: true });
+    }
+
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          video.play().catch(() => {});
+          startPlay();
         } else {
           video.pause();
         }
       },
-      { threshold: 0.1 }
+      { threshold: 0.05 }
     );
     io.observe(el);
-    return () => io.disconnect();
-  }, [media.playbackRate, media.startTime]);
+
+    return () => {
+      io.disconnect();
+      video.removeEventListener("canplay", startPlay);
+    };
+  }, []);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
     if (e.pointerType === "touch" || !cardRef.current) return;
@@ -106,61 +103,52 @@ export function GlassVideoCard({ item, media, index }: GlassVideoCardProps) {
             "perspective(1200px) rotateX(var(--rx)) rotateY(var(--ry))",
         } as React.CSSProperties
       }
-      className="group relative flex h-full min-h-[430px] flex-col justify-between overflow-hidden rounded-[26px] border border-[#c6963a]/55 bg-[#240410] p-5 shadow-[0_26px_60px_-20px_rgba(54,9,24,0.42),inset_0_1px_0_rgba(255,248,225,0.45)] transition-[transform,border-color,box-shadow] duration-300 ease-out hover:border-[#e8cb83] hover:shadow-[0_32px_72px_-18px_rgba(54,9,24,0.55),0_0_32px_-10px_rgba(198,150,58,0.45),inset_0_1px_0_rgba(255,250,235,0.65)] sm:p-6"
+      className="group relative flex h-full min-h-[440px] flex-col justify-between overflow-hidden rounded-[26px] border border-[#c6963a]/55 bg-[#240410] p-5 shadow-[0_26px_60px_-20px_rgba(54,9,24,0.42),inset_0_1px_0_rgba(255,248,225,0.45)] transition-[transform,border-color,box-shadow] duration-300 ease-out hover:border-[#e8cb83] hover:shadow-[0_32px_72px_-18px_rgba(54,9,24,0.55),0_0_32px_-10px_rgba(198,150,58,0.45),inset_0_1px_0_rgba(255,250,235,0.65)] sm:p-6"
     >
-      {/* Layer 1: Crisp Event-Specific Royal Ceremony Backdrop */}
-      <img
-        src={media.backdropSrc}
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full scale-[1.03] object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.08]"
-        draggable={false}
-      />
-
-      {/* Layer 2: Distinct Looping Ambient Video Inside Card (Sharp, Never Muddy-Blurred) */}
+      {/* Layer 1: Full-Clarity Ceremony Video Inside Card */}
       <video
         ref={videoRef}
         src={media.videoSrc}
-        poster={media.backdropSrc}
+        poster={media.posterSrc}
         autoPlay
         loop
         muted
         playsInline
-        preload="metadata"
+        preload="auto"
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 h-full w-full scale-[1.04] object-cover transition-transform duration-700 ease-out group-hover:scale-[1.08] ${media.videoBlendClass}`}
+        className="pointer-events-none absolute inset-0 h-full w-full scale-[1.02] object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.06]"
       />
 
-      {/* Layer 3: Royal Crimson-Gold Depth Scrim (Leaves Upper Visual Stage Crisp, Anchors Typography Below) */}
+      {/* Layer 2: Subtle Royal Depth Scrim (Keeps Upper Video Window Crisp, Anchors Frosted Panel Below) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background: `
-            linear-gradient(180deg, rgba(24,4,12,0.42) 0%, rgba(28,5,14,0.16) 36%, rgba(36,6,18,0.68) 68%, rgba(22,3,11,0.94) 100%),
+            linear-gradient(180deg, rgba(24,4,12,0.28) 0%, rgba(24,4,12,0.06) 35%, rgba(36,6,18,0.52) 68%, rgba(22,3,11,0.9) 100%),
             ${media.overlayTint}
           `,
         }}
       />
 
-      {/* Layer 4: Active-Theory Inspired Pointer-Tracking Specular Glass Sheen */}
+      {/* Layer 3: Active-Theory Inspired Pointer-Tracking Specular Glass Sheen */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 transition-opacity duration-300"
         style={{
-          opacity: hovered ? 1 : 0.4,
+          opacity: hovered ? 1 : 0.35,
           background:
             "radial-gradient(300px circle at var(--gx) var(--gy), rgba(255,244,214,0.26), rgba(232,203,131,0.08) 42%, transparent 72%)",
         }}
       />
 
-      {/* Layer 5: Inner Hairline Champagne-Gold Glass Bevel */}
+      {/* Layer 4: Inner Hairline Champagne-Gold Glass Bevel */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-[8px] rounded-[18px] border border-[#e8cb83]/25"
+        className="pointer-events-none absolute inset-[8px] rounded-[18px] border border-[#e8cb83]/30"
       />
 
-      {/* Top Glass Header Bar (Floats Cleanly Over Crisp Visual Window) */}
+      {/* Top Glass Header Bar (Floats Over Live Video) */}
       <div className="relative z-10 flex items-center justify-between gap-2">
         <span className="inline-flex items-center gap-2 rounded-full border border-[#e8cb83]/45 bg-[#260512]/55 px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.16em] text-[#fae6b0] uppercase backdrop-blur-md">
           <span
@@ -180,7 +168,7 @@ export function GlassVideoCard({ item, media, index }: GlassVideoCardProps) {
       </div>
 
       {/* Bottom Frosted Royal Glassmorphism Panel */}
-      <div className="relative z-10 mt-28 rounded-2xl border border-[#e8cb83]/35 bg-[#280613]/58 p-5 shadow-[0_12px_32px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,248,225,0.22)] backdrop-blur-xl sm:mt-32">
+      <div className="relative z-10 mt-32 rounded-2xl border border-[#e8cb83]/35 bg-[#280613]/56 p-5 shadow-[0_12px_32px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,248,225,0.22)] backdrop-blur-xl sm:mt-36">
         <p className="font-[family-name:var(--font-display-royal)] text-[10px] tracking-[0.3em] text-[#e8cb83]/90 uppercase">
           Chapter 0{index + 1} · Attire Guide
         </p>
