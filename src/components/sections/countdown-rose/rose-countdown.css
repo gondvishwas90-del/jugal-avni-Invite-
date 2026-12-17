@@ -1,0 +1,100 @@
+/* Standalone styles for Rosé Romance Floral Flip Countdown */
+.rcd-root {
+  --rcd-pink-bg: #efa9c9;
+  --rcd-cream: #fff1df;
+  --rcd-burgundy: #8c1536;
+  font-family: var(--font-serif-royal), "Cormorant Garamond", Georgia, serif;
+}
+
+.rcd-font-caps {
+  font-family: var(--font-display-royal), "Cinzel", Georgia, serif;
+}
+
+.rcd-font-script {
+  font-family: var(--font-great-vibes), var(--font-calligraphy), "Great Vibes", cursive;
+}
+
+.rcd-paper-col {
+  background-color: var(--rcd-cream);
+  background-position: center;
+  background-size: cover;
+}
+
+@keyframes rcdFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.rcd-card-float {
+  will-change: transform;
+  animation: rcdFloat 6s ease-in-out infinite;
+}
+
+@keyframes rcdPetalFall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.8);
+  }
+  8% {
+    opacity: var(--rcd-o, 0.85);
+  }
+  85% {
+    opacity: var(--rcd-o, 0.85);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(36px, 120cqh, 0) rotate(1turn) scale(1);
+  }
+}
+
+.rcd-petal {
+  will-change: transform, opacity;
+  animation: rcdPetalFall var(--rcd-t, 9s) linear var(--rcd-d, 0s) infinite;
+}
+
+.rcd-tile-face {
+  background: linear-gradient(
+    180deg,
+    #f5b9c0 0%,
+    #facbd1 4%,
+    #fcd3d9 8%,
+    #fcdae0 21%,
+    #fad5db 38%,
+    #f9ccd4 45%,
+    #fbc7cf 52%,
+    #f9b9c4 54%,
+    #f8b4c0 58%,
+    #f6afc0 82%,
+    #f7a6b8 91%,
+    #f195a7 100%
+  );
+  box-shadow: inset 0 2px 3px rgba(150, 40, 70, 0.12);
+}
+
+.rcd-tile-face::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 53%;
+  height: 1px;
+  background: rgba(140, 30, 60, 0.1);
+  pointer-events: none;
+}
+
+.rcd-paused .rcd-card-float,
+.rcd-paused .rcd-petal {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rcd-card-float,
+  .rcd-petal {
+    animation: none !important;
+  }
+}

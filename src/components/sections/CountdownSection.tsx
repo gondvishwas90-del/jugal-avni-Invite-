@@ -1,79 +1,81 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, Calendar, MapPin, Sparkles } from "lucide-react";
 import { WEDDING_CONFIG } from "@/data/wedding";
 import { FloatingPetals, MandalaPattern } from "@/components/ornaments/MandalaPattern";
 import { RoyalCornerOrnament } from "@/components/ornaments/PalaceArch";
 import { RoyalDivider } from "@/components/ornaments/RoyalDivider";
 import { ScrollReveal } from "@/components/ornaments/ScrollReveal";
+import "@/components/sections/countdown-rose/rose-countdown.css";
 import {
-  RoyalCountdownArch,
-  RoyalTimeSeparator,
-} from "@/components/sections/countdown/RoyalCountdownArch";
+  FlipDigitTile,
+  ROSE_COUNTDOWN_DATA,
+  RosePetalsLayer,
+} from "@/components/sections/countdown-rose";
 
-interface TimeLeft {
+interface CountdownParts {
   completed: boolean;
-  days: number;
-  hours: number;
-  minutes: number;
-  seconds: number;
+  days: string;
+  hours: string;
+  minutes: string;
+  seconds: string;
 }
 
-function computeTimeLeft(targetTimestamp: number): TimeLeft {
-  const diff = targetTimestamp - Date.now();
-  if (diff <= 0) {
-    return { completed: true, days: 0, hours: 0, minutes: 0, seconds: 0 };
-  }
-
-  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-  const minutes = Math.floor((diff / (1000 * 60)) % 60);
-  const seconds = Math.floor((diff / 1000) % 60);
-
-  return { completed: false, days, hours, minutes, seconds };
+function pad2(n: number) {
+  return String(n).padStart(2, "0");
 }
 
-/** Isolated ticking state so the 1s interval never re-renders background mandalas/petals */
-function CountdownPavilion() {
+function computeRemaining(targetTimestamp: number): CountdownParts {
+  const diff = Math.max(0, targetTimestamp - Date.now());
+  return {
+    completed: diff === 0,
+    days: pad2(Math.floor(diff / 86400000)),
+    hours: pad2(Math.floor((diff % 86400000) / 3600000)),
+    minutes: pad2(Math.floor((diff % 3600000) / 60000)),
+    seconds: pad2(Math.floor((diff % 60000) / 1000)),
+  };
+}
+
+/** Isolated ticking state + Rosé Romance Floral Flip Plaque inside the Royal Pavilion */
+function CountdownPavilion({ inView }: { inView: boolean }) {
+  const reduced = useReducedMotion();
+  const cardRef = useRef<HTMLDivElement | null>(null);
+  const [revealed, setRevealed] = useState(Boolean(reduced));
+  const [parts, setParts] = useState<CountdownParts | null>(null);
+
   const targetTimestamp = new Date(WEDDING_CONFIG.countdown.targetIso).getTime();
-  const [timeLeft, setTimeLeft] = useState<TimeLeft | null>(null);
 
   useEffect(() => {
-    const update = () => setTimeLeft(computeTimeLeft(targetTimestamp));
+    const update = () => setParts(computeRemaining(targetTimestamp));
     update();
     const timer = window.setInterval(update, 1000);
     return () => window.clearInterval(timer);
   }, [targetTimestamp]);
 
-  const units = [
-    {
-      label: "Days",
-      value: timeLeft ? String(timeLeft.days).padStart(2, "0") : "--",
-      progress: timeLeft ? Math.min(1, timeLeft.days / 365) : 0.72,
-      isPulseUnit: false,
-    },
-    {
-      label: "Hours",
-      value: timeLeft ? String(timeLeft.hours).padStart(2, "0") : "--",
-      progress: timeLeft ? timeLeft.hours / 24 : 0.5,
-      isPulseUnit: false,
-    },
-    {
-      label: "Minutes",
-      value: timeLeft ? String(timeLeft.minutes).padStart(2, "0") : "--",
-      progress: timeLeft ? timeLeft.minutes / 60 : 0.5,
-      isPulseUnit: false,
-    },
-    {
-      label: "Seconds",
-      value: timeLeft ? String(timeLeft.seconds).padStart(2, "0") : "--",
-      progress: timeLeft ? timeLeft.seconds / 60 : 0.5,
-      isPulseUnit: true,
-    },
-  ];
+  useEffect(() => {
+    if (reduced) {
+      setRevealed(true);
+      return;
+    }
+    const el = cardRef.current;
+    if (!el) return;
 
-  if (timeLeft?.completed) {
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setRevealed(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.12 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [reduced]);
+
+  if (parts?.completed) {
     return (
       <div className="relative mx-auto max-w-2xl overflow-hidden rounded-3xl border border-[#e8cb83]/60 bg-gradient-to-b from-[#4f0921] via-[#380617] to-[#27030f] px-8 py-14 text-center shadow-[0_32px_80px_rgba(0,0,0,0.55)]">
         <RoyalCornerOrnament className="absolute top-3 left-3 opacity-80" />
@@ -96,55 +98,104 @@ function CountdownPavilion() {
 
   return (
     <div
-      className="relative mx-auto max-w-5xl rounded-[28px] p-[2px] shadow-[0_36px_90px_-20px_rgba(0,0,0,0.7),0_10px_34px_-12px_rgba(232,203,131,0.22)]"
+      ref={cardRef}
+      className="relative mx-auto max-w-4xl rounded-[28px] p-[2px] shadow-[0_36px_90px_-20px_rgba(0,0,0,0.7),0_10px_34px_-12px_rgba(232,203,131,0.22)]"
       style={{
         background:
-          "linear-gradient(145deg, rgba(250,229,170,0.75) 0%, rgba(198,150,58,0.45) 45%, rgba(116,77,17,0.6) 75%, rgba(242,214,148,0.7) 100%)",
+          "linear-gradient(145deg, rgba(250,229,170,0.8) 0%, rgba(198,150,58,0.5) 45%, rgba(116,77,17,0.65) 75%, rgba(242,214,148,0.75) 100%)",
       }}
     >
-      <div className="relative overflow-hidden rounded-[26px] bg-gradient-to-b from-[#4a081e] via-[#360515] to-[#24030d] px-4 pt-8 pb-6 sm:px-8 sm:pt-10 sm:pb-8 lg:px-10">
+      <div
+        className={`rcd-root rcd-paper-col relative overflow-hidden rounded-[26px] px-4 pt-8 pb-6 sm:px-8 sm:pt-10 sm:pb-8 lg:px-10 ${
+          !inView ? "rcd-paused" : ""
+        }`}
+        style={{ backgroundImage: `url(${ROSE_COUNTDOWN_DATA.assetBase}/paper.webp)` }}
+      >
+        {/* Subtle Warm Rose Vignette */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 75% 65% at 50% 45%, rgba(255,250,242,0.55) 0%, rgba(255,241,223,0.15) 60%, rgba(239,169,201,0.22) 100%)",
+          }}
+        />
+
         {/* Inner Hairline Frame & Ornate Corners */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-3 rounded-[18px] border border-[#e8cb83]/22"
+          className="pointer-events-none absolute inset-3 rounded-[18px] border border-[#c6963a]/40"
         />
-        <RoyalCornerOrnament className="absolute top-3 left-3 h-10 w-10 opacity-75 sm:h-12 sm:w-12" />
-        <RoyalCornerOrnament flipX className="absolute top-3 right-3 h-10 w-10 opacity-75 sm:h-12 sm:w-12" />
-        <RoyalCornerOrnament flipY className="absolute bottom-3 left-3 h-10 w-10 opacity-75 sm:h-12 sm:w-12" />
-        <RoyalCornerOrnament flipX flipY className="absolute right-3 bottom-3 h-10 w-10 opacity-75 sm:h-12 sm:w-12" />
+        <RoyalCornerOrnament className="absolute top-3 left-3 h-10 w-10 text-[#b16f23] opacity-75 sm:h-12 sm:w-12" />
+        <RoyalCornerOrnament flipX className="absolute top-3 right-3 h-10 w-10 text-[#b16f23] opacity-75 sm:h-12 sm:w-12" />
+        <RoyalCornerOrnament flipY className="absolute bottom-3 left-3 h-10 w-10 text-[#b16f23] opacity-75 sm:h-12 sm:w-12" />
+        <RoyalCornerOrnament flipX flipY className="absolute right-3 bottom-3 h-10 w-10 text-[#b16f23] opacity-75 sm:h-12 sm:w-12" />
 
-        {/* 4 Royal Jharokha Timepiece Arches */}
+        {/* Rosé Romance — Floral Flip Countdown Plaque */}
         <div
           aria-live="off"
-          className="relative z-10 grid grid-cols-2 items-stretch gap-4 sm:gap-6 lg:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr] lg:gap-4"
+          className="relative z-10 mx-auto w-full max-w-[330px] sm:max-w-[380px] md:max-w-[420px]"
         >
-          {units.map((unit, idx) => (
-            <div key={unit.label} className="contents">
-              <RoyalCountdownArch
-                label={unit.label}
-                value={unit.value}
-                progress={unit.progress}
-                isPulseUnit={unit.isPulseUnit}
+          {/* Plane 0: Back Floating Petals & Blossoms */}
+          <RosePetalsLayer layer="back" />
+
+          {/* Plane 1: Blooming Floral Plaque + Percentage-Locked Split-Flap Tiles */}
+          <motion.div
+            initial={
+              reduced
+                ? { opacity: 1, scale: 1, rotate: 0 }
+                : { opacity: 0, scale: 0.85, rotate: -3 }
+            }
+            animate={revealed ? { opacity: 1, scale: 1, rotate: 0 } : undefined}
+            transition={{
+              opacity: { duration: 0.9, ease: "easeOut" },
+              scale: { duration: 1.2, ease: [0.2, 0.8, 0.25, 1.1] },
+              rotate: { duration: 1.2, ease: [0.2, 0.8, 0.25, 1.1] },
+            }}
+            className="relative z-10 will-change-transform"
+          >
+            <div className="rcd-card-float relative aspect-[990/1083] w-full">
+              <img
+                src={`${ROSE_COUNTDOWN_DATA.assetBase}/frame.webp`}
+                alt="Floral wedding countdown"
+                width={990}
+                height={1083}
+                className="pointer-events-none block h-full w-full select-none drop-shadow-[0_14px_20px_rgba(112,26,53,0.16)]"
+                draggable={false}
               />
-              {idx < units.length - 1 ? <RoyalTimeSeparator /> : null}
+
+              {ROSE_COUNTDOWN_DATA.slots.map((slot) => (
+                <FlipDigitTile
+                  key={slot.key}
+                  value={parts ? parts[slot.key] : "--"}
+                  label={slot.label}
+                  left={slot.left}
+                  width={slot.width}
+                  revealDelay={slot.delay}
+                  inView={revealed}
+                />
+              ))}
             </div>
-          ))}
+          </motion.div>
+
+          {/* Plane 2: Front Falling Rose Petals & Blossoms */}
+          <RosePetalsLayer layer="front" />
         </div>
 
         {/* Royal Pavilion Keepsake Bar */}
-        <div className="relative z-10 mt-8 flex flex-col items-center justify-between gap-4 border-t border-[#e8cb83]/22 pt-6 text-xs text-[#f6e3dc]/90 md:flex-row">
+        <div className="relative z-10 mt-6 flex flex-col items-center justify-between gap-4 border-t border-[#c6963a]/30 pt-6 text-xs text-[#653543] md:flex-row">
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
             <span className="inline-flex items-center gap-2">
-              <Calendar className="h-3.5 w-3.5 text-[#e8cb83]" />
+              <Calendar className="h-3.5 w-3.5 text-[#9e7121]" />
               <span>
                 Celebrations:{" "}
-                <strong className="font-semibold text-[#fae5aa]">
+                <strong className="font-semibold text-[#7f1030]">
                   {WEDDING_CONFIG.hero.datesLabel}
                 </strong>
               </span>
             </span>
             <span className="inline-flex items-center gap-2">
-              <MapPin className="h-3.5 w-3.5 text-[#e8cb83]" />
+              <MapPin className="h-3.5 w-3.5 text-[#9e7121]" />
               <span>{WEDDING_CONFIG.hero.locationLabel}</span>
             </span>
           </div>
@@ -152,14 +203,14 @@ function CountdownPavilion() {
           <div className="flex flex-wrap items-center justify-center gap-2.5">
             <a
               href="#celebrations"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#e8cb83]/50 bg-[#5d0c28]/80 px-4 py-2 text-[11px] font-semibold tracking-wider text-[#fae5aa] uppercase transition-colors hover:border-[#fae5aa] hover:bg-[#7b1034]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#c6963a]/60 bg-[#fffaf0] px-4 py-2 text-[11px] font-semibold tracking-wider text-[#7f1030] uppercase transition-colors hover:border-[#8c1238] hover:bg-[#f6eadb]"
             >
               <span>View Celebrations</span>
               <ArrowDown className="h-3 w-3" />
             </a>
             <a
               href="#rsvp"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#fae5aa]/70 bg-gradient-to-r from-[#b41848] to-[#d81e5b] px-4 py-2 text-[11px] font-semibold tracking-wider text-[#fdf9f3] uppercase shadow-[0_8px_22px_rgba(216,30,91,0.35)] transition-transform hover:-translate-y-0.5"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#c6963a]/50 bg-gradient-to-r from-[#8c1238] to-[#d81e5b] px-4 py-2 text-[11px] font-semibold tracking-wider text-[#fdf9f3] uppercase shadow-[0_8px_22px_rgba(140,18,56,0.28)] transition-transform hover:-translate-y-0.5"
             >
               <span>Confirm RSVP</span>
             </a>
@@ -277,9 +328,9 @@ export function CountdownSection() {
           </p>
         </ScrollReveal>
 
-        {/* Centerpiece: Sculptural Royal Timepiece Pavilion */}
+        {/* Centerpiece: Rosé Romance Floral Flip Countdown Pavilion */}
         <ScrollReveal delayMs={120} className="mt-12 sm:mt-14">
-          <CountdownPavilion />
+          <CountdownPavilion inView={inView} />
         </ScrollReveal>
       </div>
 
