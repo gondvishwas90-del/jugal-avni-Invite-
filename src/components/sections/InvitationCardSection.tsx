@@ -503,7 +503,7 @@ export function InvitationCardSection() {
     <section
       ref={sectionRef}
       id="invitation"
-      className="bg-atelier-ivory relative overflow-x-clip px-4 py-24 sm:px-6 sm:py-32 lg:px-8"
+      className="bg-atelier-ivory relative overflow-x-clip px-4 pt-16 pb-24 sm:px-6 sm:pt-20 sm:pb-28 lg:px-8"
     >
       {/* Subtle Sunlit Ambient Halo & Parallax Mandala */}
       <div

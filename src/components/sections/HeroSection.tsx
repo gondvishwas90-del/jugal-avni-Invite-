@@ -232,7 +232,7 @@ export function HeroSection() {
       >
         <div
           data-parallax-deep
-          className="absolute inset-x-0 bottom-0 h-[58svh] min-h-[380px] will-change-transform [mask-image:linear-gradient(to_bottom,transparent_0%,black_15%,black_100%)] sm:h-[70svh] lg:h-[78vh]"
+          className="absolute inset-x-0 bottom-0 h-[58svh] min-h-[380px] will-change-transform [mask-image:linear-gradient(to_bottom,transparent_0%,black_15%,black_84%,transparent_100%)] sm:h-[70svh] lg:h-[78vh]"
         >
           <Image
             src={hero.illustrationSrc}
@@ -245,10 +245,14 @@ export function HeroSection() {
           />
         </div>
 
-        {/* Subtle natural twilight vignette in upper sky only (keeps palace 100% crisp) */}
+        {/* Subtle natural twilight vignette in upper sky and soft bottom edge blend */}
         <div
           aria-hidden="true"
           className="absolute inset-x-0 top-0 h-[40%] bg-gradient-to-b from-[#121c34]/65 via-[#1a294d]/25 to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#12192c] via-[#161e34]/60 to-transparent"
         />
       </div>
 
@@ -288,13 +292,13 @@ export function HeroSection() {
 
         <div
           data-floral-corner-left
-          className="absolute bottom-0 -left-2 opacity-90 sm:bottom-1 sm:left-4 lg:left-10"
+          className="absolute bottom-1.5 -left-2 opacity-90 sm:bottom-2 sm:left-4 lg:left-10"
         >
           <CornerFloralBouquet />
         </div>
         <div
           data-floral-corner-right
-          className="absolute -right-2 bottom-0 opacity-90 sm:right-4 sm:bottom-1 lg:right-10"
+          className="absolute -right-2 bottom-1.5 opacity-90 sm:right-4 sm:bottom-2 lg:right-10"
         >
           <CornerFloralBouquet flipX />
         </div>
@@ -407,7 +411,7 @@ export function HeroSection() {
         onClick={handleExploreClick}
         aria-label="Scroll to invitation details"
         whileHover={{ y: 2 }}
-        className="absolute right-4 bottom-4 z-20 flex cursor-pointer flex-col items-center gap-1 border border-[#e8cb83]/55 bg-[#150812]/75 px-3.5 py-1.5 text-[#fae4a6] shadow-md backdrop-blur-md transition-colors hover:bg-[#2a0b1d]/85 sm:right-8 sm:bottom-6"
+        className="absolute right-4 bottom-5 z-20 flex cursor-pointer flex-col items-center gap-1 border border-[#e8cb83]/55 bg-[#150812]/75 px-3.5 py-1.5 text-[#fae4a6] shadow-md backdrop-blur-md transition-colors hover:bg-[#2a0b1d]/85 sm:right-8 sm:bottom-7"
       >
         <span className="font-[family-name:var(--font-display-royal)] text-[9px] font-semibold tracking-[0.28em] uppercase">
           Scroll to Enter
@@ -421,6 +425,9 @@ export function HeroSection() {
           />
         </span>
       </motion.button>
+
+      {/* Bottom Woven Zari Ribbon Seam */}
+      <div aria-hidden="true" className="bg-zari-ribbon absolute inset-x-0 bottom-0 z-30 h-[6px] w-full" />
     </section>
   );
 }
