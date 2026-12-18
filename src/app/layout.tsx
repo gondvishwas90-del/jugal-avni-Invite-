@@ -48,10 +48,44 @@ const royalFestivitiesScript = Great_Vibes({
   variable: "--font-great-vibes",
 });
 
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : "https://jugal-avni-invite.vercel.app");
+
+const INVITE_TITLE = "Jugal & Avni | The Beginning of Forever — 26–28 Feb 2027";
+const INVITE_DESCRIPTION =
+  "The Panchal Family cordially invites you to celebrate the wedding of Jugal & Avni";
+
 export const metadata: Metadata = {
-  title: "Jugal & Avni | The Beginning of Forever — 26–28 Feb 2027",
-  description:
-    "Royal Wedding Invitation of Jugal & Avni hosted by The Panchal Family at Shiv Vilas Resort, Kukas, Jaipur (26–28 February 2027).",
+  metadataBase: new URL(SITE_URL),
+  title: INVITE_TITLE,
+  description: INVITE_DESCRIPTION,
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: "/",
+    siteName: "Jugal & Avni Wedding",
+    title: INVITE_TITLE,
+    description: INVITE_DESCRIPTION,
+    images: [
+      {
+        url: "/images/og-wedding-card.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Jugal & Avni Wedding at Shiv Vilas Resort, Jaipur",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: INVITE_TITLE,
+    description: INVITE_DESCRIPTION,
+    images: ["/images/og-wedding-card.jpg"],
+  },
 };
 
 export default function RootLayout({
