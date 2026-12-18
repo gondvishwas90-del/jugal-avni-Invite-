@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   motion,
+  useMotionValue,
   useReducedMotion,
   useScroll,
   useSpring,
@@ -20,95 +21,81 @@ interface RoyalFestivitiesStoryProps {
   config?: RoyalFestivitiesConfig;
 }
 
-interface MobileRouteSample {
-  xPct: number;
-  yPct: number;
+interface MobileLutPoint {
+  x: number;
+  y: number;
   angleDeg: number;
 }
 
-/**
- * Generates an alternating S-curve route down the mobile timeline:
- * - Event 0 (right-side card): track on left lane (11%)
- * - Event 1 (left-side card): smooth S-curve crossing to right lane (89%)
- * - Event 2 (right-side card): smooth S-curve crossing back to left lane (11%)
- */
-function buildMobileRoutePath(count: number): {
+interface MobileRouteGeo {
+  width: number;
+  height: number;
   svgPath: string;
-  sampleAt: (t: number) => MobileRouteSample;
-} {
-  if (count <= 1) {
-    return {
-      svgPath: "M 11 0 L 11 1000",
-      sampleAt: (t) => ({ xPct: 11, yPct: t * 100, angleDeg: 0 }),
-    };
-  }
+}
 
-  const segSpan = 1000 / count;
-  const xFor = (idx: number) => (idx % 2 === 0 ? 11 : 89);
+function sampleRouteLut(
+  lut: MobileLutPoint[],
+  rawT: number
+): MobileLutPoint {
+  if (lut.length === 0) return { x: 40, y: 0, angleDeg: 0 };
+  const t = Math.min(1, Math.max(0, rawT));
+  const scaled = t * (lut.length - 1);
+  const idx = Math.floor(scaled);
+  const frac = scaled - idx;
+  const a = lut[idx]!;
+  const b = lut[Math.min(lut.length - 1, idx + 1)]!;
+  return {
+    x: a.x + (b.x - a.x) * frac,
+    y: a.y + (b.y - a.y) * frac,
+    angleDeg: a.angleDeg + (b.angleDeg - a.angleDeg) * frac,
+  };
+}
 
-  // Build SVG cubic Bezier path in 0..100 x 0..1000 viewBox
-  const parts: string[] = [`M ${xFor(0)} 0`];
-  for (let i = 0; i < count; i++) {
-    const xCur = xFor(i);
-    const yStraightEnd = i * segSpan + segSpan * 0.62;
-    parts.push(`L ${xCur} ${yStraightEnd.toFixed(1)}`);
+function buildPixelMobileRoute(container: HTMLElement): MobileRouteGeo | null {
+  const width = container.clientWidth;
+  const height = container.clientHeight;
+  if (width <= 0 || height <= 0) return null;
 
-    if (i < count - 1) {
-      const xNext = xFor(i + 1);
-      const yNextStart = (i + 1) * segSpan + segSpan * 0.28;
-      const yMid = (yStraightEnd + yNextStart) * 0.5;
+  const slots = Array.from(
+    container.querySelectorAll<HTMLElement>("[data-mobile-card-slot]")
+  );
+  if (slots.length === 0) return null;
+
+  const containerRect = container.getBoundingClientRect();
+  const boxes = slots.map((slot, idx) => {
+    const r = slot.getBoundingClientRect();
+    const top = r.top - containerRect.top;
+    const bottom = r.bottom - containerRect.top;
+    const left = r.left - containerRect.left;
+    const right = r.right - containerRect.left;
+    // Alternate lane strictly in the empty gutter beside each velvet scroll
+    const isRightCard = idx % 2 === 0;
+    const laneX = isRightCard
+      ? Math.max(22, left * 0.5)
+      : Math.min(width - 22, right + (width - right) * 0.5);
+    return { top, bottom, laneX };
+  });
+
+  const parts: string[] = [`M ${boxes[0]!.laneX.toFixed(1)} 0`];
+  for (let i = 0; i < boxes.length; i++) {
+    const cur = boxes[i]!;
+    if (i < boxes.length - 1) {
+      const next = boxes[i + 1]!;
+      const gap = Math.max(20, next.top - cur.bottom);
+      // Turn strictly inside the empty corridor between bottom & top rollers
+      const yCrossStart = cur.bottom + gap * 0.1;
+      const yCrossEnd = next.top - gap * 0.1;
+      const yMid = (yCrossStart + yCrossEnd) * 0.5;
+      parts.push(`L ${cur.laneX.toFixed(1)} ${yCrossStart.toFixed(1)}`);
       parts.push(
-        `C ${xCur} ${yMid.toFixed(1)}, ${xNext} ${yMid.toFixed(1)}, ${xNext} ${yNextStart.toFixed(1)}`
+        `C ${cur.laneX.toFixed(1)} ${yMid.toFixed(1)}, ${next.laneX.toFixed(1)} ${yMid.toFixed(1)}, ${next.laneX.toFixed(1)} ${yCrossEnd.toFixed(1)}`
       );
     } else {
-      parts.push(`L ${xCur} 1000`);
+      parts.push(`L ${cur.laneX.toFixed(1)} ${height.toFixed(1)}`);
     }
   }
 
-  // Smooth sample evaluator in normalized t in [0..1]
-  const sampleAt = (rawT: number): MobileRouteSample => {
-    const t = Math.min(1, Math.max(0, rawT));
-    const u = t * count;
-    const i = Math.min(count - 1, Math.floor(u));
-    const local = u - i; // 0..1 within row i
-
-    const yPct = t * 100;
-    const xCur = xFor(i);
-
-    if (i >= count - 1 || local <= 0.62) {
-      // Straight vertical lane segment alongside card i (except smooth entry from previous row)
-      if (i > 0 && local < 0.28) {
-        const xPrev = xFor(i - 1);
-        const s = (local + 0.38) / 0.66; // mapped across 0.62(prev)..0.28(cur)
-        const smooth = s * s * (3 - 2 * s);
-        const ds = (6 * s * (1 - s)) / (0.66 * (100 / count));
-        const dx = (xCur - xPrev) * ds;
-        // Convert from % aspect (~390px wide vs ~1500px tall -> 1% Y ~= 3.8 * 1% X)
-        const angleDeg = -Math.atan2(dx, 3.6) * (180 / Math.PI);
-        return {
-          xPct: xPrev + (xCur - xPrev) * smooth,
-          yPct,
-          angleDeg,
-        };
-      }
-      return { xPct: xCur, yPct, angleDeg: 0 };
-    }
-
-    // Crossing out of row i (local in 0.62..1.0) into row i+1 (0..0.28)
-    const xNext = xFor(i + 1);
-    const s = (local - 0.62) / 0.66;
-    const smooth = s * s * (3 - 2 * s);
-    const ds = (6 * s * (1 - s)) / (0.66 * (100 / count));
-    const dx = (xNext - xCur) * ds;
-    const angleDeg = -Math.atan2(dx, 3.6) * (180 / Math.PI);
-    return {
-      xPct: xCur + (xNext - xCur) * smooth,
-      yPct,
-      angleDeg,
-    };
-  };
-
-  return { svgPath: parts.join(" "), sampleAt };
+  return { width, height, svgPath: parts.join(" ") };
 }
 
 export default function RoyalFestivitiesStory({
@@ -116,8 +103,15 @@ export default function RoyalFestivitiesStory({
 }: RoyalFestivitiesStoryProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const timelineRef = useRef<HTMLDivElement>(null);
+  const mobileMeasurePathRef = useRef<SVGPathElement>(null);
+  const mobileLutRef = useRef<MobileLutPoint[]>([]);
   const reduced = useReducedMotion();
   const [inView, setInView] = useState(true);
+  const [mobileGeo, setMobileGeo] = useState<MobileRouteGeo | null>(null);
+
+  const mobileCarX = useMotionValue(40);
+  const mobileCarY = useMotionValue(0);
+  const mobileCarRotate = useMotionValue(0);
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -159,21 +153,63 @@ export default function RoyalFestivitiesStory({
     reduced ? 1 : Math.min(1, Math.max(0, v))
   );
 
-  // Mobile S-curve track + heading-aligned car coordinates
-  const mobileRoute = useMemo(
-    () => buildMobileRoutePath(config.events.length),
-    [config.events.length]
-  );
+  // Measure actual mobile card slots so S-curve stays strictly inside gutters & gaps
+  useEffect(() => {
+    const container = timelineRef.current;
+    if (!container) return;
 
-  const mobileCarLeft = useTransform(smoothTimeline, (v) =>
-    reduced ? "11%" : `${mobileRoute.sampleAt(v).xPct.toFixed(2)}%`
-  );
-  const mobileCarTop = useTransform(smoothTimeline, (v) =>
-    reduced ? "2%" : `${mobileRoute.sampleAt(v).yPct.toFixed(2)}%`
-  );
-  const mobileCarRotate = useTransform(smoothTimeline, (v) =>
-    reduced ? 0 : mobileRoute.sampleAt(v).angleDeg
-  );
+    const measure = () => {
+      if (window.innerWidth >= 768) return;
+      const geo = buildPixelMobileRoute(container);
+      if (geo) setMobileGeo(geo);
+    };
+
+    const rafId = window.requestAnimationFrame(measure);
+    const ro = new ResizeObserver(() => measure());
+    ro.observe(container);
+    window.addEventListener("resize", measure);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      ro.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, [config.events.length]);
+
+  // Pre-sample 240 exact points & tangent angles directly from rendered SVG path
+  useEffect(() => {
+    const pathEl = mobileMeasurePathRef.current;
+    if (!pathEl || !mobileGeo) return;
+
+    const totalLen = pathEl.getTotalLength();
+    if (!Number.isFinite(totalLen) || totalLen <= 0) return;
+
+    const steps = 240;
+    const points: MobileLutPoint[] = [];
+    for (let k = 0; k <= steps; k++) {
+      const dist = (k / steps) * totalLen;
+      const p = pathEl.getPointAtLength(dist);
+      const pPrev = pathEl.getPointAtLength(Math.max(0, dist - 2));
+      const pNext = pathEl.getPointAtLength(Math.min(totalLen, dist + 2));
+      const dx = pNext.x - pPrev.x;
+      const dy = pNext.y - pPrev.y;
+      // Car asset faces straight down (+Y), so heading tangent (dx, dy) rotates by -atan2(dx, dy)
+      const angleDeg = -Math.atan2(dx, Math.max(0.001, dy)) * (180 / Math.PI);
+      points.push({ x: p.x, y: p.y, angleDeg });
+    }
+    mobileLutRef.current = points;
+
+    const syncCar = (raw: number) => {
+      const sample = sampleRouteLut(mobileLutRef.current, reduced ? 0 : raw);
+      mobileCarX.set(sample.x);
+      mobileCarY.set(sample.y);
+      mobileCarRotate.set(sample.angleDeg);
+    };
+
+    syncCar(smoothTimeline.get());
+    const unsub = smoothTimeline.on("change", syncCar);
+    return () => unsub();
+  }, [mobileGeo, reduced, smoothTimeline, mobileCarX, mobileCarY, mobileCarRotate]);
 
   const headingWords = config.heading.split(" ");
 
@@ -275,31 +311,31 @@ export default function RoyalFestivitiesStory({
             />
           </div>
 
-          {/* Mobile Winding Alternating S-Curve Gold Road */}
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 100 1000"
-            preserveAspectRatio="none"
-            className="pointer-events-none absolute inset-0 z-0 h-full w-full md:hidden"
-            fill="none"
-          >
-            <path
-              d={mobileRoute.svgPath}
-              stroke="#dea645"
-              strokeOpacity="0.28"
-              strokeWidth="2"
-              strokeLinecap="round"
-              vectorEffect="non-scaling-stroke"
-            />
-            <motion.path
-              d={mobileRoute.svgPath}
-              stroke="#c6862a"
-              strokeWidth="3"
-              strokeLinecap="round"
-              vectorEffect="non-scaling-stroke"
-              style={{ pathLength: lineScaleY }}
-            />
-          </svg>
+          {/* Mobile Exact-Gutter Alternating S-Curve Gold Road */}
+          {mobileGeo && (
+            <svg
+              aria-hidden="true"
+              viewBox={`0 0 ${mobileGeo.width} ${mobileGeo.height}`}
+              className="pointer-events-none absolute inset-0 z-0 h-full w-full md:hidden"
+              fill="none"
+            >
+              <path
+                ref={mobileMeasurePathRef}
+                d={mobileGeo.svgPath}
+                stroke="#dea645"
+                strokeOpacity="0.3"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+              />
+              <motion.path
+                d={mobileGeo.svgPath}
+                stroke="#c6862a"
+                strokeWidth="3.2"
+                strokeLinecap="round"
+                style={{ pathLength: lineScaleY }}
+              />
+            </svg>
+          )}
 
           {/* Desktop Center Yellow Vintage Car */}
           <motion.div
@@ -322,29 +358,34 @@ export default function RoyalFestivitiesStory({
             </div>
           </motion.div>
 
-          {/* Mobile Winding-Route Yellow Vintage Car (Steers & Banks Along Alternating Cards) */}
-          <motion.div
-            aria-hidden="true"
-            className="pointer-events-none absolute z-20 w-10 -translate-x-1/2 -translate-y-1/2 md:hidden"
-            style={{
-              left: mobileCarLeft,
-              top: mobileCarTop,
-              rotate: mobileCarRotate,
-            }}
-          >
-            <img
-              src={`${config.assetBase}/timeline-car.webp`}
-              alt=""
-              className="block h-auto w-full select-none drop-shadow-[0_6px_6px_rgba(60,30,0,0.35)]"
-              draggable={false}
-            />
-          </motion.div>
+          {/* Mobile Winding-Route Yellow Vintage Car (Locked Dead-Center On Route Line, Under Card Layer) */}
+          {mobileGeo && (
+            <motion.div
+              aria-hidden="true"
+              className="pointer-events-none absolute left-0 top-0 z-10 md:hidden"
+              style={{
+                x: mobileCarX,
+                y: mobileCarY,
+              }}
+            >
+              <motion.div
+                className="w-8 -translate-x-1/2 -translate-y-1/2 will-change-transform"
+                style={{ rotate: mobileCarRotate }}
+              >
+                <img
+                  src={`${config.assetBase}/timeline-car.webp`}
+                  alt=""
+                  className="block h-auto w-full select-none drop-shadow-[0_6px_6px_rgba(60,30,0,0.35)]"
+                  draggable={false}
+                />
+              </motion.div>
+            </motion.div>
+          )}
 
-          {/* Event Scroll Rows (Alternating Left/Right on Mobile & Desktop) */}
-          <ul className="space-y-14 md:space-y-16">
+          {/* Event Scroll Rows (Alternating Left/Right on Mobile & Desktop, z-20 above road/car) */}
+          <ul className="relative z-20 space-y-20 md:space-y-16">
             {config.events.map((event, idx) => {
               const isCardLeftDesktop = idx % 2 === 0;
-              // On mobile, Event 1 starts right while car enters on left lane; Event 2 moves left while car crosses to right lane, etc.
               const isCardRightMobile = idx % 2 === 0;
 
               return (
@@ -362,24 +403,28 @@ export default function RoyalFestivitiesStory({
                     className="col-start-2 row-start-1 hidden h-3 w-3 justify-self-center rounded-full bg-[#dea645] ring-4 ring-[#ffe4b3] md:block"
                   />
 
-                  {/* Velvet Scroll Column */}
-                  <motion.div
-                    initial={
-                      reduced
-                        ? undefined
-                        : { opacity: 0, x: isCardLeftDesktop ? -34 : 34, y: 24 }
-                    }
-                    whileInView={{ opacity: 1, x: 0, y: 0 }}
-                    viewport={{ once: true, amount: 0.02 }}
-                    transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-                    className={`w-[78%] max-w-[18.5rem] md:w-full md:max-w-none ${
+                  {/* Velvet Scroll Column (data-mobile-card-slot anchors un-animated rest position) */}
+                  <div
+                    data-mobile-card-slot
+                    className={`w-[72%] max-w-[17rem] md:w-full md:max-w-none ${
                       isCardRightMobile ? "ml-auto mr-0" : "mr-auto ml-0"
                     } md:mx-0 ${
                       isCardLeftDesktop ? "md:col-start-1" : "md:col-start-3"
                     } md:row-start-1`}
                   >
-                    <VelvetScrollCard event={event} assetBase={config.assetBase} />
-                  </motion.div>
+                    <motion.div
+                      initial={
+                        reduced
+                          ? undefined
+                          : { opacity: 0, x: isCardLeftDesktop ? -34 : 34, y: 24 }
+                      }
+                      whileInView={{ opacity: 1, x: 0, y: 0 }}
+                      viewport={{ once: true, amount: 0.02 }}
+                      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+                    >
+                      <VelvetScrollCard event={event} assetBase={config.assetBase} />
+                    </motion.div>
+                  </div>
 
                   {/* Opposite-Side Large Script Date (Desktop) */}
                   <motion.div

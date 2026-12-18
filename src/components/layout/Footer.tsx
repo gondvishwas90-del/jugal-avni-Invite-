@@ -207,7 +207,7 @@ export function Footer() {
 
             <div
               data-footer-stagger
-              className="relative z-10 rounded-2xl border border-[#e8cb83]/30 bg-gradient-to-b from-[#330616]/52 via-[#260410]/60 to-[#1c030b]/68 px-6 py-10 text-center shadow-[0_32px_70px_-24px_rgba(0,0,0,0.75)] backdrop-blur-[2px] sm:px-12 sm:py-12"
+              className="relative z-10 rounded-2xl border border-[#e8cb83]/30 bg-gradient-to-b from-[#330616]/52 via-[#260410]/60 to-[#1c030b]/68 px-6 pt-10 pb-14 text-center shadow-[0_32px_70px_-24px_rgba(0,0,0,0.75)] backdrop-blur-[2px] sm:px-12 sm:pt-12 sm:pb-16"
             >
             {/* Inner Engraved Hairline Frame */}
             <div
@@ -295,18 +295,18 @@ export function Footer() {
                 celebrating with you under the Jaipur twilight.
               </p>
 
-              {/* Stationery Foil Actions (Internal Smooth Section Links Only) */}
-              <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+              {/* Compact Stationery Foil Actions (Clear of Bottom Floral Corners) */}
+              <div className="relative z-30 mt-6 flex flex-wrap items-center justify-center gap-2.5">
                 <a
                   href="#rsvp"
-                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#d4a442] via-[#f2d694] to-[#c6963a] px-6 py-2.5 text-[11px] font-semibold tracking-[0.16em] text-[#2b0512] uppercase shadow-[0_10px_28px_-8px_rgba(232,203,131,0.48)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_32px_-8px_rgba(232,203,131,0.65)]"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#d4a442] via-[#f2d694] to-[#c6963a] px-4 py-1.5 text-[10px] font-semibold tracking-[0.14em] text-[#2b0512] uppercase shadow-[0_8px_22px_-6px_rgba(232,203,131,0.48)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_26px_-6px_rgba(232,203,131,0.65)]"
                 >
                   Confirm RSVP
                 </a>
 
                 <a
                   href="#venue"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#e8cb83]/45 bg-[#2a0410]/65 px-5 py-2.5 text-[11px] font-medium tracking-[0.14em] text-[#fae4a6] uppercase transition-colors duration-200 hover:border-[#fae4a6] hover:bg-[#49091e]"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#e8cb83]/45 bg-[#2a0410]/70 px-3.5 py-1.5 text-[10px] font-medium tracking-[0.12em] text-[#fae4a6] uppercase transition-colors duration-200 hover:border-[#fae4a6] hover:bg-[#49091e]"
                 >
                   <MapPin className="h-3 w-3 text-[#e8cb83]" />
                   <span>Venue Map</span>

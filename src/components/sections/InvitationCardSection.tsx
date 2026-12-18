@@ -28,6 +28,8 @@ export function InvitationCardSection() {
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
+    const mm = gsap.matchMedia();
+
     const ctx = gsap.context(() => {
       if (prefersReduced) {
         gsap.set("[data-patrika-cover-ui]", { opacity: 0 });
@@ -38,8 +40,6 @@ export function InvitationCardSection() {
         return;
       }
 
-      gsap.set("[data-patrika-inner]", { opacity: 0 });
-
       tiltXRef.current = gsap.quickTo(stage, "rotationX", {
         duration: 0.55,
         ease: "power3.out",
@@ -49,71 +49,87 @@ export function InvitationCardSection() {
         ease: "power3.out",
       });
 
-      const isDesktopWide = window.innerWidth >= 920;
-      const doorSwingAngle = isDesktopWide ? 105 : 96;
-
-      // Opens cleanly 1 second faster (1s delay) upon scrolling into #invitation
-      // while keeping the swung-open filigree gates visible beside the card.
-      const doorTl = gsap.timeline({
-        paused: true,
-        delay: 1,
-      });
-
-      doorTl
-        .to(
-          "[data-patrika-cover-ui]",
-          { opacity: 0, duration: 0.25, ease: "power1.out" },
-          0
-        )
-        .to(
-          "[data-patrika-sheen]",
-          { opacity: 0, duration: 0.25, ease: "none" },
-          0
-        )
-        .to(
-          "[data-door-left]",
-          {
-            rotationY: -doorSwingAngle,
-            duration: 0.85,
-            ease: "power3.inOut",
-            force3D: true,
-          },
-          0.06
-        )
-        .to(
-          "[data-door-right]",
-          {
-            rotationY: doorSwingAngle,
-            duration: 0.85,
-            ease: "power3.inOut",
-            force3D: true,
-          },
-          0.06
-        )
-        .to(
-          "[data-patrika-veil]",
-          { opacity: 0, duration: 0.35, ease: "none" },
-          0.42
-        )
-        .to(
-          "[data-patrika-inner]",
-          { opacity: 1, duration: 0.38, ease: "power2.out" },
-          0.46
-        );
-
-      ScrollTrigger.create({
-        trigger: stage,
-        start: "top 68%",
-        once: true,
-        onEnter: () => {
-          doorTl.play();
+      mm.add(
+        {
+          isDesktop: "(min-width: 920px)",
+          isMobile: "(max-width: 919px)",
         },
-      });
+        (context) => {
+          const { isDesktop } = context.conditions ?? { isDesktop: false };
+          const doorSwingAngle = isDesktop ? 105 : 98;
+
+          gsap.set("[data-patrika-inner]", { opacity: 0 });
+          gsap.set(["[data-door-left]", "[data-door-right]"], {
+            rotationY: 0,
+            force3D: true,
+          });
+          gsap.set(["[data-patrika-cover-ui]", "[data-patrika-veil]"], {
+            opacity: 1,
+          });
+          gsap.set("[data-patrika-sheen]", { opacity: 0.75 });
+
+          // True scroll-scrubbed opening across both PC and Phone:
+          // Stays closed until scrolling onto the Patrika card, then swings open
+          // cleanly over a short ~32–36vh scroll travel as the card enters view.
+          const doorTl = gsap.timeline({
+            scrollTrigger: {
+              trigger: stage,
+              start: isDesktop ? "top 66%" : "top 72%",
+              end: isDesktop ? "top 28%" : "top 34%",
+              scrub: 0.25,
+              invalidateOnRefresh: true,
+            },
+          });
+
+          doorTl
+            .to(
+              "[data-patrika-cover-ui]",
+              { opacity: 0, duration: 0.22, ease: "power1.out" },
+              0
+            )
+            .to(
+              "[data-patrika-sheen]",
+              { opacity: 0, duration: 0.22, ease: "none" },
+              0
+            )
+            .to(
+              "[data-door-left]",
+              {
+                rotationY: -doorSwingAngle,
+                duration: 0.9,
+                ease: "power2.inOut",
+                force3D: true,
+              },
+              0.05
+            )
+            .to(
+              "[data-door-right]",
+              {
+                rotationY: doorSwingAngle,
+                duration: 0.9,
+                ease: "power2.inOut",
+                force3D: true,
+              },
+              0.05
+            )
+            .to(
+              "[data-patrika-veil]",
+              { opacity: 0, duration: 0.36, ease: "none" },
+              0.38
+            )
+            .to(
+              "[data-patrika-inner]",
+              { opacity: 1, duration: 0.42, ease: "power2.out" },
+              0.42
+            );
+        }
+      );
     }, sectionRef);
 
     return () => {
       tiltXRef.current = null;
       tiltYRef.current = null;
+      mm.revert();
       ctx.revert();
     };
   }, []);

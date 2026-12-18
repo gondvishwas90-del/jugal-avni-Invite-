@@ -54,7 +54,7 @@ const SITE_URL =
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : process.env.VERCEL_URL
       ? `https://${process.env.VERCEL_URL}`
-      : "https://jugal-avni-invite.vercel.app");
+      : "https://jugal-avni-invite-steel.vercel.app");
 
 const INVITE_TITLE = "Jugal & Avni | The Beginning of Forever — 26–28 Feb 2027";
 const INVITE_DESCRIPTION =
@@ -74,6 +74,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/images/og-wedding-card.jpg",
+        secureUrl: `${SITE_URL}/images/og-wedding-card.jpg`,
+        type: "image/jpeg",
         width: 1200,
         height: 630,
         alt: "Jugal & Avni Wedding at Shiv Vilas Resort, Jaipur",

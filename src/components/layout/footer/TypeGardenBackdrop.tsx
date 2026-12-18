@@ -63,17 +63,17 @@ function createGardenPlants(): LotusPlant[] {
     { bx: 0.10, by: 0.95, ty: 0.68, scale: 0.85 },
     { bx: 0.03, by: 0.92, ty: 0.55, scale: 0.8 },
     { bx: 0.13, by: 0.98, ty: 0.18, scale: 0.96 },
-    // Lower left cluster
-    { bx: 0.19, by: 0.98, ty: 0.80, scale: 0.84 },
-    { bx: 0.25, by: 0.99, ty: 0.86, scale: 0.72 },
+    // Lower left cluster (framed clearly to outer edge)
+    { bx: 0.14, by: 0.98, ty: 0.80, scale: 0.82 },
+    { bx: 0.19, by: 0.99, ty: 0.88, scale: 0.72 },
     // Upper crest subtle peeking stems
     { bx: 0.22, by: 0.96, ty: 0.10, scale: 0.76 },
     { bx: 0.36, by: 0.98, ty: 0.08, scale: 0.72 },
     { bx: 0.64, by: 0.98, ty: 0.08, scale: 0.72 },
     { bx: 0.78, by: 0.96, ty: 0.10, scale: 0.76 },
-    // Lower right cluster
-    { bx: 0.75, by: 0.99, ty: 0.86, scale: 0.72 },
-    { bx: 0.81, by: 0.98, ty: 0.80, scale: 0.84 },
+    // Lower right cluster (framed clearly to outer edge)
+    { bx: 0.81, by: 0.99, ty: 0.88, scale: 0.72 },
+    { bx: 0.86, by: 0.98, ty: 0.80, scale: 0.82 },
     // Right flank rising stems
     { bx: 0.87, by: 0.98, ty: 0.18, scale: 0.96 },
     { bx: 0.90, by: 0.95, ty: 0.68, scale: 0.85 },
@@ -441,23 +441,23 @@ export function TypeGardenBackdrop() {
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-x-4 -inset-y-6 z-20 overflow-visible sm:-inset-x-14 sm:-inset-y-8 lg:-inset-x-24 lg:-inset-y-10"
+        className="pointer-events-none absolute -inset-x-6 -inset-y-8 z-20 overflow-visible sm:-inset-x-16 sm:-inset-y-10 lg:-inset-x-28 lg:-inset-y-12"
       >
         <WatercolorRoseCorner
           corner="top-left"
-          className="absolute top-0 left-0 h-36 w-36 opacity-95 sm:h-56 sm:w-56 lg:h-64 lg:w-64"
+          className="absolute top-0 left-0 h-32 w-32 opacity-95 sm:h-52 sm:w-52 lg:h-60 lg:w-60"
         />
         <WatercolorRoseCorner
           corner="top-right"
-          className="absolute top-0 right-0 h-36 w-36 opacity-95 sm:h-56 sm:w-56 lg:h-64 lg:w-64"
+          className="absolute top-0 right-0 h-32 w-32 opacity-95 sm:h-52 sm:w-52 lg:h-60 lg:w-60"
         />
         <WatercolorRoseCorner
           corner="bottom-left"
-          className="absolute bottom-0 left-0 h-40 w-40 opacity-95 sm:h-60 sm:w-60 lg:h-72 lg:w-72"
+          className="absolute bottom-0 left-0 h-28 w-28 opacity-95 sm:h-44 sm:w-44 lg:h-52 lg:w-52"
         />
         <WatercolorRoseCorner
           corner="bottom-right"
-          className="absolute right-0 bottom-0 h-40 w-40 opacity-95 sm:h-60 sm:w-60 lg:h-72 lg:w-72"
+          className="absolute right-0 bottom-0 h-28 w-28 opacity-95 sm:h-44 sm:w-44 lg:h-52 lg:w-52"
         />
       </div>
     </>
