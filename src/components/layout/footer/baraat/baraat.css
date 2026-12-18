@@ -20,7 +20,23 @@
 
 .baraat-track-conveyor {
   will-change: transform;
-  animation: baraatConveyor 28s linear infinite;
+  animation: baraatConveyor 34s linear infinite;
+}
+
+@keyframes baraatDancerBounce {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(0, -4.5px, 0) rotate(-1.4deg);
+  }
+  50% {
+    transform: translate3d(0, -1px, 0) rotate(0.4deg);
+  }
+  75% {
+    transform: translate3d(0, -4px, 0) rotate(1.3deg);
+  }
 }
 
 @keyframes baraatMarchStep {

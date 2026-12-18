@@ -1,5 +1,6 @@
 import { WEDDING_CONFIG } from "@/data/wedding";
 import { SectionHeader } from "@/components/ornaments/RoyalDivider";
+import { WatercolorRoseBorder } from "@/components/ornaments/WatercolorRoseCorner";
 import {
   GlassVideoCard,
   type DressCardMedia,
@@ -40,7 +41,7 @@ export function DressCodeSection() {
       className="bg-ivory-cream relative overflow-hidden"
     >
       <DressCodeCurtainStage>
-        <div className="mx-auto max-w-6xl px-4 pt-16 pb-10 sm:px-6 sm:pt-20 sm:pb-12 lg:px-8">
+        <div className="mx-auto max-w-6xl px-4 pt-16 pb-20 sm:px-6 sm:pt-20 sm:pb-28 lg:px-8 lg:pb-36">
           <SectionHeader
             title="Wedding Dress Code"
             subtitle="Event-wise attire themes and royal colour palettes are currently TBC and will be shared here once finalized."
@@ -57,6 +58,14 @@ export function DressCodeSection() {
               </div>
             ))}
           </div>
+        </div>
+
+        {/* Seamless Unclipped Watercolor Rose Seam Bridge Above Contact Section */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-15 w-full select-none"
+        >
+          <WatercolorRoseBorder edge="dress-bottom" className="w-full" />
         </div>
       </DressCodeCurtainStage>
     </section>

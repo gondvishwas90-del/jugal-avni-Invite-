@@ -3,9 +3,8 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { CalendarPlus, ExternalLink, Heart, MapPin } from "lucide-react";
+import { Heart, MapPin } from "lucide-react";
 import { WEDDING_CONFIG } from "@/data/wedding";
-import { downloadWeddingIcs } from "@/lib/calendar";
 import { MandalaPattern } from "@/components/ornaments/MandalaPattern";
 import { RoyalCornerOrnament } from "@/components/ornaments/PalaceArch";
 import { PremiumGaneshaCrest } from "@/components/ornaments/PalaceIllustrations";
@@ -190,7 +189,7 @@ export function Footer() {
           className="pointer-events-none absolute -top-24 left-1/2 h-[34rem] w-[34rem] -translate-x-1/2 opacity-[0.055]"
         />
 
-        <div className="relative z-10 mx-auto max-w-5xl px-4 pt-14 pb-14 sm:px-6 sm:pt-16 sm:pb-16 lg:px-8">
+        <div className="relative z-10 mx-auto max-w-5xl px-4 pt-12 pb-6 sm:px-6 sm:pt-14 sm:pb-8 lg:px-8">
           {/* Premium Ganesh Ji Logo & Sacred Invocation */}
           <div
             data-footer-stagger
@@ -288,15 +287,15 @@ export function Footer() {
                 </p>
               )}
 
-              {/* Warm Editorial Host Note */}
-              <p className="mx-auto mt-5 max-w-xl font-serif text-[15px] leading-relaxed italic text-[#f6e6d9]/85 sm:text-base">
+              {/* Warm Editorial Host Note (+2pt mobile & desktop) */}
+              <p className="mx-auto mt-5 max-w-xl font-serif text-[17px] leading-relaxed italic text-[#f6e6d9]/90 sm:text-[18px]">
                 Together with {WEDDING_CONFIG.couple.groomParents} &amp;{" "}
                 {WEDDING_CONFIG.couple.brideParents},{" "}
                 {WEDDING_CONFIG.invitation.host} awaits the honour of
                 celebrating with you under the Jaipur twilight.
               </p>
 
-              {/* Stationery Foil Action Trio */}
+              {/* Stationery Foil Actions (Internal Smooth Section Links Only) */}
               <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
                 <a
                   href="#rsvp"
@@ -306,23 +305,12 @@ export function Footer() {
                 </a>
 
                 <a
-                  href={WEDDING_CONFIG.venue.mapsShareUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="#venue"
                   className="inline-flex items-center gap-1.5 rounded-full border border-[#e8cb83]/45 bg-[#2a0410]/65 px-5 py-2.5 text-[11px] font-medium tracking-[0.14em] text-[#fae4a6] uppercase transition-colors duration-200 hover:border-[#fae4a6] hover:bg-[#49091e]"
                 >
+                  <MapPin className="h-3 w-3 text-[#e8cb83]" />
                   <span>Venue Map</span>
-                  <ExternalLink className="h-3 w-3" />
                 </a>
-
-                <button
-                  type="button"
-                  onClick={downloadWeddingIcs}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#e8cb83]/35 bg-transparent px-5 py-2.5 text-[11px] font-medium tracking-[0.14em] text-[#f3dfd5]/90 uppercase transition-colors duration-200 hover:border-[#e8cb83] hover:bg-[#49091e]/60 hover:text-[#fae4a6]"
-                >
-                  <CalendarPlus className="h-3.5 w-3.5 text-[#e8cb83]" />
-                  <span>Save the Date</span>
-                </button>
               </div>
             </div>
           </div>
@@ -330,23 +318,40 @@ export function Footer() {
         </div>
       </div>
 
-      {/* ACT III: Quiet Luxury Colophon */}
-      <div className="relative z-10 border-t border-[#e8cb83]/18 bg-[#150208]">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-5 text-xs text-[#f5dfd3]/75 sm:flex-row sm:px-6 lg:px-8">
-          <p className="inline-flex items-center gap-1.5 text-center sm:text-left">
-            <span>
-              With love &amp; warm regards from{" "}
-              <strong className="font-medium text-[#fae4a6]">
-                {WEDDING_CONFIG.invitation.host}
-              </strong>
-            </span>
-            <Heart className="h-3.5 w-3.5 fill-[#d81e5b] text-[#d81e5b]" />
-          </p>
-
-          <p className="font-[family-name:var(--font-display-royal)] text-[10px] tracking-[0.22em] text-[#e8cb83]/80 uppercase">
-            {WEDDING_CONFIG.hero.datesLabel} &bull;{" "}
-            {WEDDING_CONFIG.venue.cityRegion}
-          </p>
+      {/* ACT III: Continuous Editorial Colophon Marquee (Positioned Cleanly Up From Bottom Edge) */}
+      <div className="relative z-10 mb-3 overflow-hidden border-y border-[#e8cb83]/18 bg-[#150208] py-3.5 sm:mb-4">
+        <div className="animate-royal-marquee flex w-max items-center whitespace-nowrap will-change-transform">
+          {[0, 1].map((dup) => (
+            <div
+              key={dup}
+              aria-hidden={dup === 1 ? "true" : undefined}
+              className="flex shrink-0 items-center gap-8 pr-8 text-xs text-[#f5dfd3]/80 sm:gap-12 sm:pr-12"
+            >
+              {[0, 1, 2].map((rep) => (
+                <div key={rep} className="flex items-center gap-6 sm:gap-8">
+                  <p className="inline-flex items-center gap-1.5">
+                    <span>
+                      With love &amp; warm regards from{" "}
+                      <strong className="font-medium text-[#fae4a6]">
+                        {WEDDING_CONFIG.invitation.host}
+                      </strong>
+                    </span>
+                    <Heart className="h-3.5 w-3.5 fill-[#d81e5b] text-[#d81e5b]" />
+                  </p>
+                  <span aria-hidden="true" className="text-[#e8cb83]/45">
+                    &bull;
+                  </span>
+                  <p className="font-[family-name:var(--font-display-royal)] text-[10px] tracking-[0.22em] text-[#e8cb83]/85 uppercase">
+                    {WEDDING_CONFIG.hero.datesLabel} &bull;{" "}
+                    {WEDDING_CONFIG.venue.cityRegion}
+                  </p>
+                  <span aria-hidden="true" className="text-[#e8cb83]/45">
+                    &bull;
+                  </span>
+                </div>
+              ))}
+            </div>
+          ))}
         </div>
       </div>
     </footer>

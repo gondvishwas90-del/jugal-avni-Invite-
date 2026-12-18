@@ -201,29 +201,8 @@ export function CountdownSection() {
         }}
       />
 
-      {/* Architectural Rajasthani Palace Chhatri & Arch Horizon Silhouette */}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 1440 240"
-        preserveAspectRatio="xMidYMax slice"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-44 w-full opacity-[0.12] sm:h-60"
-        fill="none"
-      >
-        <path
-          d="M0 240 L0 190 L65 190 L65 142 Q95 105 125 142 L125 190 L195 190 L195 152 Q240 112 285 152 L285 190 L370 190 L370 135 Q430 85 490 135 L490 190 L570 190 L570 115 Q645 48 720 30 Q795 48 870 115 L870 190 L950 190 L950 135 Q1010 85 1070 135 L1070 190 L1155 190 L1155 152 Q1200 112 1245 152 L1245 190 L1315 190 L1315 142 Q1345 105 1375 142 L1375 190 L1440 190 L1440 240 Z"
-          fill="#e8cb83"
-          fillOpacity="0.22"
-          stroke="#fae5aa"
-          strokeWidth="1.2"
-        />
-      </svg>
-
-      {/* Dual Counter-Rotating Mandala Halos & Drifting Rose-Marigold Petals */}
+      {/* Subtle Ambient Mandala Halo & Drifting Rose-Marigold Petals */}
       <MandalaPattern className="absolute -top-28 -left-28 h-[360px] w-[360px] opacity-[0.12] sm:h-[460px] sm:w-[460px]" />
-      <MandalaPattern
-        reverse
-        className="absolute -right-28 -bottom-28 h-[360px] w-[360px] opacity-[0.12] sm:h-[460px] sm:w-[460px]"
-      />
       <MandalaPattern className="absolute top-1/2 left-1/2 h-[560px] w-[560px] -translate-x-1/2 -translate-y-1/2 opacity-[0.07]" />
       <FloatingPetals />
 

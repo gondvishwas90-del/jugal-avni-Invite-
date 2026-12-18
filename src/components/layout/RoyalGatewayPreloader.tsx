@@ -20,11 +20,17 @@ const ASSET_BASE = "/images/royal-gateway";
 function MiniVelvetScrollName({
   name,
   left,
+  top = "57.2%",
+  width = "6.9%",
+  height = "11.2%",
   opening,
   reduced,
 }: {
   name: string;
   left: string;
+  top?: string;
+  width?: string;
+  height?: string;
   opening: boolean;
   reduced: boolean | null;
 }) {
@@ -37,12 +43,12 @@ function MiniVelvetScrollName({
       {!opening && (
         <motion.div
           aria-hidden="true"
-          className="pointer-events-none absolute z-10 [container-type:inline-size]"
+          className="pointer-events-none absolute z-20 [container-type:inline-size]"
           style={{
             left,
-            top: "74.5%",
-            width: "12.0%",
-            height: "15.5%",
+            top,
+            width,
+            height,
           }}
           initial={reduced ? { opacity: 1 } : { opacity: 0, scale: 0.94 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -85,7 +91,7 @@ function MiniVelvetScrollName({
                 : { duration: 0.55, delay: 0.72, ease: [0.22, 1, 0.36, 1] }
             }
           >
-            <p className="font-calligraphy text-[22cqw] leading-none text-white [text-shadow:0_2px_4px_rgba(40,4,10,0.85),0_4px_12px_rgba(24,2,6,0.75)]">
+            <p className="font-calligraphy text-[26cqw] leading-none text-white [text-shadow:0_2px_4px_rgba(40,4,10,0.85),0_4px_12px_rgba(24,2,6,0.75)]">
               {name}
             </p>
           </motion.div>
@@ -303,10 +309,10 @@ export function RoyalGatewayPreloader() {
                   }}
                   initial={
                     reduced
-                      ? { opacity: 1, top: "52.5%" }
+                      ? { opacity: 1, top: "51.5%" }
                       : { opacity: 0, top: "10%", scale: 1.08 }
                   }
-                  animate={{ opacity: 1, top: "52.5%", scale: 1 }}
+                  animate={{ opacity: 1, top: "51.5%", scale: 1 }}
                   exit={{ opacity: 0, scale: 1.06 }}
                   transition={
                     opening
@@ -325,16 +331,22 @@ export function RoyalGatewayPreloader() {
               )}
             </AnimatePresence>
 
-            {/* First & Second Floral Boxes: Auto-Unrolling Mini Royal Crimson Velvet Scrolls ("Jugal" & "Avni") */}
+            {/* Marked Upper Wooden Door Boxes: Auto-Unrolling Mini Crimson Velvet Scrolls ("Jugal" & "Avni") */}
             <MiniVelvetScrollName
               name="Jugal"
-              left="27.0%"
+              left="42.55%"
+              top="57.2%"
+              width="6.9%"
+              height="11.2%"
               opening={opening}
               reduced={reduced}
             />
             <MiniVelvetScrollName
               name="Avni"
-              left="61.0%"
+              left="50.75%"
+              top="57.2%"
+              width="6.9%"
+              height="11.2%"
               opening={opening}
               reduced={reduced}
             />
@@ -347,9 +359,9 @@ export function RoyalGatewayPreloader() {
                   className="pointer-events-none absolute z-10 flex flex-col items-center justify-center text-center [container-type:inline-size]"
                   style={{
                     left: "42.3%",
-                    top: "62%",
+                    top: "71.5%",
                     width: "15.6%",
-                    height: "28%",
+                    height: "19%",
                   }}
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}

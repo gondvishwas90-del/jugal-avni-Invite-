@@ -86,10 +86,33 @@ export function WatercolorRoseBorder({
   edge,
   className = "",
 }: {
-  edge: "top" | "bottom";
+  edge: "top" | "bottom" | "dress-bottom" | "contact-top";
   className?: string;
 }) {
   const { ref, inView } = useInViewPause();
+
+  if (edge === "dress-bottom" || edge === "contact-top") {
+    return (
+      <div
+        ref={ref}
+        aria-hidden="true"
+        className={`pointer-events-none select-none ${className}`}
+      >
+        <img
+          src={
+            edge === "dress-bottom"
+              ? "/images/florals/rose-dress-bottom.webp"
+              : "/images/florals/rose-contact-top.webp"
+          }
+          alt=""
+          width={2200}
+          height={220}
+          draggable={false}
+          className="block h-auto w-full min-h-[72px] object-cover object-center sm:min-h-0"
+        />
+      </div>
+    );
+  }
 
   return (
     <div

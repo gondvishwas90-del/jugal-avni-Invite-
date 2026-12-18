@@ -5,14 +5,14 @@ import "./baraat.css";
 import { BARAAT_RIG, type RigBox, type TwoJointRig } from "./baraatRigData";
 
 const RIG_BASE = "/images/footer/baraat-rig";
-const S = 0.355;
 
-const px = (n: number) => Math.round(n * S * 10) / 10;
+const px = (n: number, sc: number) => Math.round(n * sc * 10) / 10;
 
 function SpriteImg({
   part,
   originX,
   originY,
+  sc,
   animation = "",
   origin = "50% 10%",
   alt = "",
@@ -20,6 +20,7 @@ function SpriteImg({
   part: RigBox;
   originX: number;
   originY: number;
+  sc: number;
   animation?: string;
   origin?: string;
   alt?: string;
@@ -32,10 +33,10 @@ function SpriteImg({
       height={Math.round(part.h * 0.72)}
       draggable={false}
       style={{
-        left: `${px(part.x - originX)}px`,
-        top: `${px(part.y - originY)}px`,
-        width: `${px(part.w)}px`,
-        height: `${px(part.h)}px`,
+        left: `${px(part.x - originX, sc)}px`,
+        top: `${px(part.y - originY, sc)}px`,
+        width: `${px(part.w, sc)}px`,
+        height: `${px(part.h, sc)}px`,
         ...(animation ? { animation, transformOrigin: origin } : {}),
       }}
       className="pointer-events-none absolute max-w-none select-none will-change-transform"
@@ -44,19 +45,21 @@ function SpriteImg({
 }
 
 /**
- * Nested 2-joint articulated walking leg: upper thigh pivots around hip
- * while child knee+shin+mojari bends organically inside it around the knee joint.
+ * Nested 2-joint articulated walking leg with circular ball-and-socket joint
+ * around exact anatomical hipX & kneeX/kneeY pivots.
  */
 function TwoJointLeg({
   rig,
   originX,
   originY,
+  sc,
   hipAnim,
   kneeAnim,
 }: {
   rig: TwoJointRig;
   originX: number;
   originY: number;
+  sc: number;
   hipAnim: string;
   kneeAnim: string;
 }) {
@@ -71,11 +74,11 @@ function TwoJointLeg({
     <div
       className="pointer-events-none absolute will-change-transform"
       style={{
-        left: `${px(boxLeft - originX)}px`,
-        top: `${px(upper.y - originY)}px`,
-        width: `${px(boxW)}px`,
-        height: `${px(boxH)}px`,
-        transformOrigin: `${px(hipX - boxLeft)}px ${px(upper.h * 0.14)}px`,
+        left: `${px(boxLeft - originX, sc)}px`,
+        top: `${px(upper.y - originY, sc)}px`,
+        width: `${px(boxW, sc)}px`,
+        height: `${px(boxH, sc)}px`,
+        transformOrigin: `${px(hipX - boxLeft, sc)}px ${px(upper.h * 0.14, sc)}px`,
         animation: hipAnim,
       }}
     >
@@ -86,10 +89,10 @@ function TwoJointLeg({
         height={Math.round(upper.h * 0.72)}
         draggable={false}
         style={{
-          left: `${px(upper.x - boxLeft)}px`,
+          left: `${px(upper.x - boxLeft, sc)}px`,
           top: 0,
-          width: `${px(upper.w)}px`,
-          height: `${px(upper.h)}px`,
+          width: `${px(upper.w, sc)}px`,
+          height: `${px(upper.h, sc)}px`,
         }}
         className="pointer-events-none absolute max-w-none select-none"
       />
@@ -100,11 +103,11 @@ function TwoJointLeg({
         height={Math.round(lower.h * 0.72)}
         draggable={false}
         style={{
-          left: `${px(lower.x - boxLeft)}px`,
-          top: `${px(lower.y - upper.y)}px`,
-          width: `${px(lower.w)}px`,
-          height: `${px(lower.h)}px`,
-          transformOrigin: `${px(kneeX - lower.x)}px ${px(kneeY - lower.y)}px`,
+          left: `${px(lower.x - boxLeft, sc)}px`,
+          top: `${px(lower.y - upper.y, sc)}px`,
+          width: `${px(lower.w, sc)}px`,
+          height: `${px(lower.h, sc)}px`,
+          transformOrigin: `${px(kneeX - lower.x, sc)}px ${px(kneeY - lower.y, sc)}px`,
           animation: kneeAnim,
         }}
         className="pointer-events-none absolute max-w-none select-none will-change-transform"
@@ -113,162 +116,128 @@ function TwoJointLeg({
   );
 }
 
-/** 1. Leading Rajasthani Maiden Carrying Golden Mangal Kalash */
-function RiggedKalashMaiden() {
-  const { upper, footL, footR } = BARAAT_RIG.kalash;
-  const soleY = 694;
-
+/** Reusable Rigged Walker / Dancer Actor */
+function RiggedWalkerActor({
+  rig,
+  soleY,
+  sc,
+  dur = "1.05s",
+  phase = 0,
+  upperAnim,
+  alt,
+}: {
+  rig: { upper: RigBox; legL: TwoJointRig; legR: TwoJointRig };
+  soleY: number;
+  sc: number;
+  dur?: string;
+  phase?: number;
+  upperAnim: string;
+  alt: string;
+}) {
+  const half = parseFloat(dur) * 0.5;
   return (
     <div
       className="relative"
-      style={{ width: `${px(upper.w)}px`, height: `${px(soleY - upper.y)}px` }}
+      style={{
+        width: `${px(rig.upper.w, sc)}px`,
+        height: `${px(soleY - rig.upper.y, sc)}px`,
+      }}
     >
-      <SpriteImg
-        part={footR}
-        originX={upper.x}
-        originY={upper.y}
-        animation="rigFootStep 1.05s ease-in-out -0.52s infinite"
+      <TwoJointLeg
+        rig={rig.legR}
+        originX={rig.upper.x}
+        originY={rig.upper.y}
+        sc={sc}
+        hipAnim={`rigHipWalk ${dur} linear ${phase - half}s infinite`}
+        kneeAnim={`rigKneeWalk ${dur} linear ${phase - half}s infinite`}
+      />
+      <TwoJointLeg
+        rig={rig.legL}
+        originX={rig.upper.x}
+        originY={rig.upper.y}
+        sc={sc}
+        hipAnim={`rigHipWalk ${dur} linear ${phase}s infinite`}
+        kneeAnim={`rigKneeWalk ${dur} linear ${phase}s infinite`}
       />
       <SpriteImg
-        part={footL}
-        originX={upper.x}
-        originY={upper.y}
-        animation="rigFootStep 1.05s ease-in-out 0s infinite"
-      />
-      <SpriteImg
-        part={upper}
-        originX={upper.x}
-        originY={upper.y}
-        animation="baraatMarchStep 1.05s ease-in-out 0s infinite"
-        alt="Rajasthani welcome maiden carrying Mangal Kalash"
+        part={rig.upper}
+        originX={rig.upper.x}
+        originY={rig.upper.y}
+        sc={sc}
+        animation={upperAnim}
+        alt={alt}
       />
     </div>
   );
 }
 
-/** 2. Sapphire-Jama Shehnai Player with Flexible 2-Joint Legs */
-function RiggedShehnaiPlayer() {
-  const { upper, legL, legR } = BARAAT_RIG.shehnai;
-  const soleY = 648;
-  const dur = "1.05s";
-
+/** Reusable Rigged Skirt-Wearing Maiden Actor (walking ankles & bare/payal feet) */
+function RiggedMaidenActor({
+  rig,
+  soleY,
+  sc,
+  phase = 0,
+  upperAnim = "baraatMarchStep 1.05s ease-in-out infinite",
+  alt,
+}: {
+  rig: { upper: RigBox; footL: RigBox; footR: RigBox };
+  soleY: number;
+  sc: number;
+  phase?: number;
+  upperAnim?: string;
+  alt: string;
+}) {
   return (
     <div
       className="relative"
-      style={{ width: `${px(upper.w)}px`, height: `${px(soleY - upper.y)}px` }}
+      style={{
+        width: `${px(rig.upper.w, sc)}px`,
+        height: `${px(soleY - rig.upper.y, sc)}px`,
+      }}
     >
-      <TwoJointLeg
-        rig={legR}
-        originX={upper.x}
-        originY={upper.y}
-        hipAnim={`rigHipWalk ${dur} linear -0.625s infinite`}
-        kneeAnim={`rigKneeWalk ${dur} linear -0.625s infinite`}
-      />
-      <TwoJointLeg
-        rig={legL}
-        originX={upper.x}
-        originY={upper.y}
-        hipAnim={`rigHipWalk ${dur} linear -0.1s infinite`}
-        kneeAnim={`rigKneeWalk ${dur} linear -0.1s infinite`}
+      <SpriteImg
+        part={rig.footR}
+        originX={rig.upper.x}
+        originY={rig.upper.y}
+        sc={sc}
+        animation={`rigFootStep 1.05s ease-in-out ${phase - 0.525}s infinite`}
       />
       <SpriteImg
-        part={upper}
-        originX={upper.x}
-        originY={upper.y}
-        animation={`hornPlayTorso ${dur} ease-in-out -0.1s infinite`}
-        alt="Musician playing curved golden Shehnai horn"
+        part={rig.footL}
+        originX={rig.upper.x}
+        originY={rig.upper.y}
+        sc={sc}
+        animation={`rigFootStep 1.05s ease-in-out ${phase}s infinite`}
+      />
+      <SpriteImg
+        part={rig.upper}
+        originX={rig.upper.x}
+        originY={rig.upper.y}
+        sc={sc}
+        animation={upperAnim}
+        alt={alt}
       />
     </div>
   );
 }
 
-/** 3. Emerald-Jama Dhol Drummer with Flexible 2-Joint Legs */
-function RiggedDholDrummer() {
-  const { upper, legL, legR } = BARAAT_RIG.dhol;
-  const soleY = 642;
-  const dur = "1.05s";
-
-  return (
-    <div
-      className="relative"
-      style={{ width: `${px(upper.w)}px`, height: `${px(soleY - upper.y)}px` }}
-    >
-      <TwoJointLeg
-        rig={legR}
-        originX={upper.x}
-        originY={upper.y}
-        hipAnim={`rigHipWalk ${dur} linear -0.875s infinite`}
-        kneeAnim={`rigKneeWalk ${dur} linear -0.875s infinite`}
-      />
-      <TwoJointLeg
-        rig={legL}
-        originX={upper.x}
-        originY={upper.y}
-        hipAnim={`rigHipWalk ${dur} linear -0.35s infinite`}
-        kneeAnim={`rigKneeWalk ${dur} linear -0.35s infinite`}
-      />
-      <SpriteImg
-        part={upper}
-        originX={upper.x}
-        originY={upper.y}
-        animation="dholBounce 0.525s ease-in-out -0.2s infinite"
-        alt="Dhol drummer in emerald-and-gold jama"
-      />
-    </div>
-  );
-}
-
-/** 4. Cheerful Bearded Escort in Marigold Jama with Flexible 2-Joint Legs */
-function RiggedBeardedEscort() {
-  const { upper, legL, legR } = BARAAT_RIG.escort;
-  const soleY = 650;
-  const dur = "1.05s";
-
-  return (
-    <div
-      className="relative"
-      style={{ width: `${px(upper.w)}px`, height: `${px(soleY - upper.y)}px` }}
-    >
-      <TwoJointLeg
-        rig={legR}
-        originX={upper.x}
-        originY={upper.y}
-        hipAnim={`rigHipWalk ${dur} linear -0.745s infinite`}
-        kneeAnim={`rigKneeWalk ${dur} linear -0.745s infinite`}
-      />
-      <TwoJointLeg
-        rig={legL}
-        originX={upper.x}
-        originY={upper.y}
-        hipAnim={`rigHipWalk ${dur} linear -0.22s infinite`}
-        kneeAnim={`rigKneeWalk ${dur} linear -0.22s infinite`}
-      />
-      <SpriteImg
-        part={upper}
-        originX={upper.x}
-        originY={upper.y}
-        animation={`baraatMarchStep ${dur} ease-in-out -0.22s infinite`}
-        alt="Celebrating bearded wedding escort"
-      />
-    </div>
-  );
-}
-
-/** 5. Groom Jugal on 4-Beat Flexing White Stallion (Ghodi) */
+/** Groom Jugal on 4-Beat Flexing Decorated White Stallion (Ghodi) */
 function RiggedGroomOnHorse() {
   const { upper, legFL, legFR, legHR, legHL } = BARAAT_RIG.horseGroom;
   const soleY = 636;
+  const sc = 0.3759;
   const dur = "1.25s";
 
   return (
     <div
       className="relative"
-      style={{ width: `${px(upper.w)}px`, height: `${px(soleY - upper.y)}px` }}
+      style={{ width: `${px(upper.w, sc)}px`, height: `${px(soleY - upper.y, sc)}px` }}
     >
       <TwoJointLeg
         rig={legFL}
         originX={upper.x}
         originY={upper.y}
+        sc={sc}
         hipAnim={`rigHorseForeHip ${dur} linear 0s infinite`}
         kneeAnim={`rigHorseForeKnee ${dur} linear 0s infinite`}
       />
@@ -276,6 +245,7 @@ function RiggedGroomOnHorse() {
         rig={legHL}
         originX={upper.x}
         originY={upper.y}
+        sc={sc}
         hipAnim={`rigHorseHindHip ${dur} linear -0.31s infinite`}
         kneeAnim={`rigHorseHindHock ${dur} linear -0.31s infinite`}
       />
@@ -283,6 +253,7 @@ function RiggedGroomOnHorse() {
         rig={legFR}
         originX={upper.x}
         originY={upper.y}
+        sc={sc}
         hipAnim={`rigHorseForeHip ${dur} linear -0.625s infinite`}
         kneeAnim={`rigHorseForeKnee ${dur} linear -0.625s infinite`}
       />
@@ -290,6 +261,7 @@ function RiggedGroomOnHorse() {
         rig={legHR}
         originX={upper.x}
         originY={upper.y}
+        sc={sc}
         hipAnim={`rigHorseHindHip ${dur} linear -0.94s infinite`}
         kneeAnim={`rigHorseHindHock ${dur} linear -0.94s infinite`}
       />
@@ -297,6 +269,7 @@ function RiggedGroomOnHorse() {
         part={upper}
         originX={upper.x}
         originY={upper.y}
+        sc={sc}
         animation={`horseBodyWalk ${dur} ease-in-out infinite`}
         alt="Groom Jugal riding decorated white wedding stallion"
       />
@@ -304,52 +277,17 @@ function RiggedGroomOnHorse() {
   );
 }
 
-/** 6. Chhatri Umbrella Bearer with Flexible 2-Joint Legs */
-function RiggedChhatriBearer() {
-  const { upper, legL, legR } = BARAAT_RIG.chhatri;
-  const soleY = 642;
-  const dur = "1.05s";
-
-  return (
-    <div
-      className="relative"
-      style={{ width: `${px(upper.w)}px`, height: `${px(soleY - upper.y)}px` }}
-    >
-      <TwoJointLeg
-        rig={legR}
-        originX={upper.x}
-        originY={upper.y}
-        hipAnim={`rigHipWalk ${dur} linear -0.945s infinite`}
-        kneeAnim={`rigKneeWalk ${dur} linear -0.945s infinite`}
-      />
-      <TwoJointLeg
-        rig={legL}
-        originX={upper.x}
-        originY={upper.y}
-        hipAnim={`rigHipWalk ${dur} linear -0.42s infinite`}
-        kneeAnim={`rigKneeWalk ${dur} linear -0.42s infinite`}
-      />
-      <SpriteImg
-        part={upper}
-        originX={upper.x}
-        originY={upper.y}
-        animation={`chhatriBob ${dur} ease-in-out -0.42s infinite`}
-        alt="Royal attendant carrying scalloped crimson-and-gold Chhatri"
-      />
-    </div>
-  );
-}
-
-/** 7. Bride Avni in Golden Palki Carried by 4 Bearers with 2-Joint Flexing Legs */
+/** Bride Avni in Ornate Gold-Domed Royal Palki Carried by 4 Walking Bearers */
 function RiggedBridalDoli() {
   const { upper, legs } = BARAAT_RIG.doli;
   const soleY = 700;
+  const sc = 0.3489;
   const dur = "1.05s";
 
   return (
     <div
       className="relative"
-      style={{ width: `${px(upper.w)}px`, height: `${px(soleY - upper.y)}px` }}
+      style={{ width: `${px(upper.w, sc)}px`, height: `${px(soleY - upper.y, sc)}px` }}
     >
       {legs.map((leg, i) => {
         const isFront = i % 2 === 0;
@@ -361,6 +299,7 @@ function RiggedBridalDoli() {
             rig={leg}
             originX={upper.x}
             originY={upper.y}
+            sc={sc}
             hipAnim={`rigHipWalk ${dur} linear ${phase}s infinite`}
             kneeAnim={`rigKneeWalk ${dur} linear ${phase}s infinite`}
           />
@@ -370,6 +309,7 @@ function RiggedBridalDoli() {
         part={upper}
         originX={upper.x}
         originY={upper.y}
+        sc={sc}
         animation="palkiBob 0.525s ease-in-out infinite"
         alt="Bride Avni seated inside golden Rajasthani Palki carried by four walking bearers"
       />
@@ -377,48 +317,160 @@ function RiggedBridalDoli() {
   );
 }
 
-function ProcessionSequence({ seqKey, hideAlt }: { seqKey: string; hideAlt?: boolean }) {
-  return (
-    <div
-      key={seqKey}
-      className="flex h-[236px] shrink-0 items-end gap-2 pr-10 select-none"
-      aria-hidden={hideAlt}
-    >
-      <div className="z-20 drop-shadow-[0_6px_10px_rgba(64,12,28,0.14)]">
-        <RiggedKalashMaiden />
-      </div>
-      <div className="z-20 drop-shadow-[0_6px_10px_rgba(64,12,28,0.14)]">
-        <RiggedShehnaiPlayer />
-      </div>
-      <div className="z-20 drop-shadow-[0_6px_10px_rgba(64,12,28,0.14)]">
-        <RiggedDholDrummer />
-      </div>
-      {/* Tuck Escort slightly behind Dhol emerald skirt cleanly so left hip sits naturally in depth */}
-      <div className="z-10 -ml-3.5 drop-shadow-[0_6px_10px_rgba(64,12,28,0.14)]">
-        <RiggedBeardedEscort />
-      </div>
-      <div className="z-20 ml-1 drop-shadow-[0_8px_14px_rgba(64,12,28,0.16)]">
-        <RiggedGroomOnHorse />
-      </div>
-      <div className="z-10 -ml-3 drop-shadow-[0_6px_10px_rgba(64,12,28,0.14)]">
-        <RiggedChhatriBearer />
-      </div>
-      <div className="z-20 ml-5 drop-shadow-[0_8px_14px_rgba(64,12,28,0.16)]">
-        <RiggedBridalDoli />
-      </div>
-    </div>
-  );
-}
-
+/**
+ * One wide (~2020px > 1591px viewport) Royal Rajasthani Baraat with ONLY 1 Groom
+ * and ONLY 1 Bridal Palki/Doli per pass, led by Kalash Maiden, Shehnai, Dhol,
+ * Manjira, 5 spirited dancing & clapping Baratis, Escort, and Chhatri bearer.
+ * Zero duplicate Groom or Bride visible on screen at the same time.
+ */
 function BaraatCastTrack({ trackKey }: { trackKey: string }) {
+  const hideAlt = trackKey === "clone";
   return (
     <div
       key={trackKey}
-      className="flex shrink-0 items-end"
-      aria-hidden={trackKey === "clone"}
+      className="flex h-[236px] shrink-0 items-end gap-5 pr-24 select-none"
+      aria-hidden={hideAlt}
     >
-      <ProcessionSequence seqKey={`${trackKey}-a`} hideAlt={trackKey === "clone"} />
-      <ProcessionSequence seqKey={`${trackKey}-b`} hideAlt />
+      {/* 1. Welcome Mangal Kalash Maiden */}
+      <div className="drop-shadow-[0_6px_10px_rgba(64,12,28,0.14)]">
+        <RiggedMaidenActor
+          rig={BARAAT_RIG.kalash}
+          soleY={694}
+          sc={0.3507}
+          upperAnim="baraatMarchStep 1.05s ease-in-out 0s infinite"
+          alt="Rajasthani welcome maiden carrying Mangal Kalash"
+        />
+      </div>
+
+      {/* 2. Sapphire-Jama Shehnai Horn Player */}
+      <div className="drop-shadow-[0_6px_10px_rgba(64,12,28,0.14)]">
+        <RiggedWalkerActor
+          rig={BARAAT_RIG.shehnai}
+          soleY={684}
+          sc={0.3008}
+          phase={-0.1}
+          upperAnim="hornPlayTorso 1.05s ease-in-out -0.1s infinite"
+          alt="Shehnai horn player in sapphire jama"
+        />
+      </div>
+
+      {/* 3. Emerald-Jama Dhol Drummer */}
+      <div className="drop-shadow-[0_6px_10px_rgba(64,12,28,0.14)]">
+        <RiggedWalkerActor
+          rig={BARAAT_RIG.dhol}
+          soleY={672}
+          sc={0.3002}
+          phase={-0.28}
+          upperAnim="dholBounce 0.525s ease-in-out -0.2s infinite"
+          alt="Dhol drummer in emerald jama"
+        />
+      </div>
+
+      {/* 4. Mustard-Jama Manjira Cymbalist */}
+      <div className="drop-shadow-[0_6px_10px_rgba(64,12,28,0.14)]">
+        <RiggedWalkerActor
+          rig={BARAAT_RIG.manjira}
+          soleY={592}
+          sc={0.3893}
+          phase={-0.42}
+          upperAnim="dholBounce 0.55s ease-in-out -0.35s infinite"
+          alt="Manjira cymbal musician"
+        />
+      </div>
+
+      {/* 5. Spirited Rani-Pink Dancing Barati */}
+      <div className="drop-shadow-[0_6px_10px_rgba(64,12,28,0.14)]">
+        <RiggedWalkerActor
+          rig={BARAAT_RIG.dancerPink}
+          soleY={705}
+          sc={0.279}
+          phase={-0.15}
+          upperAnim="baraatDancerBounce 0.95s ease-in-out -0.15s infinite"
+          alt="Dancing Rajasthani barati in rani-pink jama"
+        />
+      </div>
+
+      {/* 6. Saffron-Crimson Lehenga Dancing Family Member */}
+      <div className="drop-shadow-[0_6px_10px_rgba(64,12,28,0.14)]">
+        <RiggedMaidenActor
+          rig={BARAAT_RIG.dancerSaffron}
+          soleY={592}
+          sc={0.3895}
+          phase={-0.32}
+          upperAnim="baraatDancerBounce 1.05s ease-in-out -0.3s infinite"
+          alt="Dancing family guest in saffron-crimson Bandhani lehenga"
+        />
+      </div>
+
+      {/* 7. Deep-Teal Clapping Barati */}
+      <div className="drop-shadow-[0_6px_10px_rgba(64,12,28,0.14)]">
+        <RiggedWalkerActor
+          rig={BARAAT_RIG.dancerTeal}
+          soleY={705}
+          sc={0.2745}
+          phase={-0.5}
+          upperAnim="baraatDancerBounce 0.98s ease-in-out -0.5s infinite"
+          alt="Clapping barati in deep teal brocade jama"
+        />
+      </div>
+
+      {/* 8. Peacock-Teal Clapping Female Guest */}
+      <div className="drop-shadow-[0_6px_10px_rgba(64,12,28,0.14)]">
+        <RiggedMaidenActor
+          rig={BARAAT_RIG.dancerEmeraldF}
+          soleY={592}
+          sc={0.3885}
+          phase={-0.65}
+          upperAnim="baraatDancerBounce 1.02s ease-in-out -0.6s infinite"
+          alt="Clapping female wedding guest in peacock-teal lehenga"
+        />
+      </div>
+
+      {/* 9. Royal Cobalt Rumal-Waving Barati */}
+      <div className="drop-shadow-[0_6px_10px_rgba(64,12,28,0.14)]">
+        <RiggedWalkerActor
+          rig={BARAAT_RIG.dancerBlue}
+          soleY={705}
+          sc={0.2712}
+          phase={-0.25}
+          upperAnim="baraatDancerBounce 0.92s ease-in-out -0.25s infinite"
+          alt="Barati waving embroidered crimson rumal in cobalt-blue jama"
+        />
+      </div>
+
+      {/* 10. Cheerful Bearded Escort Leading the Stallion */}
+      <div className="ml-2 drop-shadow-[0_6px_10px_rgba(64,12,28,0.14)]">
+        <RiggedWalkerActor
+          rig={BARAAT_RIG.escort}
+          soleY={680}
+          sc={0.2984}
+          phase={-0.18}
+          upperAnim="baraatMarchStep 1.05s ease-in-out -0.18s infinite"
+          alt="Celebrating bearded wedding escort"
+        />
+      </div>
+
+      {/* 11. Groom Jugal on 4-Beat Walking Decorated White Stallion (Single Groom) */}
+      <div className="ml-1 drop-shadow-[0_8px_14px_rgba(64,12,28,0.16)]">
+        <RiggedGroomOnHorse />
+      </div>
+
+      {/* 12. Royal Crimson Chhatri Parasol Bearer */}
+      <div className="-ml-3 drop-shadow-[0_6px_10px_rgba(64,12,28,0.14)]">
+        <RiggedWalkerActor
+          rig={BARAAT_RIG.chhatri}
+          soleY={642}
+          sc={0.3517}
+          phase={-0.42}
+          upperAnim="chhatriBob 1.05s ease-in-out -0.42s infinite"
+          alt="Royal attendant carrying crimson-and-gold Chhatri"
+        />
+      </div>
+
+      {/* 13. Bride Avni in Ornate Gold-Domed Royal Palki (Single Bride) */}
+      <div className="ml-12 drop-shadow-[0_8px_14px_rgba(64,12,28,0.16)]">
+        <RiggedBridalDoli />
+      </div>
     </div>
   );
 }
@@ -460,10 +512,10 @@ export function BaraatProcession() {
     <section
       ref={stageRef}
       aria-label="Animated Royal Rajasthani Miniature Baraat & Doli Procession of Jugal & Avni"
-      className="baraat-stage bg-ivory-cream relative overflow-hidden"
+      className="baraat-stage relative overflow-hidden border-y border-[#c6963a]/35 bg-white"
     >
-      <div className="bg-ivory-cream relative h-[205px] w-full overflow-hidden sm:h-[235px] lg:h-[256px]">
-        {/* Crisp Hairline Floor Line Under Shoes & Hooves */}
+      <div className="relative h-[205px] w-full overflow-hidden bg-white sm:h-[235px] lg:h-[256px]">
+        {/* Crisp Hairline Floor Line Under Walking Feet & Hooves */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 bottom-[10px] h-px bg-[#c6963a]/35"

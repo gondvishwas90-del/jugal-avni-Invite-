@@ -11,14 +11,14 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="bg-ivory-cream relative overflow-hidden px-4 pt-32 pb-32 sm:px-6 sm:pt-44 sm:pb-44 lg:px-8 lg:pt-52 lg:pb-52"
+      className="bg-ivory-cream relative overflow-hidden px-4 pt-24 pb-32 sm:px-6 sm:pt-36 sm:pb-44 lg:px-8 lg:pt-44 lg:pb-52"
     >
-      {/* Top Option B Watercolor Rose Border — Full Width Edge-to-Edge, Unclipped */}
+      {/* Top Option B Watercolor Rose Border — Seamless Lock With Dress Code Bottom */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 z-0 w-full select-none"
       >
-        <WatercolorRoseBorder edge="top" className="w-full" />
+        <WatercolorRoseBorder edge="contact-top" className="w-full" />
       </div>
 
       {/* Bottom Option B Watercolor Rose Border — Full Width Edge-to-Edge, Unclipped */}
