@@ -380,8 +380,8 @@ export function UmbrellaBearer({
   const isCrimson = variant === "crimson";
   const prefix = isCrimson ? "umb-c" : "umb-i";
   const canopy = isCrimson ? `url(#${prefix}-crimson-silk)` : `url(#${prefix}-emerald-silk)`;
-  const achkan = isCrimson ? `url(#${prefix}-ivory-silk)` : `url(#${prefix}-crimson-silk)`;
-  const turban = isCrimson ? "#d81e5b" : "#e59a28";
+  const achkan = isCrimson ? "#c96a35" : `url(#${prefix}-crimson-silk)`;
+  const turban = isCrimson ? "#26529a" : "#e59a28";
 
   return (
     <svg

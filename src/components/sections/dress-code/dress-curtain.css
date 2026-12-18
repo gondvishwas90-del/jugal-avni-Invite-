@@ -1,93 +1,67 @@
-/* Royal Fairy Curtain Stage Styles — GPU-composited only (zero box-shadow/layout repaints) */
-.dc-velvet-left {
+/* Crimson velvet & chiffon curtain styles (GPU-composited only) */
+
+.dc-closed-left {
   background:
-    linear-gradient(180deg, rgba(16, 2, 8, 0.42) 0%, transparent 18%, transparent 82%, rgba(16, 2, 8, 0.52) 100%),
+    linear-gradient(
+      180deg,
+      rgba(20, 3, 8, 0.38) 0%,
+      transparent 16%,
+      transparent 84%,
+      rgba(20, 3, 8, 0.46) 100%
+    ),
     repeating-linear-gradient(
       90deg,
-      #3d0618 0px,
-      #6a0c2b 22px,
-      #8b143b 42px,
-      #4b081e 62px,
-      #781032 84px,
-      #380515 104px
+      #34050e 0px,
+      #6d0b1a 20px,
+      #9e1429 40px,
+      #4a0712 60px,
+      #841021 82px,
+      #2d040c 104px
     );
 }
 
-.dc-velvet-right {
+.dc-closed-right {
   background:
-    linear-gradient(180deg, rgba(16, 2, 8, 0.42) 0%, transparent 18%, transparent 82%, rgba(16, 2, 8, 0.52) 100%),
+    linear-gradient(
+      180deg,
+      rgba(20, 3, 8, 0.38) 0%,
+      transparent 16%,
+      transparent 84%,
+      rgba(20, 3, 8, 0.46) 100%
+    ),
     repeating-linear-gradient(
       -90deg,
-      #3d0618 0px,
-      #6a0c2b 22px,
-      #8b143b 42px,
-      #4b081e 62px,
-      #781032 84px,
-      #380515 104px
+      #34050e 0px,
+      #6d0b1a 20px,
+      #9e1429 40px,
+      #4a0712 60px,
+      #841021 82px,
+      #2d040c 104px
     );
 }
 
-.dc-sheer-overlay {
-  background:
-    radial-gradient(ellipse 80% 55% at 50% 35%, rgba(250, 229, 170, 0.14) 0%, transparent 65%),
-    radial-gradient(ellipse 65% 50% at 50% 72%, rgba(216, 30, 91, 0.18) 0%, transparent 68%);
-}
-
-.dc-zari-edge {
-  background: linear-gradient(
-    180deg,
-    #b68429 0%,
-    #fae5aa 25%,
-    #d4a64a 50%,
-    #fae5aa 75%,
-    #9e7121 100%
-  );
-  box-shadow: 0 0 18px rgba(232, 203, 131, 0.45);
-}
-
-.dc-valance-scallop {
-  background:
-    radial-gradient(circle at 50% 0%, #6d0d2c 0%, #420518 75%, #29030f 100%);
-  box-shadow: 0 10px 26px rgba(18, 2, 8, 0.48);
-}
-
-@keyframes dcFairyFloat {
+@keyframes dcSideDrapeBreeze {
   0%,
   100% {
-    transform: translate3d(0, 0, 0) scale(0.85);
-    opacity: 0.35;
+    transform: translate3d(0, 0, 0) skewX(0deg);
   }
   50% {
-    transform: translate3d(6px, -12px, 0) scale(1.2);
-    opacity: 0.9;
+    transform: translate3d(3px, 0, 0) skewX(-0.55deg);
   }
 }
 
-.dc-fairy-spark {
-  will-change: transform, opacity;
-  animation: dcFairyFloat var(--dc-time, 3.2s) ease-in-out var(--dc-delay, 0s) infinite;
+.dc-drape-breeze {
+  transform-origin: center top;
+  will-change: transform;
+  animation: dcSideDrapeBreeze 7.5s ease-in-out infinite;
 }
 
-@keyframes dcTiebackHalo {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 0.5;
-  }
-  50% {
-    transform: scale(1.06);
-    opacity: 0.15;
-  }
-}
-
-.dc-tieback-halo {
-  will-change: transform, opacity;
-  animation: dcTiebackHalo 2.6s ease-in-out infinite;
+.dc-drape-paused .dc-drape-breeze {
+  animation-play-state: paused !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dc-fairy-spark,
-  .dc-tieback-halo {
+  .dc-drape-breeze {
     animation: none !important;
   }
 }

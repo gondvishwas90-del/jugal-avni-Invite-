@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Compass, ExternalLink, MapPin } from "lucide-react";
+import { Compass, ExternalLink } from "lucide-react";
 import { WEDDING_CONFIG } from "@/data/wedding";
 import { SectionHeader } from "@/components/ornaments/RoyalDivider";
 import { ScrollReveal } from "@/components/ornaments/ScrollReveal";
@@ -16,7 +16,6 @@ export function VenueSection() {
       <div className="mx-auto max-w-6xl">
         <ScrollReveal>
           <SectionHeader
-            eyebrow="Royal Destination"
             title="Venue &amp; Directions"
             subtitle="All wedding celebrations will be hosted amidst the regal architecture and gardens of Jaipur."
           />
@@ -38,11 +37,7 @@ export function VenueSection() {
                 className="absolute inset-0 bg-gradient-to-t from-[#320513]/85 via-[#320513]/20 to-transparent"
               />
               <div className="absolute right-0 bottom-0 left-0 p-6 text-[#fdf9f3] sm:p-10">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e8cb83]/60 bg-[#360918]/75 px-3.5 py-1 text-xs font-medium tracking-wider text-[#f2d694] uppercase backdrop-blur-sm">
-                  <MapPin className="h-3.5 w-3.5" />
-                  {venue.cityRegion}
-                </span>
-                <h3 className="mt-3 font-serif text-3xl font-semibold sm:text-5xl">
+                <h3 className="font-serif text-3xl font-semibold sm:text-5xl">
                   {venue.name}
                 </h3>
                 <p className="mt-1 text-sm text-[#f7e7dc] sm:text-base">

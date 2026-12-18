@@ -19,7 +19,7 @@ export default function Home() {
         <RoyalGatewayPreloader />
         <div className="relative flex min-h-screen flex-col">
           <Navbar />
-          <main className="relative z-10 flex-1 bg-[#fdf9f3] shadow-[0_28px_70px_-12px_rgba(24,3,10,0.55)]">
+          <main className="relative z-10 flex-1 bg-[#fdf9f3]">
             <HeroSection />
             <InvitationCardSection />
             <CountdownSection />

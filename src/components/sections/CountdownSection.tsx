@@ -227,18 +227,10 @@ export function CountdownSection() {
       <MandalaPattern className="absolute top-1/2 left-1/2 h-[560px] w-[560px] -translate-x-1/2 -translate-y-1/2 opacity-[0.07]" />
       <FloatingPetals />
 
-      <div className="relative z-10 mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
         {/* Editorial Royal Header */}
         <ScrollReveal className="mx-auto max-w-2xl text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#e8cb83]/45 bg-[#3e071a]/90 px-4 py-1.5">
-            <span className="h-1.5 w-1.5 rotate-45 bg-[#e8cb83]" aria-hidden="true" />
-            <span className="font-[family-name:var(--font-display-royal)] text-[11px] tracking-[0.28em] text-[#f4db96] uppercase">
-              Auspicious Muhurat &bull; Jaipur
-            </span>
-            <span className="h-1.5 w-1.5 rotate-45 bg-[#e8cb83]" aria-hidden="true" />
-          </div>
-
-          <h2 className="mt-5 font-serif text-4xl font-semibold tracking-tight text-[#fdf9f3] drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)] sm:text-5xl md:text-6xl">
+          <h2 className="font-serif text-4xl font-semibold tracking-tight text-[#fdf9f3] drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)] sm:text-5xl md:text-6xl">
             <span className="bg-gradient-to-b from-[#fffaf0] via-[#f9e6b3] to-[#d4a64a] bg-clip-text text-transparent">
               {WEDDING_CONFIG.countdown.targetLabel}
             </span>
@@ -260,7 +252,7 @@ export function CountdownSection() {
         </ScrollReveal>
 
         {/* Centerpiece: Rosé Romance Floral Flip Countdown Pavilion */}
-        <ScrollReveal delayMs={120} className="mt-12 sm:mt-14">
+        <ScrollReveal delayMs={120} className="mt-8 sm:mt-10">
           <CountdownPavilion inView={inView} />
         </ScrollReveal>
       </div>

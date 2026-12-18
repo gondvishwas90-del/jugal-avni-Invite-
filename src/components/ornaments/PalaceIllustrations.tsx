@@ -125,6 +125,145 @@ export function GaneshaLineCrest({
 }
 
 /**
+ * Ornate gold-foil lotus mandala medallion crest featuring Lord Ganesha
+ * for the Footer sacred invocation.
+ */
+export function PremiumGaneshaCrest({ className }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 128 128"
+      className={cn(
+        "h-20 w-20 drop-shadow-[0_6px_24px_rgba(232,203,131,0.38)] sm:h-24 sm:w-24",
+        className
+      )}
+      fill="none"
+    >
+      <defs>
+        <linearGradient id="ganesha-foil-gold" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#fff7d6" />
+          <stop offset="45%" stopColor="#f2d694" />
+          <stop offset="80%" stopColor="#d4a442" />
+          <stop offset="100%" stopColor="#9d6d1f" />
+        </linearGradient>
+        <radialGradient id="ganesha-sanctum-glow" cx="50%" cy="48%" r="48%">
+          <stop offset="0%" stopColor="#fae5aa" stopOpacity="0.22" />
+          <stop offset="70%" stopColor="#c6963a" stopOpacity="0.06" />
+          <stop offset="100%" stopColor="#c6963a" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+
+      {/* Soft Aura Medallion */}
+      <circle cx="64" cy="64" r="58" fill="url(#ganesha-sanctum-glow)" />
+
+      {/* Outer Scalloped Lotus Halo Petals (12-fold) */}
+      {Array.from({ length: 12 }, (_, idx) => {
+        const angle = idx * 30;
+        return (
+          <path
+            key={angle}
+            d="M64 8 C67.5 13 67.5 17 64 20 C60.5 17 60.5 13 64 8 Z"
+            fill="url(#ganesha-foil-gold)"
+            fillOpacity="0.72"
+            transform={`rotate(${angle} 64 64)`}
+          />
+        );
+      })}
+
+      {/* Outer & Inner Engraved Borders */}
+      <circle cx="64" cy="64" r="44" stroke="url(#ganesha-foil-gold)" strokeWidth="1.25" strokeOpacity="0.88" />
+      <circle cx="64" cy="64" r="40" stroke="#fae5aa" strokeWidth="0.6" strokeDasharray="2 3" strokeOpacity="0.55" />
+
+      {/* Crown (Mukut) */}
+      <path
+        d="M52 38 L64 23 L76 38 Z"
+        fill="url(#ganesha-foil-gold)"
+        fillOpacity="0.24"
+        stroke="url(#ganesha-foil-gold)"
+        strokeWidth="1.65"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M56 36 L64 28 L72 36 M54 39 H74"
+        stroke="#fff5d0"
+        strokeWidth="1.35"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle cx="64" cy="21" r="2.2" fill="#fff5d0" />
+
+      {/* Sacred Forehead Tilak */}
+      <path d="M64 41 V48" stroke="#e34f6e" strokeWidth="2.1" strokeLinecap="round" />
+      <circle cx="64" cy="49.5" r="1.4" fill="#fff5d0" />
+
+      {/* Left & Right Graceful Ears with Filigree Inner Scroll */}
+      <path
+        d="M50 45 C37 40 31 50 37 60 C41 66 47 64 50 58"
+        fill="url(#ganesha-foil-gold)"
+        fillOpacity="0.16"
+        stroke="url(#ganesha-foil-gold)"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+      />
+      <path
+        d="M45 48 C40 47 38 52 41 56"
+        stroke="#fae5aa"
+        strokeWidth="1"
+        strokeOpacity="0.7"
+        strokeLinecap="round"
+      />
+      <path
+        d="M78 45 C91 40 97 50 91 60 C87 66 81 64 78 58"
+        fill="url(#ganesha-foil-gold)"
+        fillOpacity="0.16"
+        stroke="url(#ganesha-foil-gold)"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+      />
+      <path
+        d="M83 48 C88 47 90 52 87 56"
+        stroke="#fae5aa"
+        strokeWidth="1"
+        strokeOpacity="0.7"
+        strokeLinecap="round"
+      />
+
+      {/* Head & Sweeping Auspicious Trunk with Curled Tip */}
+      <path
+        d="M50 46 C51 39 57 37 64 37 C71 37 77 39 78 46 C79 54 74 60 68 63 C62 66 61 75 69 78 C74 80 78 76 75 72 C73 70 70 71 71 74"
+        stroke="url(#ganesha-foil-gold)"
+        strokeWidth="2.1"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+
+      {/* Delicate Eyes & Tusks */}
+      <path d="M56 50 Q58.5 48.5 60.5 50.5" stroke="#fff5d0" strokeWidth="1.3" strokeLinecap="round" />
+      <path d="M67.5 50.5 Q69.5 48.5 72 50" stroke="#fff5d0" strokeWidth="1.3" strokeLinecap="round" />
+      <path d="M54 58 C51 61 50 64 52 66" stroke="#fff5d0" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M74 58 C76 60 76.5 62 75 63.5" stroke="#fff5d0" strokeWidth="1.5" strokeLinecap="round" />
+
+      {/* Ornate Lotus Padmasana Base */}
+      <path
+        d="M42 86 Q64 95 86 86 Q76 80 64 82 Q52 80 42 86 Z"
+        fill="url(#ganesha-foil-gold)"
+        fillOpacity="0.26"
+        stroke="url(#ganesha-foil-gold)"
+        strokeWidth="1.4"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M49 91 Q64 97 79 91"
+        stroke="#fae5aa"
+        strokeWidth="1.15"
+        strokeOpacity="0.8"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+/**
  * Light, engraved antique-gold hairline scalloped Rajasthani arch framing
  * so the luminous warm-ivory daylight sky remains open and airy.
  */

@@ -3,12 +3,12 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowUp, CalendarPlus, ExternalLink, Heart, MapPin, Sparkles } from "lucide-react";
+import { CalendarPlus, ExternalLink, Heart, MapPin } from "lucide-react";
 import { WEDDING_CONFIG } from "@/data/wedding";
 import { downloadWeddingIcs } from "@/lib/calendar";
-import { MusicToggleButton } from "@/components/layout/MusicProvider";
 import { MandalaPattern } from "@/components/ornaments/MandalaPattern";
 import { RoyalCornerOrnament } from "@/components/ornaments/PalaceArch";
+import { PremiumGaneshaCrest } from "@/components/ornaments/PalaceIllustrations";
 import { RoyalDivider } from "@/components/ornaments/RoyalDivider";
 import { TwilightCelestialCanvas } from "@/components/layout/footer/TwilightCelestialCanvas";
 import { TypeGardenBackdrop } from "@/components/layout/footer/TypeGardenBackdrop";
@@ -191,15 +191,14 @@ export function Footer() {
         />
 
         <div className="relative z-10 mx-auto max-w-5xl px-4 pt-14 pb-14 sm:px-6 sm:pt-16 sm:pb-16 lg:px-8">
-          {/* Sacred Invocation */}
+          {/* Premium Ganesh Ji Logo & Sacred Invocation */}
           <div
             data-footer-stagger
             className="flex flex-col items-center text-center"
           >
-            <p className="inline-flex items-center gap-2.5 font-[family-name:var(--font-display-royal)] text-[11px] tracking-[0.34em] text-[#f2d694]/90 uppercase sm:text-xs">
-              <Sparkles className="h-3 w-3 text-[#e8cb83]" />
-              <span>{WEDDING_CONFIG.invitation.sacredInvocation}</span>
-              <Sparkles className="h-3 w-3 text-[#e8cb83]" />
+            <PremiumGaneshaCrest />
+            <p className="mt-2 font-[family-name:var(--font-display-royal)] text-[11px] tracking-[0.34em] text-[#f2d694] uppercase sm:text-xs">
+              Shree Ganeshay Namah
             </p>
           </div>
 
@@ -234,17 +233,13 @@ export function Footer() {
             />
 
             <div className="relative z-10">
-              <p className="font-[family-name:var(--font-display-royal)] text-[10px] tracking-[0.34em] text-[#e8cb83]/75 uppercase">
-                The Royal Union Of
-              </p>
-
               {/* Sculpted Gold-Foil Couple Signature with Pointer Sheen */}
               <div
                 ref={wordmarkRef}
                 onMouseMove={handleWordmarkPointerMove}
                 onMouseLeave={handleWordmarkPointerLeave}
                 data-footer-wordmark
-                className="relative mt-2 cursor-default select-none"
+                className="relative cursor-default select-none"
               >
                 <h2 className="bg-gradient-to-b from-[#fae6ab] via-[#dbb056] to-[#986a1f] bg-clip-text font-serif text-[clamp(2.75rem,6.5vw,4.75rem)] leading-[1.02] font-semibold tracking-tight text-transparent">
                   {WEDDING_CONFIG.couple.groomFirst}{" "}
@@ -329,29 +324,6 @@ export function Footer() {
                   <span>Save the Date</span>
                 </button>
               </div>
-
-              {/* Clean Horizontal Chapter Navigation Ribbon */}
-              <nav
-                aria-label="Footer wedding chapters"
-                className="mt-9 border-t border-[#e8cb83]/15 pt-6"
-              >
-                <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5 sm:gap-x-7">
-                  {WEDDING_CONFIG.navigation.map((item) => (
-                    <li key={item.id}>
-                      <a
-                        href={`#${item.id}`}
-                        className="group relative inline-block py-0.5 font-[family-name:var(--font-display-royal)] text-[10.5px] tracking-[0.2em] text-[#f3dfd5]/80 uppercase transition-colors duration-200 hover:text-[#fae4a6]"
-                      >
-                        <span>{item.label}</span>
-                        <span
-                          aria-hidden="true"
-                          className="absolute inset-x-0 bottom-0 h-px origin-center scale-x-0 bg-[#e8cb83]/80 transition-transform duration-300 group-hover:scale-x-100"
-                        />
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
             </div>
           </div>
           </div>
@@ -370,21 +342,6 @@ export function Footer() {
             </span>
             <Heart className="h-3.5 w-3.5 fill-[#d81e5b] text-[#d81e5b]" />
           </p>
-
-          <div className="flex items-center gap-4">
-            <MusicToggleButton
-              variant="hero"
-              className="border-[#e8cb83]/40 bg-[#26040f]/80 px-3.5 py-1.5 text-[10.5px] shadow-none sm:px-4 sm:py-1.5"
-            />
-            <a
-              href="#hero"
-              aria-label="Return to top of wedding invitation"
-              className="group inline-flex items-center gap-1.5 rounded-full border border-[#e8cb83]/30 px-3.5 py-1.5 font-[family-name:var(--font-display-royal)] text-[10px] tracking-[0.18em] text-[#f2d694]/90 uppercase transition-colors hover:border-[#fae4a6] hover:bg-[#320514] hover:text-[#fae4a6]"
-            >
-              <span>Top</span>
-              <ArrowUp className="h-3 w-3 transition-transform duration-200 group-hover:-translate-y-0.5" />
-            </a>
-          </div>
 
           <p className="font-[family-name:var(--font-display-royal)] text-[10px] tracking-[0.22em] text-[#e8cb83]/80 uppercase">
             {WEDDING_CONFIG.hero.datesLabel} &bull;{" "}

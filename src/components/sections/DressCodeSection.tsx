@@ -37,16 +37,16 @@ export function DressCodeSection() {
   return (
     <section
       id="dress-code"
-      className="bg-royal-jali relative overflow-hidden"
+      className="bg-ivory-cream relative overflow-hidden"
     >
       <DressCodeCurtainStage>
-        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
+        <div className="mx-auto max-w-6xl px-4 pt-16 pb-10 sm:px-6 sm:pt-20 sm:pb-12 lg:px-8">
           <SectionHeader
             title="Wedding Dress Code"
             subtitle="Event-wise attire themes and royal colour palettes are currently TBC and will be shared here once finalized."
           />
 
-          <div className="mx-auto mt-14 grid max-w-5xl grid-cols-1 items-stretch gap-8 md:grid-cols-2 lg:gap-10">
+          <div className="mx-auto mt-10 grid max-w-5xl grid-cols-1 items-stretch gap-7 md:grid-cols-2 lg:gap-9">
             {WEDDING_CONFIG.dressCodes.map((item, idx) => (
               <div key={item.id} className="h-full">
                 <GlassVideoCard

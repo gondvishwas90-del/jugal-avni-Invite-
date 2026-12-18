@@ -135,24 +135,22 @@ export function RsvpSection() {
   return (
     <section
       id="rsvp"
-      className="bg-royal-gradient-deep relative overflow-hidden px-4 py-20 text-[#fdf9f3] sm:px-6 sm:py-24 lg:px-8"
+      className="bg-ivory-cream relative overflow-hidden px-4 py-20 text-[#360918] sm:px-6 sm:py-24 lg:px-8"
     >
-      {/* Subtle Ambient Mandala & Royal Spotlight */}
-      <MandalaPattern className="pointer-events-none absolute top-1/2 left-1/2 h-[580px] w-[580px] -translate-x-1/2 -translate-y-1/2 opacity-[0.07]" />
+      {/* Subtle Ambient Mandala & Warm Champagne Spotlight */}
+      <MandalaPattern className="pointer-events-none absolute top-1/2 left-1/2 h-[580px] w-[580px] -translate-x-1/2 -translate-y-1/2 opacity-[0.06]" />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 65% 55% at 50% 58%, rgba(232,203,131,0.14) 0%, transparent 72%)",
+            "radial-gradient(ellipse 68% 56% at 50% 56%, rgba(255,250,240,0.75) 0%, transparent 74%)",
         }}
       />
 
       <div className="relative z-10 mx-auto max-w-7xl">
         <ScrollReveal>
           <SectionHeader
-            light
-            eyebrow="Kindly Respond"
             title="RSVP &amp; Guest Details"
             subtitle={`Please confirm your presence on or before ${WEDDING_CONFIG.rsvp.deadlineLabel}.`}
           />
@@ -170,20 +168,20 @@ export function RsvpSection() {
               alt="Groom Jugal welcoming guests"
               fill
               sizes="128px"
-              className="object-contain object-bottom drop-shadow-[0_14px_20px_rgba(0,0,0,0.45)]"
+              className="object-contain object-bottom drop-shadow-[0_14px_20px_rgba(92,16,40,0.24)]"
             />
           </div>
           <div className="relative h-44 w-28 sm:h-52 sm:w-32">
             <div
               aria-hidden="true"
-              className="absolute inset-x-2 bottom-2 h-24 rounded-full bg-[#e8cb83]/20 blur-xl"
+              className="absolute inset-x-2 bottom-2 h-24 rounded-full bg-[#e8cb83]/25 blur-xl"
             />
             <Image
               src="/images/bride-avni-cutout.png"
               alt="Bride Avni welcoming guests"
               fill
               sizes="128px"
-              className="object-contain object-bottom drop-shadow-[0_14px_20px_rgba(0,0,0,0.45)]"
+              className="object-contain object-bottom drop-shadow-[0_14px_20px_rgba(92,16,40,0.24)]"
             />
           </div>
         </ScrollReveal>
@@ -207,12 +205,12 @@ export function RsvpSection() {
                 alt="Groom Jugal welcoming guests"
                 fill
                 sizes="225px"
-                className="object-contain object-bottom drop-shadow-[0_24px_30px_rgba(0,0,0,0.55)]"
+                className="object-contain object-bottom drop-shadow-[0_20px_26px_rgba(92,16,40,0.24)]"
               />
             </div>
 
             {/* Center Royal RSVP Folio */}
-            <div className="relative w-full max-w-3xl overflow-hidden rounded-3xl border border-[#e8cb83]/60 bg-gradient-to-b from-[#fffdf9] via-[#fffaf0] to-[#fdf3e3] p-6 text-[#360918] shadow-[0_32px_80px_rgba(0,0,0,0.48),inset_0_1px_0_rgba(255,255,255,0.8)] sm:p-10">
+            <div className="relative w-full max-w-3xl overflow-hidden rounded-3xl border border-[#c6963a]/60 bg-gradient-to-b from-[#fffdf9] via-[#fffaf0] to-[#fdf3e3] p-6 text-[#360918] shadow-[0_24px_60px_-14px_rgba(92,16,40,0.18),inset_0_1px_0_rgba(255,255,255,0.9)] sm:p-10">
               {/* Inner Engraved Gold Frame & Corner Filigree */}
               <div
                 aria-hidden="true"
@@ -564,7 +562,7 @@ export function RsvpSection() {
                 alt="Bride Avni welcoming guests"
                 fill
                 sizes="240px"
-                className="object-contain object-bottom drop-shadow-[0_24px_30px_rgba(0,0,0,0.55)]"
+                className="object-contain object-bottom drop-shadow-[0_20px_26px_rgba(92,16,40,0.24)]"
               />
             </div>
           </div>

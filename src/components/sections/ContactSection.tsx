@@ -34,7 +34,6 @@ export function ContactSection() {
 
       <div className="relative z-10 mx-auto max-w-6xl">
         <SectionHeader
-          eyebrow="Hospitality &amp; Assistance"
           title="Contact &amp; Help Desk"
           subtitle={`For venue directions, RSVP assistance, or travel coordination, ${WEDDING_CONFIG.invitation.host} will share dedicated family contact numbers here soon.`}
         />
@@ -51,11 +50,6 @@ export function ContactSection() {
                       <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[#8c1238] to-[#d81e5b] text-[#fdf9f3] shadow-sm">
                         <Icon className="h-5 w-5" />
                       </span>
-                      {contact.isPlaceholder ? (
-                        <span className="rounded-full border border-[#c6963a]/40 bg-[#f8efe2] px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-[#7f1030] uppercase">
-                          Placeholder
-                        </span>
-                      ) : null}
                     </div>
 
                     <h3 className="mt-4 font-serif text-2xl font-semibold text-[#360918]">

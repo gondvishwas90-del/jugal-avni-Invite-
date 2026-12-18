@@ -158,11 +158,26 @@ export function GroomOnHorse() {
             stroke="#cfc0aa"
             strokeWidth="0.9"
           />
+          {/* Crimson & Gold Netted Neck Covering (Rajasthani Miniature Jhool Caparison) */}
           <path
             d="M64 117 Q57 93 48 63 Q45 53 51 49 Q63 53 76 78 Q89 97 95 105 Z"
             fill="url(#ghodi-coat)"
             stroke="#c7b299"
             strokeWidth="1"
+          />
+          <path
+            d="M51 54 Q63 58 76 78 Q83 90 88 99 Q75 99 67 86 Q57 70 51 54 Z"
+            fill="url(#groom-crimson-silk)"
+            fillOpacity="0.88"
+            stroke="#fae095"
+            strokeWidth="1"
+          />
+          <path
+            d="M54 58 L69 78 M60 59 L77 84 M57 72 L73 66 M65 84 L81 78"
+            fill="none"
+            stroke="#fae095"
+            strokeOpacity="0.72"
+            strokeWidth="0.9"
           />
           {/* Marigold & Rose Garland */}
           <path
@@ -246,13 +261,32 @@ export function GroomOnHorse() {
             />
           </g>
 
-          {/* Sculpted Pink-and-Gold Patterned Sherwani with Teal-Green Sash */}
+          {/* Curved Ceremonial Silver Talwar Sword Over Shoulder */}
           <path
-            d="M112 60 Q125 56 138 62 L141 106 Q123 111 108 103 Z"
-            fill="url(#groom-rani-silk)"
-            stroke="#fae095"
-            strokeWidth="1.1"
+            d="M126 83 Q142 64 152 44 Q146 66 131 86 Z"
+            fill="#eef2f6"
+            stroke="#9da7b4"
+            strokeWidth="0.85"
           />
+          <path d="M124 85 L129 81" stroke="#fae095" strokeWidth="2.4" strokeLinecap="round" />
+
+          {/* Sculpted Pearl-Ivory Gold-Dotted Brocade Sherwani with Emerald Sash */}
+          <path
+            d="M112 60 Q125 56 138 62 L143 110 Q124 115 107 106 Z"
+            fill="url(#groom-ivory-silk)"
+            stroke="#fae095"
+            strokeWidth="1.2"
+          />
+          {[
+            [118, 76],
+            [130, 74],
+            [115, 90],
+            [128, 88],
+            [136, 98],
+            [121, 102],
+          ].map(([dx, dy], i) => (
+            <circle key={i} cx={dx} cy={dy} r="1.2" fill="#c6963a" />
+          ))}
           {/* Gold Zari Collar & Vertical Placket */}
           <path
             d="M114 62 Q122 76 116 104"
@@ -298,13 +332,19 @@ export function GroomOnHorse() {
             />
             <g style={{ ...jt(123, 82), animation: "groomForearmWave 2.8s ease-in-out infinite" }}>
               <path
-                d="M123 82 L108 74"
+                d="M123 82 L108 69"
                 fill="none"
                 stroke="#fffcf6"
                 strokeWidth="6.2"
                 strokeLinecap="round"
               />
-              <ShapedHand x={107} y={73} rotate={-35} fill="#e3a77b" />
+              <ShapedHand x={107} y={67} rotate={-35} fill="#e3a77b" />
+              {/* Sacred Pink Lotus Flower in Groom's Right Hand */}
+              <g transform="translate(104, 57)">
+                <line x1="2" y1="9" x2="2" y2="3" stroke="#227a56" strokeWidth="1.5" strokeLinecap="round" />
+                <path d="M2 5 C-3 2 -3 -4 2 -5 C7 -4 7 2 2 5 Z" fill="#e95884" stroke="#fae095" strokeWidth="0.6" />
+                <path d="M2 5 C-5 4 -6 -1 -1 -2 M2 5 C9 4 10 -1 5 -2" fill="#f58dad" stroke="#fae095" strokeWidth="0.5" />
+              </g>
             </g>
           </g>
 
@@ -314,16 +354,16 @@ export function GroomOnHorse() {
               cx={122}
               cy={47}
               skinId="groom-skin"
-              beard="mustache"
+              beard="full-beard"
               laughing={false}
             />
 
-            {/* Royal Crimson & Zari Safa */}
+            {/* Royal Antique-Gold Zari Pagdi Turban */}
             <path
               d="M111 42 Q112 26 127 27 Q137 30 135 44 Q124 45 111 42 Z"
-              fill="url(#groom-crimson-silk)"
-              stroke="#fae095"
-              strokeWidth="1.2"
+              fill="url(#groom-gold-zari)"
+              stroke="#784f12"
+              strokeWidth="1.15"
             />
             <path
               d="M113 38 Q124 33 134 40"

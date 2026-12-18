@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowDownRight, CalendarPlus, Check, RotateCcw } from "lucide-react";
+import { ArrowDownRight, CalendarPlus, Check } from "lucide-react";
 import { WEDDING_CONFIG } from "@/data/wedding";
 import { RoyalCornerOrnament } from "@/components/ornaments/PalaceArch";
 import { RoyalDivider } from "@/components/ornaments/RoyalDivider";
@@ -13,7 +13,7 @@ import { downloadWeddingIcs } from "@/lib/calendar";
 
 interface PatrikaBroadsheetProps {
   isOpen: boolean;
-  onReplay: () => void;
+  onReplay?: () => void;
 }
 
 /**
@@ -22,7 +22,6 @@ interface PatrikaBroadsheetProps {
  */
 export function PatrikaBroadsheet({
   isOpen,
-  onReplay,
 }: PatrikaBroadsheetProps) {
   const { couple, invitation } = WEDDING_CONFIG;
   const [calendarSaved, setCalendarSaved] = useState(false);
@@ -198,15 +197,6 @@ export function PatrikaBroadsheet({
           >
             <span>Proceed to RSVP</span>
             <ArrowDownRight className="h-3.5 w-3.5" />
-          </button>
-
-          <button
-            type="button"
-            onClick={onReplay}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#c6963a]/40 bg-transparent px-3.5 py-2 text-xs font-medium text-[#6b3946] transition-colors hover:border-[#c6963a] hover:text-[#360918]"
-          >
-            <RotateCcw className="h-3.5 w-3.5" />
-            <span>Close &amp; Replay</span>
           </button>
         </div>
       </div>

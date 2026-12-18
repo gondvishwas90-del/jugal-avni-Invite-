@@ -17,6 +17,109 @@ const P = {
 const STAGE_ASPECT = 1.7768331562167907;
 const ASSET_BASE = "/images/royal-gateway";
 
+function MiniVelvetScrollName({
+  name,
+  left,
+  opening,
+  reduced,
+}: {
+  name: string;
+  left: string;
+  opening: boolean;
+  reduced: boolean | null;
+}) {
+  const unrollTransition = reduced
+    ? { duration: 0.25 }
+    : { duration: 1.15, delay: 0.22, ease: [0.22, 1, 0.36, 1] as const };
+
+  return (
+    <AnimatePresence>
+      {!opening && (
+        <motion.div
+          aria-hidden="true"
+          className="pointer-events-none absolute z-10 [container-type:inline-size]"
+          style={{
+            left,
+            top: "74.5%",
+            width: "12.0%",
+            height: "15.5%",
+          }}
+          initial={reduced ? { opacity: 1 } : { opacity: 0, scale: 0.94 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0, scale: 0.96 }}
+          transition={{
+            duration: opening ? 0.18 : 0.45,
+            delay: opening ? 0 : 0.15,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+        >
+          {/* Layer 1: Crimson Velvet Body Unrolling Smoothly From Top Rod */}
+          <motion.div
+            className="absolute inset-x-0"
+            style={{ top: "17%", height: "63.6%" }}
+            initial={
+              reduced
+                ? { clipPath: "inset(0px 0px 0% 0px)" }
+                : { clipPath: "inset(0px 0px 100% 0px)" }
+            }
+            animate={{ clipPath: "inset(0px 0px 0% 0px)" }}
+            transition={unrollTransition}
+          >
+            <img
+              src={`${ASSET_BASE}/mini-scroll-body.webp`}
+              alt=""
+              draggable={false}
+              className="h-full w-full object-fill select-none drop-shadow-[0_6px_14px_rgba(12,4,2,0.55)]"
+            />
+          </motion.div>
+
+          {/* Layer 2: Couple Name Appearing on Opened Velvet Canvas */}
+          <motion.div
+            className="absolute inset-x-0 z-10 flex items-center justify-center px-[18%] text-center"
+            style={{ top: "17%", height: "63.6%" }}
+            initial={reduced ? { opacity: 1 } : { opacity: 0, y: -4, scale: 0.94 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={
+              reduced
+                ? { duration: 0.2 }
+                : { duration: 0.55, delay: 0.72, ease: [0.22, 1, 0.36, 1] }
+            }
+          >
+            <p className="font-calligraphy text-[22cqw] leading-none text-white [text-shadow:0_2px_4px_rgba(40,4,10,0.85),0_4px_12px_rgba(24,2,6,0.75)]">
+              {name}
+            </p>
+          </motion.div>
+
+          {/* Layer 3: Upper Carved Golden Rod, Crown Embroidery & Mini Silk Tassels */}
+          <img
+            src={`${ASSET_BASE}/mini-scroll-top.webp`}
+            alt=""
+            draggable={false}
+            style={{ top: "-3%", height: "64.7%" }}
+            className="pointer-events-none absolute inset-x-0 z-20 w-full object-fill select-none drop-shadow-[0_6px_14px_rgba(12,4,2,0.55)]"
+          />
+
+          {/* Layer 4: Lower Golden Rod & Lotus Finial Unrolling in Lockstep */}
+          <motion.div
+            className="pointer-events-none absolute inset-x-0 z-30"
+            style={{ top: "64.3%", height: "37.7%" }}
+            initial={reduced ? { y: "0%", rotate: 0 } : { y: "-140%", rotate: -1 }}
+            animate={{ y: "0%", rotate: 0 }}
+            transition={unrollTransition}
+          >
+            <img
+              src={`${ASSET_BASE}/mini-scroll-bottom.webp`}
+              alt=""
+              draggable={false}
+              className="h-full w-full object-fill select-none drop-shadow-[0_8px_16px_rgba(12,4,2,0.6)]"
+            />
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+
 export function RoyalGatewayPreloader() {
   const reduced = useReducedMotion();
   const [opening, setOpening] = useState(false);
@@ -222,61 +325,19 @@ export function RoyalGatewayPreloader() {
               )}
             </AnimatePresence>
 
-            {/* First Box (Lower-Left Floral Wall Panel): "Jugal" */}
-            <AnimatePresence>
-              {!opening && (
-                <motion.div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute z-10 flex items-center justify-center text-center [container-type:inline-size]"
-                  style={{
-                    left: "27.0%",
-                    top: "74.5%",
-                    width: "12.0%",
-                    height: "15.5%",
-                  }}
-                  initial={reduced ? { opacity: 1 } : { opacity: 0, scale: 0.92 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{
-                    duration: opening ? 0.18 : 0.75,
-                    delay: opening ? 0 : 0.25,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                >
-                  <p className="font-calligraphy px-[2cqw] text-[29cqw] leading-none text-white [text-shadow:0_2px_4px_rgba(12,4,2,0.98),0_4px_14px_rgba(12,4,2,0.95)]">
-                    Jugal
-                  </p>
-                </motion.div>
-              )}
-            </AnimatePresence>
-
-            {/* Second Box (Lower-Right Floral Wall Panel): "Avni" with Distinct Capital "A" */}
-            <AnimatePresence>
-              {!opening && (
-                <motion.div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute z-10 flex items-center justify-center text-center [container-type:inline-size]"
-                  style={{
-                    left: "61.0%",
-                    top: "74.5%",
-                    width: "12.0%",
-                    height: "15.5%",
-                  }}
-                  initial={reduced ? { opacity: 1 } : { opacity: 0, scale: 0.92 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{
-                    duration: opening ? 0.18 : 0.75,
-                    delay: opening ? 0 : 0.25,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                >
-                  <p className="font-calligraphy px-[2cqw] text-[29cqw] leading-none text-white [text-shadow:0_2px_4px_rgba(12,4,2,0.98),0_4px_14px_rgba(12,4,2,0.95)]">
-                    Avni
-                  </p>
-                </motion.div>
-              )}
-            </AnimatePresence>
+            {/* First & Second Floral Boxes: Auto-Unrolling Mini Royal Crimson Velvet Scrolls ("Jugal" & "Avni") */}
+            <MiniVelvetScrollName
+              name="Jugal"
+              left="27.0%"
+              opening={opening}
+              reduced={reduced}
+            />
+            <MiniVelvetScrollName
+              name="Avni"
+              left="61.0%"
+              opening={opening}
+              reduced={reduced}
+            />
 
             {/* Doorway Center Tap-to-Open Cue */}
             <AnimatePresence>

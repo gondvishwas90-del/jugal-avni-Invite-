@@ -1,13 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { motion } from "framer-motion";
-import { ArrowDown } from "lucide-react";
 import { WEDDING_CONFIG } from "@/data/wedding";
-import { MusicToggleButton } from "@/components/layout/MusicProvider";
 import { MandalaPattern } from "@/components/ornaments/MandalaPattern";
 import { RoyalDivider } from "@/components/ornaments/RoyalDivider";
 import {
@@ -26,13 +23,6 @@ export function HeroSection() {
   const heroRef = useRef<HTMLElement | null>(null);
 
   const { couple, hero, invitation } = WEDDING_CONFIG;
-
-  const handleExploreClick = useCallback(() => {
-    const target = document.getElementById("invitation");
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth" });
-    }
-  }, []);
 
   useEffect(() => {
     const root = heroRef.current;
@@ -100,8 +90,6 @@ export function HeroSection() {
             "[data-hero-names]",
             "[data-hero-heading]",
             "[data-hero-divider]",
-            "[data-hero-meta]",
-            "[data-hero-actions]",
           ],
           {
             opacity: 0,
@@ -338,56 +326,6 @@ export function HeroSection() {
 
         <div data-hero-divider className="my-3 w-full sm:my-3.5">
           <RoyalDivider light />
-        </div>
-
-        {/* Engraved Wedding Dates & Venue (Editorial Letterpress Format) */}
-        <div
-          data-hero-meta
-          className="flex flex-col items-center gap-1 border-y border-[#e8cb83]/45 bg-[#131e38]/55 px-5 py-2 backdrop-blur-sm sm:flex-row sm:gap-5 sm:px-9"
-        >
-          <span className="font-[family-name:var(--font-display-royal)] text-[11px] font-semibold tracking-[0.22em] text-[#fae4a6] uppercase sm:text-xs">
-            {hero.datesLabel}
-          </span>
-          <span
-            aria-hidden="true"
-            className="hidden h-1.5 w-1.5 rotate-45 bg-[#e8cb83] sm:inline-block"
-          />
-          <span className="font-[family-name:var(--font-display-royal)] text-[11px] font-medium tracking-[0.18em] text-[#fdf9f3]/90 uppercase sm:text-xs">
-            {hero.locationLabel}
-          </span>
-        </div>
-
-        {/* Interactive Actions: Explore Invitation + Music ON/OFF */}
-        <div
-          data-hero-actions
-          className="mt-4 flex flex-wrap items-center justify-center gap-3 sm:mt-5 sm:gap-3.5"
-        >
-          <motion.button
-            type="button"
-            onClick={handleExploreClick}
-            whileHover={{ y: -2, scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            transition={{ type: "spring", stiffness: 360, damping: 22 }}
-            className="group relative inline-flex cursor-pointer items-center gap-2.5 overflow-hidden border border-[#e8cb83] bg-gradient-to-r from-[#7e1131] via-[#a81a44] to-[#7e1131] px-6 py-3 text-xs font-semibold tracking-[0.2em] text-[#fdf9f3] uppercase shadow-[0_14px_30px_rgba(10,14,28,0.45)] transition-colors hover:border-[#fae4a6] sm:px-7"
-          >
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-[3px] border border-[#f2d694]/35"
-            />
-            <span className="relative z-10">Explore Invitation</span>
-            <ArrowDown className="relative z-10 h-4 w-4 text-[#f2d694] transition-transform duration-300 group-hover:translate-y-0.5" />
-          </motion.button>
-
-          <motion.div
-            whileHover={{ y: -1.5 }}
-            whileTap={{ scale: 0.98 }}
-            transition={{ type: "spring", stiffness: 380, damping: 24 }}
-          >
-            <MusicToggleButton
-              variant="hero"
-              className="rounded-none border-[#e8cb83]/60 bg-[#131e38]/65 px-4 py-2.5 tracking-[0.12em] uppercase shadow-sm"
-            />
-          </motion.div>
         </div>
       </div>
 
