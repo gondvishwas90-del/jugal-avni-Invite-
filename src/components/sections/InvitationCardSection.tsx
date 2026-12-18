@@ -30,7 +30,10 @@ export function InvitationCardSection() {
 
     const ctx = gsap.context(() => {
       if (prefersReduced) {
-        gsap.set("[data-patrika-doors]", { autoAlpha: 0 });
+        gsap.set("[data-patrika-cover-ui]", { opacity: 0 });
+        gsap.set(["[data-patrika-sheen]", "[data-patrika-veil]"], { opacity: 0 });
+        gsap.set("[data-door-left]", { rotationY: -105 });
+        gsap.set("[data-door-right]", { rotationY: 105 });
         gsap.set("[data-patrika-inner]", { opacity: 1 });
         return;
       }
@@ -96,11 +99,6 @@ export function InvitationCardSection() {
           "[data-patrika-inner]",
           { opacity: 1, duration: 0.38, ease: "power2.out" },
           0.46
-        )
-        .to(
-          "[data-patrika-doors]",
-          { autoAlpha: 0, duration: 0.32, ease: "power1.out" },
-          0.72
         );
 
       ScrollTrigger.create({

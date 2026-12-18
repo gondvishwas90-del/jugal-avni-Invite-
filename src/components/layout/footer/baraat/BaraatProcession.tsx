@@ -1,8 +1,15 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { useEffect, useRef } from "react";
 import "./baraat.css";
-import { BARAAT_RIG, type RigBox, type TwoJointRig } from "./baraatRigData";
+import {
+  BARAAT_RIG,
+  type RigBox,
+  type SingleArmRig,
+  type TwoJointArmRig,
+  type TwoJointRig,
+} from "./baraatRigData";
 
 const RIG_BASE = "/images/footer/baraat-rig";
 
@@ -116,7 +123,115 @@ function TwoJointLeg({
   );
 }
 
-/** Reusable Rigged Walker / Dancer Actor */
+/**
+ * Single-pivot forearm/hand sprite anchored inside the moving upper-body layer.
+ */
+function SingleArmSprite({
+  rig,
+  originX,
+  originY,
+  sc,
+  animation,
+}: {
+  rig: SingleArmRig;
+  originX: number;
+  originY: number;
+  sc: number;
+  animation: string;
+}) {
+  const { part, px: pivotX, py: pivotY } = rig;
+  return (
+    <img
+      src={`${RIG_BASE}/${part.file}`}
+      alt=""
+      width={Math.round(part.w * 0.72)}
+      height={Math.round(part.h * 0.72)}
+      draggable={false}
+      style={{
+        left: `${px(part.x - originX, sc)}px`,
+        top: `${px(part.y - originY, sc)}px`,
+        width: `${px(part.w, sc)}px`,
+        height: `${px(part.h, sc)}px`,
+        transformOrigin: `${px(pivotX - part.x, sc)}px ${px(pivotY - part.y, sc)}px`,
+        animation,
+      }}
+      className="pointer-events-none absolute max-w-none select-none will-change-transform"
+    />
+  );
+}
+
+/**
+ * Nested 2-joint articulated dancing arm with ball-and-socket shoulder (sx, sy)
+ * and elbow (ex, ey) pivots inside the moving torso layer.
+ */
+function TwoJointArm({
+  rig,
+  originX,
+  originY,
+  sc,
+  shoulderAnim,
+  elbowAnim,
+}: {
+  rig: TwoJointArmRig;
+  originX: number;
+  originY: number;
+  sc: number;
+  shoulderAnim: string;
+  elbowAnim: string;
+}) {
+  const { upper, lower, sx, sy, ex, ey } = rig;
+  const boxLeft = Math.min(upper.x, lower.x);
+  const boxTop = Math.min(upper.y, lower.y);
+  const boxW = Math.max(upper.x + upper.w, lower.x + lower.w) - boxLeft;
+  const boxH = Math.max(upper.y + upper.h, lower.y + lower.h) - boxTop;
+
+  return (
+    <div
+      className="pointer-events-none absolute will-change-transform"
+      style={{
+        left: `${px(boxLeft - originX, sc)}px`,
+        top: `${px(boxTop - originY, sc)}px`,
+        width: `${px(boxW, sc)}px`,
+        height: `${px(boxH, sc)}px`,
+        transformOrigin: `${px(sx - boxLeft, sc)}px ${px(sy - boxTop, sc)}px`,
+        animation: shoulderAnim,
+      }}
+    >
+      <img
+        src={`${RIG_BASE}/${upper.file}`}
+        alt=""
+        width={Math.round(upper.w * 0.72)}
+        height={Math.round(upper.h * 0.72)}
+        draggable={false}
+        style={{
+          left: `${px(upper.x - boxLeft, sc)}px`,
+          top: `${px(upper.y - boxTop, sc)}px`,
+          width: `${px(upper.w, sc)}px`,
+          height: `${px(upper.h, sc)}px`,
+        }}
+        className="pointer-events-none absolute max-w-none select-none"
+      />
+      <img
+        src={`${RIG_BASE}/${lower.file}`}
+        alt=""
+        width={Math.round(lower.w * 0.72)}
+        height={Math.round(lower.h * 0.72)}
+        draggable={false}
+        style={{
+          left: `${px(lower.x - boxLeft, sc)}px`,
+          top: `${px(lower.y - boxTop, sc)}px`,
+          width: `${px(lower.w, sc)}px`,
+          height: `${px(lower.h, sc)}px`,
+          transformOrigin: `${px(ex - lower.x, sc)}px ${px(ey - lower.y, sc)}px`,
+          animation: elbowAnim,
+        }}
+        className="pointer-events-none absolute max-w-none select-none will-change-transform"
+      />
+    </div>
+  );
+}
+
+/** Reusable Rigged Walker / Dancer Actor (with articulated upper-body hands welded to torso bounce) */
 function RiggedWalkerActor({
   rig,
   soleY,
@@ -124,6 +239,8 @@ function RiggedWalkerActor({
   dur = "1.05s",
   phase = 0,
   upperAnim,
+  armBack,
+  armFront,
   alt,
 }: {
   rig: { upper: RigBox; legL: TwoJointRig; legR: TwoJointRig };
@@ -132,6 +249,8 @@ function RiggedWalkerActor({
   dur?: string;
   phase?: number;
   upperAnim: string;
+  armBack?: ReactNode;
+  armFront?: ReactNode;
   alt: string;
 }) {
   const half = parseFloat(dur) * 0.5;
@@ -159,25 +278,38 @@ function RiggedWalkerActor({
         hipAnim={`rigHipWalk ${dur} linear ${phase}s infinite`}
         kneeAnim={`rigKneeWalk ${dur} linear ${phase}s infinite`}
       />
-      <SpriteImg
-        part={rig.upper}
-        originX={rig.upper.x}
-        originY={rig.upper.y}
-        sc={sc}
-        animation={upperAnim}
-        alt={alt}
-      />
+      <div
+        className="pointer-events-none absolute left-0 top-0 will-change-transform"
+        style={{
+          width: `${px(rig.upper.w, sc)}px`,
+          height: `${px(rig.upper.h, sc)}px`,
+          transformOrigin: "50% 60%",
+          animation: upperAnim,
+        }}
+      >
+        {armBack}
+        <SpriteImg
+          part={rig.upper}
+          originX={rig.upper.x}
+          originY={rig.upper.y}
+          sc={sc}
+          alt={alt}
+        />
+        {armFront}
+      </div>
     </div>
   );
 }
 
-/** Reusable Rigged Skirt-Wearing Maiden Actor (walking ankles & bare/payal feet) */
+/** Reusable Rigged Skirt-Wearing Maiden Actor (walking ankles & articulated dancing hands) */
 function RiggedMaidenActor({
   rig,
   soleY,
   sc,
   phase = 0,
   upperAnim = "baraatMarchStep 1.05s ease-in-out infinite",
+  armBack,
+  armFront,
   alt,
 }: {
   rig: { upper: RigBox; footL: RigBox; footR: RigBox };
@@ -185,6 +317,8 @@ function RiggedMaidenActor({
   sc: number;
   phase?: number;
   upperAnim?: string;
+  armBack?: ReactNode;
+  armFront?: ReactNode;
   alt: string;
 }) {
   return (
@@ -209,14 +343,25 @@ function RiggedMaidenActor({
         sc={sc}
         animation={`rigFootStep 1.05s ease-in-out ${phase}s infinite`}
       />
-      <SpriteImg
-        part={rig.upper}
-        originX={rig.upper.x}
-        originY={rig.upper.y}
-        sc={sc}
-        animation={upperAnim}
-        alt={alt}
-      />
+      <div
+        className="pointer-events-none absolute left-0 top-0 will-change-transform"
+        style={{
+          width: `${px(rig.upper.w, sc)}px`,
+          height: `${px(rig.upper.h, sc)}px`,
+          transformOrigin: "50% 60%",
+          animation: upperAnim,
+        }}
+      >
+        {armBack}
+        <SpriteImg
+          part={rig.upper}
+          originX={rig.upper.x}
+          originY={rig.upper.y}
+          sc={sc}
+          alt={alt}
+        />
+        {armFront}
+      </div>
     </div>
   );
 }
@@ -263,7 +408,7 @@ function RiggedGroomOnHorse() {
         originY={upper.y}
         sc={sc}
         hipAnim={`rigHorseHindHip ${dur} linear -0.94s infinite`}
-        kneeAnim={`rigHorseHindHock ${dur} linear -0.94s infinite`}
+        kneeAnim={`rigHorseRaisedHock ${dur} linear -0.94s infinite`}
       />
       <SpriteImg
         part={upper}
@@ -362,6 +507,24 @@ function BaraatCastTrack({ trackKey }: { trackKey: string }) {
           sc={0.3002}
           phase={-0.28}
           upperAnim="dholBounce 0.525s ease-in-out -0.2s infinite"
+          armFront={
+            <>
+              <SingleArmSprite
+                rig={BARAAT_RIG.dhol.armR}
+                originX={BARAAT_RIG.dhol.upper.x}
+                originY={BARAAT_RIG.dhol.upper.y}
+                sc={0.3002}
+                animation="rigDholStick 1.05s ease-in-out -0.2s infinite"
+              />
+              <SingleArmSprite
+                rig={BARAAT_RIG.dhol.armL}
+                originX={BARAAT_RIG.dhol.upper.x}
+                originY={BARAAT_RIG.dhol.upper.y}
+                sc={0.3002}
+                animation="rigDholLeftTap 1.05s ease-in-out -0.2s infinite"
+              />
+            </>
+          }
           alt="Dhol drummer in emerald jama"
         />
       </div>
@@ -374,6 +537,24 @@ function BaraatCastTrack({ trackKey }: { trackKey: string }) {
           sc={0.3893}
           phase={-0.42}
           upperAnim="dholBounce 0.55s ease-in-out -0.35s infinite"
+          armBack={
+            <SingleArmSprite
+              rig={BARAAT_RIG.manjira.armR}
+              originX={BARAAT_RIG.manjira.upper.x}
+              originY={BARAAT_RIG.manjira.upper.y}
+              sc={0.3893}
+              animation="rigCymbalFar 0.92s ease-in-out -0.35s infinite"
+            />
+          }
+          armFront={
+            <SingleArmSprite
+              rig={BARAAT_RIG.manjira.armL}
+              originX={BARAAT_RIG.manjira.upper.x}
+              originY={BARAAT_RIG.manjira.upper.y}
+              sc={0.3893}
+              animation="rigCymbalNear 0.92s ease-in-out -0.35s infinite"
+            />
+          }
           alt="Manjira cymbal musician"
         />
       </div>
@@ -386,6 +567,26 @@ function BaraatCastTrack({ trackKey }: { trackKey: string }) {
           sc={0.279}
           phase={-0.15}
           upperAnim="baraatDancerBounce 0.95s ease-in-out -0.15s infinite"
+          armFront={
+            <>
+              <TwoJointArm
+                rig={BARAAT_RIG.dancerPink.armL}
+                originX={BARAAT_RIG.dancerPink.upper.x}
+                originY={BARAAT_RIG.dancerPink.upper.y}
+                sc={0.279}
+                shoulderAnim="rigBhangraShoulderL 0.95s ease-in-out -0.15s infinite"
+                elbowAnim="rigBhangraElbowL 0.95s ease-in-out -0.15s infinite"
+              />
+              <TwoJointArm
+                rig={BARAAT_RIG.dancerPink.armR}
+                originX={BARAAT_RIG.dancerPink.upper.x}
+                originY={BARAAT_RIG.dancerPink.upper.y}
+                sc={0.279}
+                shoulderAnim="rigBhangraShoulderR 0.95s ease-in-out -0.15s infinite"
+                elbowAnim="rigBhangraElbowR 0.95s ease-in-out -0.15s infinite"
+              />
+            </>
+          }
           alt="Dancing Rajasthani barati in rani-pink jama"
         />
       </div>
@@ -398,6 +599,24 @@ function BaraatCastTrack({ trackKey }: { trackKey: string }) {
           sc={0.3895}
           phase={-0.32}
           upperAnim="baraatDancerBounce 1.05s ease-in-out -0.3s infinite"
+          armFront={
+            <>
+              <SingleArmSprite
+                rig={BARAAT_RIG.dancerSaffron.armL}
+                originX={BARAAT_RIG.dancerSaffron.upper.x}
+                originY={BARAAT_RIG.dancerSaffron.upper.y}
+                sc={0.3895}
+                animation="rigVeilSway 1.05s ease-in-out -0.3s infinite"
+              />
+              <SingleArmSprite
+                rig={BARAAT_RIG.dancerSaffron.armR}
+                originX={BARAAT_RIG.dancerSaffron.upper.x}
+                originY={BARAAT_RIG.dancerSaffron.upper.y}
+                sc={0.3895}
+                animation="rigMudraWave 1.05s ease-in-out -0.15s infinite"
+              />
+            </>
+          }
           alt="Dancing family guest in saffron-crimson Bandhani lehenga"
         />
       </div>
@@ -410,6 +629,24 @@ function BaraatCastTrack({ trackKey }: { trackKey: string }) {
           sc={0.2745}
           phase={-0.5}
           upperAnim="baraatDancerBounce 0.98s ease-in-out -0.5s infinite"
+          armBack={
+            <SingleArmSprite
+              rig={BARAAT_RIG.dancerTeal.armR}
+              originX={BARAAT_RIG.dancerTeal.upper.x}
+              originY={BARAAT_RIG.dancerTeal.upper.y}
+              sc={0.2745}
+              animation="rigClapFar 0.98s ease-in-out -0.5s infinite"
+            />
+          }
+          armFront={
+            <SingleArmSprite
+              rig={BARAAT_RIG.dancerTeal.armL}
+              originX={BARAAT_RIG.dancerTeal.upper.x}
+              originY={BARAAT_RIG.dancerTeal.upper.y}
+              sc={0.2745}
+              animation="rigClapNear 0.98s ease-in-out -0.5s infinite"
+            />
+          }
           alt="Clapping barati in deep teal brocade jama"
         />
       </div>
@@ -422,6 +659,24 @@ function BaraatCastTrack({ trackKey }: { trackKey: string }) {
           sc={0.3885}
           phase={-0.65}
           upperAnim="baraatDancerBounce 1.02s ease-in-out -0.6s infinite"
+          armBack={
+            <SingleArmSprite
+              rig={BARAAT_RIG.dancerEmeraldF.armR}
+              originX={BARAAT_RIG.dancerEmeraldF.upper.x}
+              originY={BARAAT_RIG.dancerEmeraldF.upper.y}
+              sc={0.3885}
+              animation="rigClapFar 1.02s ease-in-out -0.6s infinite"
+            />
+          }
+          armFront={
+            <SingleArmSprite
+              rig={BARAAT_RIG.dancerEmeraldF.armL}
+              originX={BARAAT_RIG.dancerEmeraldF.upper.x}
+              originY={BARAAT_RIG.dancerEmeraldF.upper.y}
+              sc={0.3885}
+              animation="rigClapNear 1.02s ease-in-out -0.6s infinite"
+            />
+          }
           alt="Clapping female wedding guest in peacock-teal lehenga"
         />
       </div>
@@ -434,6 +689,24 @@ function BaraatCastTrack({ trackKey }: { trackKey: string }) {
           sc={0.2712}
           phase={-0.25}
           upperAnim="baraatDancerBounce 0.92s ease-in-out -0.25s infinite"
+          armFront={
+            <>
+              <SingleArmSprite
+                rig={BARAAT_RIG.dancerBlue.armR}
+                originX={BARAAT_RIG.dancerBlue.upper.x}
+                originY={BARAAT_RIG.dancerBlue.upper.y}
+                sc={0.2712}
+                animation="rigRumalWave 0.92s ease-in-out -0.25s infinite"
+              />
+              <SingleArmSprite
+                rig={BARAAT_RIG.dancerBlue.armL}
+                originX={BARAAT_RIG.dancerBlue.upper.x}
+                originY={BARAAT_RIG.dancerBlue.upper.y}
+                sc={0.2712}
+                animation="rigGestureWave 0.92s ease-in-out -0.1s infinite"
+              />
+            </>
+          }
           alt="Barati waving embroidered crimson rumal in cobalt-blue jama"
         />
       </div>
@@ -446,6 +719,16 @@ function BaraatCastTrack({ trackKey }: { trackKey: string }) {
           sc={0.2984}
           phase={-0.18}
           upperAnim="baraatMarchStep 1.05s ease-in-out -0.18s infinite"
+          armFront={
+            <TwoJointArm
+              rig={BARAAT_RIG.escort.armR}
+              originX={BARAAT_RIG.escort.upper.x}
+              originY={BARAAT_RIG.escort.upper.y}
+              sc={0.2984}
+              shoulderAnim="rigCheerShoulder 1.05s ease-in-out -0.18s infinite"
+              elbowAnim="rigCheerElbow 1.05s ease-in-out -0.18s infinite"
+            />
+          }
           alt="Celebrating bearded wedding escort"
         />
       </div>

@@ -216,83 +216,83 @@ export const BARAAT_RIG = {
       "x": 656,
       "y": 72,
       "w": 482,
-      "h": 438
+      "h": 434
     },
     "legFL": {
       "upper": {
         "file": "horse-leg-fl-u.webp",
-        "x": 737,
-        "y": 440,
+        "x": 741,
+        "y": 450,
         "w": 62,
-        "h": 127
+        "h": 119
       },
       "lower": {
         "file": "horse-leg-fl-l.webp",
         "x": 724,
-        "y": 524,
-        "w": 59,
-        "h": 108
+        "y": 522,
+        "w": 60,
+        "h": 110
       },
       "kneeY": 545,
-      "hipX": 771.7,
+      "hipX": 778.1,
       "kneeX": 765.3
     },
     "legFR": {
       "upper": {
         "file": "horse-leg-fr-u.webp",
         "x": 791,
-        "y": 455,
-        "w": 88,
-        "h": 115
+        "y": 458,
+        "w": 65,
+        "h": 114
       },
       "lower": {
         "file": "horse-leg-fr-l.webp",
         "x": 811,
-        "y": 527,
+        "y": 525,
         "w": 41,
-        "h": 107
+        "h": 109
       },
       "kneeY": 548,
-      "hipX": 831.8,
+      "hipX": 815.4,
       "kneeX": 831.9
     },
     "legHR": {
       "upper": {
         "file": "horse-leg-hr-u.webp",
-        "x": 936,
-        "y": 446,
-        "w": 83,
-        "h": 80
+        "x": 918,
+        "y": 428,
+        "w": 101,
+        "h": 84
       },
       "lower": {
         "file": "horse-leg-hr-l.webp",
         "x": 928,
-        "y": 468,
+        "y": 483,
         "w": 91,
-        "h": 118
+        "h": 103
       },
-      "kneeY": 498,
-      "hipX": 974.3,
-      "kneeX": 992.0
+      "kneeY": 497,
+      "hipX": 968.3,
+      "kneeX": 996
     },
     "legHL": {
       "upper": {
         "file": "horse-leg-hl-u.webp",
-        "x": 1012,
+        "x": 1008,
         "y": 428,
-        "w": 86,
-        "h": 79
+        "w": 90,
+        "h": 63
       },
       "lower": {
         "file": "horse-leg-hl-l.webp",
-        "x": 1012,
-        "y": 447,
-        "w": 88,
-        "h": 172
+        "x": 1033,
+        "y": 462,
+        "w": 67,
+        "h": 157
       },
       "kneeY": 476,
-      "hipX": 1039.2,
-      "kneeX": 1078.0
+      "hipX": 1035.6,
+      "kneeX": 1080
     }
   },
   "chhatri": {
@@ -643,8 +643,8 @@ export const BARAAT_RIG = {
         "file": "dancer-teal-arm-r.webp",
         "x": 536,
         "y": 229,
-        "w": 65,
-        "h": 80
+        "w": 74,
+        "h": 76
       },
       "px": 602,
       "py": 294
@@ -652,10 +652,10 @@ export const BARAAT_RIG = {
     "armL": {
       "part": {
         "file": "dancer-teal-arm-l.webp",
-        "x": 552,
-        "y": 235,
-        "w": 97,
-        "h": 110
+        "x": 548,
+        "y": 244,
+        "w": 103,
+        "h": 103
       },
       "px": 636,
       "py": 326
@@ -708,24 +708,15 @@ export const BARAAT_RIG = {
       "kneeX": 1209.6
     },
     "armR": {
-      "upper": {
-        "file": "dancer-blue-arm-r-u.webp",
-        "x": 1001,
-        "y": 72,
-        "w": 148,
-        "h": 209
-      },
-      "lower": {
-        "file": "dancer-blue-arm-r-l.webp",
+      "part": {
+        "file": "dancer-blue-arm-r.webp",
         "x": 898,
         "y": 56,
-        "w": 228,
-        "h": 199
+        "w": 255,
+        "h": 224
       },
-      "sx": 1066,
-      "sy": 270,
-      "ex": 1016,
-      "ey": 238
+      "px": 1066,
+      "py": 270
     },
     "armL": {
       "part": {
@@ -835,8 +826,8 @@ export const BARAAT_RIG = {
         "file": "manjira-arm-r.webp",
         "x": 579,
         "y": 268,
-        "w": 43,
-        "h": 47
+        "w": 60,
+        "h": 51
       },
       "px": 634,
       "py": 294

@@ -108,13 +108,13 @@
     transform: rotate(0deg);
   }
   30% {
-    transform: rotate(-6deg);
+    transform: rotate(-4deg);
   }
   55% {
-    transform: rotate(-18deg);
+    transform: rotate(-10deg);
   }
   80% {
-    transform: rotate(-2deg);
+    transform: rotate(-1deg);
   }
   100% {
     transform: rotate(0deg);
@@ -126,13 +126,13 @@
     transform: rotate(0deg) translate3d(0, 0, 0);
   }
   30% {
-    transform: rotate(-9deg) translate3d(0, -1px, 0);
+    transform: rotate(-8deg) translate3d(0, -1px, 0);
   }
   60% {
-    transform: rotate(6deg) translate3d(0, -2.5px, 0);
+    transform: rotate(5deg) translate3d(0, -2px, 0);
   }
   85% {
-    transform: rotate(9deg) translate3d(0, -0.5px, 0);
+    transform: rotate(8deg) translate3d(0, -0.5px, 0);
   }
   100% {
     transform: rotate(0deg) translate3d(0, 0, 0);
@@ -144,13 +144,31 @@
     transform: rotate(0deg);
   }
   30% {
-    transform: rotate(8deg);
+    transform: rotate(6deg);
   }
   60% {
-    transform: rotate(14deg);
+    transform: rotate(12deg);
   }
   85% {
     transform: rotate(2deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes rigHorseRaisedHock {
+  0% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(-8deg);
+  }
+  60% {
+    transform: rotate(-15deg);
+  }
+  85% {
+    transform: rotate(-3deg);
   }
   100% {
     transform: rotate(0deg);
@@ -730,6 +748,205 @@
   100% {
     transform: translate3d(-48px, 240px, 0) rotate(220deg);
     opacity: 0;
+  }
+}
+
+/* --- Articulated Baraat Dancing Hands, Clapping, Rumal & Percussion --- */
+@keyframes rigBhangraShoulderL {
+  0%, 100% {
+    transform: rotate(2deg) translate3d(0, 0, 0);
+  }
+  25% {
+    transform: rotate(-15deg) translate3d(0, -1.5px, 0);
+  }
+  50% {
+    transform: rotate(7deg) translate3d(0, 0.5px, 0);
+  }
+  75% {
+    transform: rotate(-11deg) translate3d(0, -1px, 0);
+  }
+}
+
+@keyframes rigBhangraElbowL {
+  0%, 100% {
+    transform: rotate(4deg);
+  }
+  25% {
+    transform: rotate(-17deg);
+  }
+  50% {
+    transform: rotate(11deg);
+  }
+  75% {
+    transform: rotate(-13deg);
+  }
+}
+
+@keyframes rigBhangraShoulderR {
+  0%, 100% {
+    transform: rotate(-2deg) translate3d(0, 0, 0);
+  }
+  25% {
+    transform: rotate(11deg) translate3d(0, -1px, 0);
+  }
+  50% {
+    transform: rotate(-7deg) translate3d(0, 0.5px, 0);
+  }
+  75% {
+    transform: rotate(16deg) translate3d(0, -1.5px, 0);
+  }
+}
+
+@keyframes rigBhangraElbowR {
+  0%, 100% {
+    transform: rotate(-4deg);
+  }
+  25% {
+    transform: rotate(13deg);
+  }
+  50% {
+    transform: rotate(-11deg);
+  }
+  75% {
+    transform: rotate(18deg);
+  }
+}
+
+@keyframes rigClapFar {
+  0%, 48%, 100% {
+    transform: rotate(0deg);
+  }
+  22% {
+    transform: rotate(13deg);
+  }
+  74% {
+    transform: rotate(11.5deg);
+  }
+}
+
+@keyframes rigClapNear {
+  0%, 48%, 100% {
+    transform: rotate(0deg);
+  }
+  22% {
+    transform: rotate(-12deg);
+  }
+  74% {
+    transform: rotate(-10.5deg);
+  }
+}
+
+@keyframes rigRumalWave {
+  0%, 100% {
+    transform: rotate(-3deg) translate3d(0, 0, 0);
+  }
+  28% {
+    transform: rotate(-15deg) translate3d(0, -1.8px, 0);
+  }
+  55% {
+    transform: rotate(9deg) translate3d(0, 0.6px, 0);
+  }
+  80% {
+    transform: rotate(-11deg) translate3d(0, -1px, 0);
+  }
+}
+
+@keyframes rigGestureWave {
+  0%, 100% {
+    transform: rotate(-4deg);
+  }
+  35% {
+    transform: rotate(13deg);
+  }
+  70% {
+    transform: rotate(-8deg);
+  }
+}
+
+@keyframes rigVeilSway {
+  0%, 100% {
+    transform: rotate(2deg);
+  }
+  50% {
+    transform: rotate(-7deg);
+  }
+}
+
+@keyframes rigMudraWave {
+  0%, 100% {
+    transform: rotate(8deg);
+  }
+  50% {
+    transform: rotate(-14deg);
+  }
+}
+
+@keyframes rigCymbalFar {
+  0%, 50%, 100% {
+    transform: rotate(-1deg);
+  }
+  24% {
+    transform: rotate(12deg);
+  }
+  76% {
+    transform: rotate(10deg);
+  }
+}
+
+@keyframes rigCymbalNear {
+  0%, 50%, 100% {
+    transform: rotate(1deg);
+  }
+  24% {
+    transform: rotate(-10deg);
+  }
+  76% {
+    transform: rotate(-9deg);
+  }
+}
+
+@keyframes rigDholStick {
+  0%, 100% {
+    transform: rotate(8deg);
+  }
+  24% {
+    transform: rotate(-17deg);
+  }
+  48% {
+    transform: rotate(5deg);
+  }
+  74% {
+    transform: rotate(-14deg);
+  }
+}
+
+@keyframes rigDholLeftTap {
+  0%, 100% {
+    transform: rotate(3deg);
+  }
+  35% {
+    transform: rotate(-9deg);
+  }
+  70% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes rigCheerShoulder {
+  0%, 100% {
+    transform: rotate(4deg);
+  }
+  50% {
+    transform: rotate(-13deg);
+  }
+}
+
+@keyframes rigCheerElbow {
+  0%, 100% {
+    transform: rotate(6deg);
+  }
+  50% {
+    transform: rotate(-16deg);
   }
 }
 
