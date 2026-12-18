@@ -52,11 +52,11 @@ export function InvitationCardSection() {
       const isDesktopWide = window.innerWidth >= 920;
       const doorSwingAngle = isDesktopWide ? 105 : 96;
 
-      // Opens cleanly after a 2-second beat upon scrolling into #invitation,
-      // then fades shutters completely out across all viewports (no lingering side flaps).
+      // Opens cleanly 1 second faster (1s delay) upon scrolling into #invitation
+      // while keeping the swung-open filigree gates visible beside the card.
       const doorTl = gsap.timeline({
         paused: true,
-        delay: 2,
+        delay: 1,
       });
 
       doorTl
