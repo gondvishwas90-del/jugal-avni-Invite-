@@ -42,7 +42,7 @@ export default function FlipDigitTile({
           animate={{ rotateX: 0, opacity: 1 }}
           exit={reduced ? { opacity: 0 } : { rotateX: 42, opacity: 0 }}
           transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-          className="rcd-font-caps select-none text-[64cqh] font-bold leading-none text-[#8c1536] [font-variant-numeric:lining-nums_tabular-nums] [text-shadow:0_1px_0_hsla(0,0%,100%,0.55)] will-change-transform"
+          className="rcd-font-caps select-none text-[64cqh] font-bold leading-none text-[#8b1d3b] [font-variant-numeric:lining-nums_tabular-nums] [text-shadow:0_1px_0_hsla(0,0%,100%,0.52)] will-change-transform"
           style={{ backfaceVisibility: "hidden", transformOrigin: "50% 53%" }}
         >
           {value}

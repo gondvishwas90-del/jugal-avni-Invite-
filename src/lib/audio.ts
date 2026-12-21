@@ -10,8 +10,13 @@ class RoyalAudioEngine {
   private droneOscillators: OscillatorNode[] = [];
   private chimeIntervalId: number | null = null;
   private htmlAudio: HTMLAudioElement | null = null;
+  private fadeRafId: number | null = null;
   private isPlaying = false;
   private stepIndex = 0;
+
+  private readonly targetVolume = 0.55;
+  private readonly startDelayMs = 2000;
+  private readonly fadeInDurationMs = 2000;
 
   // Raag Yaman inspired frequencies (Sa = D4 ~293.66Hz, Pa = A4, Ni = C#5, Ga = F#4, Ma# = G#4)
   private readonly melodyNotes = [
@@ -29,6 +34,50 @@ class RoyalAudioEngine {
     return this.isPlaying;
   }
 
+  private cancelFade(): void {
+    if (this.fadeRafId !== null) {
+      window.cancelAnimationFrame(this.fadeRafId);
+      this.fadeRafId = null;
+    }
+  }
+
+  private fadeInHtmlAudio(): void {
+    const audio = this.htmlAudio;
+    if (!audio) return;
+
+    this.cancelFade();
+    audio.volume = 0;
+    const startTime = performance.now();
+
+    const step = (now: number) => {
+      if (!this.isPlaying || this.htmlAudio !== audio || audio.paused) {
+        this.fadeRafId = null;
+        return;
+      }
+
+      const elapsed = now - startTime;
+      if (elapsed < this.startDelayMs) {
+        audio.volume = 0;
+        this.fadeRafId = window.requestAnimationFrame(step);
+        return;
+      }
+
+      const fadeElapsed = elapsed - this.startDelayMs;
+      const t = Math.min(1, Math.max(0, fadeElapsed / this.fadeInDurationMs));
+      // Smooth sine-in curve matching natural acoustic perceived loudness
+      const eased = 0.5 - 0.5 * Math.cos(Math.PI * t);
+      audio.volume = Math.min(this.targetVolume, this.targetVolume * eased);
+
+      if (t < 1) {
+        this.fadeRafId = window.requestAnimationFrame(step);
+      } else {
+        this.fadeRafId = null;
+      }
+    };
+
+    this.fadeRafId = window.requestAnimationFrame(step);
+  }
+
   public async start(externalTrackPath?: string | null): Promise<boolean> {
     if (typeof window === "undefined") return false;
     if (this.isPlaying) return true;
@@ -39,10 +88,11 @@ class RoyalAudioEngine {
           this.htmlAudio = new Audio(externalTrackPath);
           this.htmlAudio.preload = "auto";
           this.htmlAudio.loop = true;
-          this.htmlAudio.volume = 0.55;
         }
+        this.htmlAudio.volume = 0;
         await this.htmlAudio.play();
         this.isPlaying = true;
+        this.fadeInHtmlAudio();
         return true;
       } catch {
         // Fall through to synthesized royal soundscape if external track fails
@@ -64,7 +114,8 @@ class RoyalAudioEngine {
     const now = this.ctx.currentTime;
     const master = this.ctx.createGain();
     master.gain.setValueAtTime(0.0001, now);
-    master.gain.exponentialRampToValueAtTime(0.14, now + 1.4);
+    master.gain.setValueAtTime(0.0001, now + 2.0);
+    master.gain.exponentialRampToValueAtTime(0.14, now + 4.0);
     master.connect(this.ctx.destination);
     this.masterGain = master;
 
@@ -140,8 +191,10 @@ class RoyalAudioEngine {
   }
 
   public stop(): void {
+    this.cancelFade();
     if (this.htmlAudio) {
       this.htmlAudio.pause();
+      this.htmlAudio.volume = 0;
     }
 
     if (this.chimeIntervalId !== null) {

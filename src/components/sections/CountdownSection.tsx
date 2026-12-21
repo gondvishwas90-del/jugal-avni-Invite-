@@ -128,7 +128,7 @@ function CountdownPavilion({ inView }: { inView: boolean }) {
             alt="Floral wedding countdown"
             width={990}
             height={1083}
-            className="pointer-events-none block h-full w-full select-none drop-shadow-[0_18px_28px_rgba(0,0,0,0.45)]"
+            className="pointer-events-none block h-full w-full select-none opacity-[0.96] saturate-[0.85] brightness-[0.99] contrast-[0.98] drop-shadow-[0_17px_27px_rgba(0,0,0,0.42)]"
             draggable={false}
           />
 

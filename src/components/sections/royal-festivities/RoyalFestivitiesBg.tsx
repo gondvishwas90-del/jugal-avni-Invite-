@@ -45,7 +45,7 @@ export default function RoyalFestivitiesBg({
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 overflow-x-clip"
       >
-        <div className="sticky top-12 h-[calc(100vh-3rem)] w-full overflow-hidden">
+        <div className="sticky top-0 h-screen w-full overflow-hidden">
           {/* Warm Radial Cream-Peach Base */}
           <div
             className="absolute inset-0"
@@ -135,7 +135,7 @@ export default function RoyalFestivitiesBg({
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-20 overflow-x-clip"
       >
-        <div className="sticky top-12 h-[calc(100vh-3rem)] w-full overflow-hidden opacity-60">
+        <div className="sticky top-0 h-screen w-full overflow-hidden opacity-60">
           {PETALS.map((p) => (
             <span
               key={p.id}

@@ -155,25 +155,6 @@ export default function VelvetScrollCard({
             {event.time}
           </p>
 
-          {/* Venue */}
-          <div className="mt-[2.2cqw] flex items-center justify-center gap-[1.6cqw] text-[4.2cqw] italic text-[#fbe3b4]">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="h-[3.8cqw] w-[3.8cqw] shrink-0 text-[#dea645]"
-              aria-hidden="true"
-            >
-              <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
-              <circle cx="12" cy="10" r="3" />
-            </svg>
-            <span>{event.venue}</span>
-          </div>
-
           {/* Dress Code Divider + Pill */}
           <div
             aria-hidden="true"
