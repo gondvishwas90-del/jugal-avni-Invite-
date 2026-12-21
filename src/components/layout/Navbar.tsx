@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { WEDDING_CONFIG } from "@/data/wedding";
+import { MusicToggleButton } from "./MusicProvider";
 import { RoyalMonogramLogo } from "./RoyalMonogramLogo";
 import { cn } from "@/lib/utils";
 
@@ -86,7 +87,7 @@ export function Navbar() {
           <RoyalMonogramLogo scrolled={scrolled} />
         </a>
 
-        {/* Desktop Section Navigation */}
+        {/* Desktop Section Navigation + Music Toggle Aside Help Desk */}
         <nav
           aria-label="Wedding sections"
           className="hidden items-center gap-1 lg:flex"
@@ -105,10 +106,20 @@ export function Navbar() {
               {item.label}
             </a>
           ))}
+          <MusicToggleButton
+            variant="navbar"
+            scrolled={scrolled}
+            className="ml-2 shrink-0"
+          />
         </nav>
 
-        {/* Mobile Menu Trigger */}
+        {/* Mobile Music Toggle & Menu Trigger */}
         <div className="flex items-center gap-2 lg:hidden">
+          <MusicToggleButton
+            variant="navbar"
+            scrolled={scrolled}
+            className="px-2.5 py-1 text-[11px]"
+          />
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}

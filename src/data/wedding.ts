@@ -98,8 +98,8 @@ export const WEDDING_CONFIG = {
         timing: "TBC",
         venueArea: "Shiv Vilas Resort (Palace Terrace & Banquet TBC)",
         subtitle:
-          "An enchanting palace evening of cocktail toasts, dhol beats, music, and family sangeet performances.",
-        ritualsIncluded: ["Cocktail", "Sangeet"],
+          "An enchanting palace evening of dhol beats, music, and family sangeet performances.",
+        ritualsIncluded: ["Sangeet"],
         accent: "rose",
       },
       {
@@ -184,8 +184,8 @@ export const WEDDING_CONFIG = {
       paletteSwatches: ["#E9B949", "#E85D75", "#FDF6EC"],
     },
     {
-      id: "dc-sangeet-cocktail",
-      eventTitle: "Sangeet & Cocktail",
+      id: "dc-sangeet",
+      eventTitle: "Sangeet",
       dateLabel: "27 February 2027 (Evening)",
       attire: "TBC",
       palette: "TBC",
@@ -229,9 +229,9 @@ export const WEDDING_CONFIG = {
     },
   ] satisfies HelpDeskContact[],
   audio: {
-    /** Optional path if an actual MP3/OGG track is added to /public/audio/royal-shehnai.mp3 */
-    externalTrackPath: null as string | null,
-    label: "Royal Instrumental",
+    /** Custom wedding instrumental track hosted in /public/audio/wedding-song.mp3 */
+    externalTrackPath: "/audio/wedding-song.mp3" as string | null,
+    label: "Wedding Melody",
   },
   navigation: [
     { id: "hero", label: "Welcome" },

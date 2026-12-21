@@ -48,7 +48,7 @@ export const ROYAL_FESTIVITIES_DATA: RoyalFestivitiesConfig = {
       id: "after-dark",
       eventNumber: 3,
       emoji: "🎶",
-      title: "Sangeet & Cocktail",
+      title: "Sangeet",
       note: "The After Dark Affair",
       date: "27 Feb 2027",
       time: "Evening · Time TBC",

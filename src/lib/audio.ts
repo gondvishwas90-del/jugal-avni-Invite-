@@ -37,8 +37,9 @@ class RoyalAudioEngine {
       try {
         if (!this.htmlAudio) {
           this.htmlAudio = new Audio(externalTrackPath);
+          this.htmlAudio.preload = "auto";
           this.htmlAudio.loop = true;
-          this.htmlAudio.volume = 0.4;
+          this.htmlAudio.volume = 0.55;
         }
         await this.htmlAudio.play();
         this.isPlaying = true;

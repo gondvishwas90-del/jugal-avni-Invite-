@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useWeddingMusic } from "./MusicProvider";
 import "./royal-gateway.css";
 
 const P = {
@@ -128,6 +129,7 @@ function MiniVelvetScrollName({
 
 export function RoyalGatewayPreloader() {
   const reduced = useReducedMotion();
+  const { startMusic } = useWeddingMusic();
   const [opening, setOpening] = useState(false);
   const [opened, setOpened] = useState(false);
 
@@ -156,6 +158,7 @@ export function RoyalGatewayPreloader() {
 
   const handleOpen = () => {
     if (opening || opened) return;
+    void startMusic();
     setOpening(true);
   };
 
